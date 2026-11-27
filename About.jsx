@@ -42,34 +42,34 @@ const VisionBlock = () => {
     </div>
   );
 };
-// Placing style (Pascal, 2026-11-08): Gold and Silver as on the award; every other placing as a numeral ordinal (1st, 3rd, 4th). Levels and placings exactly as in pascal-story 04-proof.md.
+// Wording standard (Pascal, 2026-11-27), levels and placings: exactly as in pascal-story 04-proof.md.
 const RECORD = [
   ['COMPETITIONS', 'trophy', [
     ['Gold', 'International Digital Innovation and Invention Challenge', 'International · 2021'],
     ['Silver', 'Darulaman International Innovation, Competition and Exhibition', 'International · 2021'],
     ['Silver', 'Three Kingdoms Online Quiz, secondary school category', 'National · 2021'],
+    ['Outstanding Award', 'Mathematical Olympiad', 'National · Primary school'],
     ['4th', 'MSSM Basketball U18 (team)', 'National · 2021'],
     ['1st', 'MSSWPKL Basketball U18, Kuala Lumpur (team)', 'State · 2021'],
-    ['Silver', 'Short Case, 33rd Wilayah First Aid and Care Competition, St John Ambulance', 'State · 2021'],
-    ['Outstanding Award', 'Mathematical Olympiad', 'School years'],
+    ['2nd', 'Short Case, 33rd Wilayah First Aid and Care Competition, St John Ambulance', 'State · 2021'],
   ]],
   ['ACADEMICS', 'graduation-cap', [
     ['1st', 'Business cohort, Monash University Foundation Year', '2023'],
-    ['10 A\'s', "SPM, Malaysia's national exam (like India's Class 12 boards)", '2022'],
+    ['10/10 A\'s', "SPM, Malaysia's national exam (like India's Class 12 boards)", '2022'],
     ['1st', 'Pure Science cohort, SPM trial exams', '2021'],
     ['Scholarship', 'Monash High Achiever Scholarship', '2023 to 2026'],
     ['Graduate', 'Monash University Malaysia, Digital Marketing and Finance', '2026'],
   ]],
   ['UNIVERSITY AND WORK', 'briefcase', [
     ['First Head of PR', 'Monash Blockchain Club: led the team that secured 10+ leading Web3 and blockchain companies and organizations', '2025'],
-    ['Organizing Committee', 'Monash Startup Bootcamp, 2 consecutive years', 'Monash'],
-    ['3rd overall', 'Personal sales, agent ranking at a real estate agency, as a part-timer against full-time agents', 'Real estate'],
+    ['Volunteer', 'Helped the organizing committee of Monash Startup Bootcamp, 2 consecutive years', 'Monash'],
+    ['3rd', 'Personal sales, agent ranking at a real estate agency, as a part-timer against full-time agents', 'Real estate'],
   ]],
   ['CO-CURRICULAR', 'users-three', [
-    ['Tokoh Kokurikulum', 'Top co-curricular student of the whole cohort', '2021'],
+    ['Tokoh Kokurikulum', 'The best co-curricular student of the whole cohort', '2021'],
     ['9+ out of 10', 'Co-curricular marks, the only student in the cohort at 9 or above', '2021'],
     ['President', 'Chess Club, 2 consecutive terms', '2020 and 2021'],
-    ['Head of Training', 'St John Ambulance unit', '2021'],
+    ['Vice-Chairman and Head of Training', 'St John Ambulance unit', '2021'],
   ]],
 ];
 const RecordSection = () => {

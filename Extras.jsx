@@ -1,7 +1,7 @@
 // Extras — About, the interactive Career-Moat tools (live calculator + tool spaces), and FAQ.
 
 /* ---- About Pascal ---- */
-const PROOF = [['1st', 'Business cohort, Monash University Foundation Year'], ['Gold', 'International Digital Innovation and Invention Challenge 2021'], ['Silver', 'Darulaman International Innovation, Competition and Exhibition 2021'], ['10+', 'Web3 and blockchain partners secured as first Head of PR'], ['10 A\'s', "SPM, Malaysia's national exam (like India's Class 12 boards)"], ['Scholar', 'Monash High Achiever Scholarship recipient']];
+const PROOF = [['1st', 'Business cohort, Monash University Foundation Year'], ['Gold', 'International Digital Innovation and Invention Challenge 2021'], ['Silver', 'Darulaman International Innovation, Competition and Exhibition 2021'], ['10+', 'Web3 and blockchain partners secured as first Head of PR'], ['10/10', "A's in SPM, Malaysia's national exam (like India's Class 12 boards)"], ['Scholar', 'Monash High Achiever Scholarship recipient']];
 const ProofGrid = ({ onMore }) => {
   const [narrow, setNarrow] = React.useState(() => window.matchMedia('(max-width: 639px)').matches);
   React.useEffect(() => { const m = window.matchMedia('(max-width: 639px)'), f = () => setNarrow(m.matches); m.addEventListener('change', f); return () => m.removeEventListener('change', f); }, []);
