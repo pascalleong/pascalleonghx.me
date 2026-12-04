@@ -35,53 +35,45 @@ const VisionBlock = () => {
         {VISION_ROWS.map((x, i) => (
           <div key={i} data-r style={{ display: 'flex', gap: 20, alignItems: 'baseline', opacity: 0.25, transform: 'translateY(16px)', transition: 'opacity 0.4s, transform 0.4s' }}>
             <span style={{ fontFamily: 'var(--font-mono)', fontSize: 14, color: 'var(--fg-muted)', flexShrink: 0 }}>{'0' + (i + 1)}</span>
-            <span style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 28, letterSpacing: '-0.02em', lineHeight: 1.25, color: 'var(--fg)' }}>{x}</span>
+            <span className="pl-vision-row" style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 28, letterSpacing: '-0.02em', lineHeight: 1.25, color: 'var(--fg)' }}>{x}</span>
           </div>
         ))}
       </div>
     </div>
   );
 };
-// Wording standard (Pascal, 2026-11-27), levels and placings: exactly as in pascal-story 04-proof.md.
+// Wording standard (Pascal, 2026-12-03), levels and placings: exactly as in pascal-story 04-proof.md.
 const RECORD = [
   ['COMPETITIONS', 'trophy', [
-    ['Gold', 'International Digital Innovation and Invention Challenge', 'International · 2021'],
-    ['Silver', 'Darulaman International Innovation, Competition and Exhibition', 'International · 2021'],
-    ['Silver', 'Three Kingdoms Online Quiz, secondary school category', 'National · 2021'],
-    ['Outstanding Award', 'Mathematical Olympiad', 'National · Primary school'],
-    ['4th', 'MSSM Basketball U18 (team)', 'National · 2021'],
-    ['1st', 'MSSWPKL Basketball U18, Kuala Lumpur (team)', 'State · 2021'],
-    ['2nd', 'Short Case, 33rd Wilayah First Aid and Care Competition, St John Ambulance', 'State · 2021'],
+    ['Gold Medalist', 'International Digital Innovation & Invention Challenge', 'International · 2021'],
+    ['Silver Medalist', 'Darulaman International Innovation, Competition & Exhibition', 'International · 2021'],
+    ['Champion', 'MSSWPKL State Basketball Skills Challenge', 'State · U18 Team · 2021'],
+    ['2nd Place', 'St John Ambulance First Aid Competition, Short Case', 'State · 2021'],
   ]],
   ['ACADEMICS', 'graduation-cap', [
-    ['1st', 'Business cohort, Monash University Foundation Year', '2023'],
-    ['10/10 A\'s', "SPM, Malaysia's national exam (like India's Class 12 boards)", '2022'],
-    ['1st', 'Pure Science cohort, SPM trial exams', '2021'],
-    ['Scholarship', 'Monash High Achiever Scholarship', '2023 to 2026'],
-    ['Graduate', 'Monash University Malaysia, Digital Marketing and Finance', '2026'],
+    ['#1', 'Business stream, Monash University Foundation Year', '2023'],
+    ['Scholar', 'Monash High Achiever Scholarship', 'Monash University'],
+    ['#1', 'Pure Science stream, final year of high school', '2021'],
   ]],
-  ['UNIVERSITY AND WORK', 'briefcase', [
-    ['First Head of PR', 'Monash Blockchain Club: led the team that secured 10+ leading Web3 and blockchain companies and organizations', '2025'],
-    ['Volunteer', 'Helped the organizing committee of Monash Startup Bootcamp, 2 consecutive years', 'Monash'],
-    ['3rd', 'Personal sales, agent ranking at a real estate agency, as a part-timer against full-time agents', 'Real estate'],
-  ]],
-  ['CO-CURRICULAR', 'users-three', [
-    ['Tokoh Kokurikulum', 'The best co-curricular student of the whole cohort', '2021'],
-    ['9+ out of 10', 'Co-curricular marks, the only student in the cohort at 9 or above', '2021'],
-    ['President', 'Chess Club, 2 consecutive terms', '2020 and 2021'],
-    ['Vice-Chairman and Head of Training', 'St John Ambulance unit', '2021'],
+  ['LEADERSHIP', 'users-three', [
+    ['Founding Head of Public Relations', 'Monash Blockchain Club: secured 10+ Web3 sponsors & strategic partners', '2025'],
+    ['Winner', 'Co-Curricular Student of the Year', '2021'],
+    ['President', 'Chess Club', '2020 and 2021'],
+    ['Best Club', 'Chess Club', '2020 and 2021'],
   ]],
 ];
 const RecordSection = () => {
   const [open, setOpen] = React.useState(() => new Set(['COMPETITIONS']));
+  const [narrow, setNarrow] = React.useState(() => window.matchMedia('(max-width: 639px)').matches);
+  React.useEffect(() => { const m = window.matchMedia('(max-width: 639px)'), f = () => setNarrow(m.matches); m.addEventListener('change', f); return () => m.removeEventListener('change', f); }, []);
   const toggle = (g) => setOpen((o) => { const n = new Set(o); n.has(g) ? n.delete(g) : n.add(g); return n; });
   const total = RECORD.reduce((t, [, , rows]) => t + rows.length, 0);
   return (
     <section id="record" style={{ maxWidth: 1000, margin: '0 auto', padding: '100px 32px 0' }}>
       <Reveal>
         <Eyebrow>PROOF</Eyebrow>
-        <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'clamp(28px, 3.6vw, 42px)', letterSpacing: '-0.035em', lineHeight: 1.06, margin: '20px 0 12px', color: 'var(--fg)' }}>Some of My Past Records</h2>
-        <p style={{ fontSize: 15.5, lineHeight: 1.6, color: 'var(--fg-muted)', margin: '0 0 28px', maxWidth: '60ch' }}>{total} records in 4 groups. Tap a group to open it.</p>
+        <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'clamp(28px, 3.6vw, 42px)', letterSpacing: '-0.035em', lineHeight: 1.06, margin: '20px 0 12px', color: 'var(--fg)' }}>My Track Record</h2>
+        <p style={{ fontSize: 15.5, lineHeight: 1.6, color: 'var(--fg-muted)', margin: '0 0 28px', maxWidth: '60ch' }}>{total} records in {RECORD.length} groups. Tap a group to open it.</p>
       </Reveal>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
         {RECORD.map(([g, icon, rows], gi) => {
@@ -99,9 +91,9 @@ const RecordSection = () => {
                   <div style={{ padding: '0 22px 10px' }}>
                     {rows.map(([a, b, c], ri) => (
                       <div key={ri} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '4px 14px', padding: '12px 0', borderTop: '1px solid var(--border)', fontSize: 15.5, lineHeight: 1.5 }}>
-                        <span style={{ color: 'var(--accent)', fontWeight: 700, minWidth: 96 }}>{a}</span>
+                        <span style={{ color: 'var(--accent)', fontWeight: 700, flex: narrow ? '1 1 100%' : '0 0 200px' }}>{a}</span>
                         <span style={{ color: 'var(--fg)', flex: '1 1 260px', minWidth: 0 }}>{b}</span>
-                        <span style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--fg-muted)', whiteSpace: 'nowrap' }}>{c}</span>
+                        <span style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--fg-muted)', whiteSpace: 'nowrap', flex: narrow ? '1 1 100%' : '0 0 150px', textAlign: narrow ? 'left' : 'right' }}>{c}</span>
                       </div>
                     ))}
                   </div>

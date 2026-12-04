@@ -27,7 +27,8 @@ const Newsletter = () => {
             {done ? (
               <div style={{ background: '#FFFFFF', border: '1px solid #E5E7EB', borderRadius: 'var(--radius-lg)', padding: 28, textAlign: 'center' }}>
                 <iconify-icon icon="ph:check-circle-bold" width="34" style={{ color: '#0F766E' }}></iconify-icon>
-                <p style={{ fontSize: 15, color: '#111', margin: '12px 0 0', fontWeight: 600 }}>You're in. Check your inbox.</p>
+                <p style={{ fontSize: 15, color: '#111', margin: '12px 0 16px', fontWeight: 600 }}>You're in. Your first issue lands on Tuesday.</p>
+                <InboxSteps lead="My welcome email arrives first, with The Unit Navigator inside. Tuesday's issue comes from the same address, so if that email sits in Promotions or Spam, Tuesday's issue lands there too." />
               </div>
             ) : (
               <form onSubmit={(e) => { e.preventDefault(); window.plSubscribe(email); window.plTrack && window.plTrack('newsletter_submit', { location: window.plLoc ? window.plLoc(e.currentTarget) : '' }); setDone(true); }} style={{ background: '#FFFFFF', border: '1px solid #E5E7EB', borderRadius: 'var(--radius-lg)', padding: 24 }}>

@@ -43,6 +43,8 @@ const NavMenu = ({ label, items, active, onNav }) => {
 
 const NAV_FREE = [{ id: 'navigator', label: 'The Unit Navigator' }, { id: 'tools', label: 'The Busywork Calculator' }, { id: 'library', label: 'Library' }];
 const NAV_WORK = [{ id: 'table', label: "1-on-1 · The Architect's Table" }, { id: 'sprint', label: 'Live cohort · The 28-Day Career Moat Sprint' }];
+// Phone and tablet: one scrollable row of every destination, short labels taken from the menus above.
+const NAV_ROW = [['home', 'Home'], ['navigator', 'The Unit Navigator'], ['tools', 'The Busywork Calculator'], ['library', 'Library'], ['kit', 'Newsletter'], ['table', '1-on-1'], ['sprint', 'Live cohort'], ['about', 'About']];
 
 const ThemeToggle = ({ theme, onToggle }) => {
   const next = theme === 'light' ? 'dark' : 'light';
@@ -55,34 +57,39 @@ const ThemeToggle = ({ theme, onToggle }) => {
 
 const Header = ({ active, onNav, theme, onToggleTheme }) => {
   const [scrolled, setScrolled] = React.useState(false);
-  const [sheet, setSheet] = React.useState(false);
+  const [rowHidden, setRowHidden] = React.useState(false);
+  const rowRef = React.useRef(null);
   const [mobile, setMobile] = React.useState(() => window.matchMedia('(max-width: 1023px)').matches);
   React.useEffect(() => {
     const mq = window.matchMedia('(max-width: 1023px)');
-    const on = () => { setMobile(mq.matches); if (!mq.matches) setSheet(false); };
+    const on = () => setMobile(mq.matches);
     mq.addEventListener('change', on);
     return () => mq.removeEventListener('change', on);
   }, []);
   React.useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 20);
+      // Mobile link row hides while reading down and returns on any scroll up.
+      if (y < 80 || y < lastY - 4) setRowHidden(false); else if (y > lastY + 4) setRowHidden(true);
+      lastY = y;
+    };
     window.addEventListener('scroll', onScroll);
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
   React.useEffect(() => {
-    if (!sheet) return;
-    const onKey = (e) => { if (e.key === 'Escape') setSheet(false); };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [sheet]);
-  const go = (id) => { setSheet(false); onNav(id); };
+    const row = rowRef.current, on = row && row.querySelector('[aria-current="page"]');
+    if (row && on) row.scrollLeft = Math.max(0, on.offsetLeft - 16);
+  }, [active, mobile]);
+  const go = (id) => onNav(id);
   const headerBg = theme === 'light'
     ? (scrolled ? 'var(--gray-50-a85)' : 'var(--gray-50-a50)')
     : (scrolled ? 'var(--slate-950-a85)' : 'var(--slate-950-a40)');
   const linkStyle = (id) => ({ cursor: 'pointer', fontSize: 13, fontWeight: 500, letterSpacing: '0.02em', color: active === id ? 'var(--accent)' : 'var(--fg-muted)', background: 'none', display: 'inline-flex', alignItems: 'center', minHeight: 44 });
-  const sheetGroup = (t) => <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10.5, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--fg-muted)', padding: '18px 0 6px' }}>{t}</div>;
-  const sheetLink = (id, label) => <button key={id} type="button" onClick={() => go(id)} style={{ display: 'block', width: '100%', textAlign: 'left', background: 'none', border: 'none', borderBottom: '1px solid var(--border)', minHeight: 48, padding: '12px 0', fontFamily: 'var(--font-body)', fontSize: 16, fontWeight: 500, color: active === id ? 'var(--accent)' : 'var(--fg)', cursor: 'pointer' }}>{label}</button>;
+  const rowLink = ([id, label]) => <a key={id} href={'#/' + id} aria-current={active === id ? 'page' : undefined} onClick={(e) => { e.preventDefault(); go(id); }} style={{ flexShrink: 0, display: 'inline-flex', alignItems: 'center', minHeight: 44, padding: '0 12px', fontSize: 14, fontWeight: active === id ? 700 : 500, whiteSpace: 'nowrap', textDecoration: 'none', color: active === id ? 'var(--accent)' : 'var(--fg-muted)', boxShadow: active === id ? 'inset 0 -2px 0 var(--accent)' : 'none' }}>{label}</a>;
   return (
-    <header style={{ position: 'sticky', top: 0, zIndex: 50, background: sheet ? 'var(--bg-canvas)' : headerBg, backdropFilter: 'blur(16px) saturate(180%)', WebkitBackdropFilter: 'blur(16px) saturate(180%)', borderBottom: `1px solid ${scrolled || sheet ? 'var(--border)' : 'transparent'}`, transition: 'background var(--dur-base), border-color var(--dur-base)' }}>
+    <header style={{ position: 'sticky', top: 0, zIndex: 50, background: headerBg, backdropFilter: 'blur(16px) saturate(180%)', WebkitBackdropFilter: 'blur(16px) saturate(180%)', borderBottom: `1px solid ${scrolled ? 'var(--border)' : 'transparent'}`, transition: 'background var(--dur-base), border-color var(--dur-base)' }}>
       <div style={{ maxWidth: 1200, margin: '0 auto', padding: mobile ? '8px 16px' : scrolled ? '10px 32px' : '16px 32px', display: 'flex', alignItems: 'center', gap: mobile ? 8 : 16, transition: 'padding var(--dur-base)' }}>
         <a href="#/home" onClick={(e) => { e.preventDefault(); go('home'); }} style={{ display: 'flex', alignItems: 'center', cursor: 'pointer', background: 'none' }}>
           {mobile ? <span style={{ color: theme === 'light' ? 'var(--fg)' : 'var(--accent)', display: 'inline-flex', alignItems: 'center', minHeight: 44, minWidth: 32 }}><CompassMark size={28} /></span> : <LogoFull height={scrolled ? 26 : 30} theme={theme} />}
@@ -98,20 +105,10 @@ const Header = ({ active, onNav, theme, onToggleTheme }) => {
         )}
         <ThemeToggle theme={theme} onToggle={onToggleTheme} />
         <PLButton onClick={() => go('table')} style={{ padding: mobile ? '10px 12px' : '11px 18px', fontSize: mobile ? 12 : 13 }} icon={mobile ? null : 'arrow-right'}>{mobile ? 'Apply For 1-on-1' : 'Apply For 1-on-1 With Pascal'}</PLButton>
-        {mobile && (
-          <button type="button" aria-label="Open menu" aria-expanded={sheet} onClick={() => setSheet(!sheet)} style={{ background: 'none', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)', width: 44, height: 44, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: 'var(--fg)', flexShrink: 0 }}>
-            <iconify-icon icon={sheet ? 'ph:x-bold' : 'ph:list-bold'} width="20"></iconify-icon>
-          </button>
-        )}
       </div>
-      {mobile && sheet && (
-        <nav aria-label="Menu" style={{ position: 'absolute', left: 0, right: 0, top: '100%', background: 'var(--bg-canvas)', borderBottom: '1px solid var(--border)', padding: '0 20px 24px', maxHeight: 'calc(100vh - 64px)', overflowY: 'auto', boxSizing: 'border-box' }}>
-          {sheetLink('home', 'Home')}
-          {NAV_FREE.map((i) => sheetLink(i.id, i.label))}
-          {sheetLink('kit', 'Newsletter')}
-          {sheetGroup('Programs')}
-          {NAV_WORK.map((i) => sheetLink(i.id, i.label))}
-          {sheetLink('about', 'About')}
+      {mobile && (
+        <nav ref={rowRef} aria-label="Main" className="pl-navrow" style={{ position: 'absolute', left: 0, right: 0, top: '100%', display: 'flex', overflowX: 'auto', overflowY: 'hidden', padding: '0 4px', background: headerBg, backdropFilter: 'blur(16px) saturate(180%)', WebkitBackdropFilter: 'blur(16px) saturate(180%)', borderBottom: `1px solid ${scrolled ? 'var(--border)' : 'transparent'}`, opacity: rowHidden ? 0 : 1, visibility: rowHidden ? 'hidden' : 'visible', transform: rowHidden ? 'translateY(-8px)' : 'none', transition: 'opacity var(--dur-base), transform var(--dur-base), visibility var(--dur-base)' }}>
+          {NAV_ROW.map(rowLink)}
         </nav>
       )}
     </header>

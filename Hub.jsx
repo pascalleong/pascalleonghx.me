@@ -3,7 +3,7 @@
 const HubRow = ({ icon, label, sublabel, external, num, primary, onClick }) => {
   const [hover, setHover] = React.useState(false);
   return (
-    <a href={external ? '#' : undefined} onClick={(e) => { if (onClick) { e.preventDefault(); onClick(); } }} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} style={{
+    <a href={external ? '#' : undefined} data-mobile-layout="" onClick={(e) => { if (onClick) { e.preventDefault(); onClick(); } }} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} style={{
       display: 'grid', gridTemplateColumns: '30px 30px 1fr 18px', gap: 14, alignItems: 'center',
       background: primary ? 'var(--accent)' : (hover ? 'var(--bg-card)' : 'transparent'),
       border: `1px solid ${primary ? 'var(--accent)' : (hover ? 'var(--accent)' : 'var(--border)')}`,

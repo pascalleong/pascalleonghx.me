@@ -6,8 +6,15 @@ const SPRINT_WEEKS = [
   'Scope a proof-of-work project with AI as the execution layer. You ship it in public.',
   'Career Moat synthesis and your next 90 days. You leave with your Career Moat one-pager.',
 ];
+const SPRINT_PROMISES = [
+  "Extracting Maximum Value from your degree's 4 Hidden Assets",
+  'Architecting every semester left with intention',
+  'Identifying the career paths you can realistically win in',
+  'Positioning yourself for the companies you want to work for',
+];
+
 const SPRINT_FAQ = [
-  { q: 'When does it start?', a: 'The founding cohort is planned for late 2026. Waitlist members get the exact date first.' },
+  { q: 'When does it start?', a: 'I have not set the start date yet. I confirm the date and the seats first, and I email the waitlist before anyone else.' },
   { q: 'How much does it cost?', a: 'The waitlist hears the price first.' },
   { q: 'Do I need to be good with AI?', a: 'No. Week 3 shows you how to use AI as the execution layer for your own project.' },
 ];
@@ -26,15 +33,18 @@ const SprintPage = () => {
               28 days. 4 pieces of proof. <span style={{ color: 'var(--accent)' }}>Built on the degree you already paid for.</span>
             </h1>
             <p style={{ fontSize: 18, lineHeight: 1.6, color: 'var(--fg-muted)', margin: '0 0 36px', maxWidth: '56ch' }}>
-              A live cohort: one 90-minute session a week, peer review, and one project shipped in public by Week 3.
+              A live cohort: one 90-minute session a week, peer review, and one project shipped in public by Week 3. In 28 days you leave with your own Capital Burn Rate and Hurdle Rate, your 4-pillar audit, one shipped proof-of-work project and your Career Moat one-pager. Built for Year 2 to 5 and final-semester students who want to build with others on the same path. If you want your own case worked 1-on-1, see The Architect's Table.
             </p>
           </Reveal>
           <Reveal delay={120}>
             <div id="sprint-form" style={{ maxWidth: 560 }}>
               {done ? (
-                <div className="chosen-glow" style={{ display: 'flex', alignItems: 'center', gap: 12, background: 'var(--accent-soft)', border: '1px solid var(--accent)', borderRadius: 'var(--radius-md)', padding: '16px 20px' }}>
-                  <iconify-icon icon="ph:check-circle-bold" width="22" style={{ color: 'var(--accent)' }}></iconify-icon>
-                  <span style={{ fontSize: 15, fontWeight: 600, color: 'var(--fg)' }}>You're on the waitlist.</span>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+                  <div className="chosen-glow" style={{ display: 'flex', alignItems: 'center', gap: 12, background: 'var(--accent-soft)', border: '1px solid var(--accent)', borderRadius: 'var(--radius-md)', padding: '16px 20px' }}>
+                    <iconify-icon icon="ph:check-circle-bold" width="22" style={{ color: 'var(--accent)' }}></iconify-icon>
+                    <span style={{ fontSize: 15, fontWeight: 600, color: 'var(--fg)' }}>You're on the waitlist.</span>
+                  </div>
+                  <InboxSteps lead="When seats open, I tell you by email, from the same address as my welcome email and Tuesday's issue. If that email sits in Promotions or Spam, the seat news lands there too." />
                 </div>
               ) : (
                 <form onSubmit={(e) => { e.preventDefault(); if (email) { window.plSubscribe(email); window.plTrack && window.plTrack('sprint_waitlist_submit', { location: window.plLoc ? window.plLoc(e.currentTarget) : '' }); setDone(true); } }}>
@@ -50,16 +60,30 @@ const SprintPage = () => {
             </div>
           </Reveal>
         </div>
-        <div style={{ maxWidth: 1200, margin: '80px auto 0', display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 16 }}>
+        <div className="pl-m2" data-mobile-layout="" style={{ maxWidth: 1200, margin: '80px auto 0', display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 16 }}>
           {SPRINT_WEEKS.map((w, i) => (
             <Reveal key={i} delay={i * 70}>
-              <div style={{ height: '100%', boxSizing: 'border-box', background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', padding: '24px 22px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+              <div className="pl-card-c" style={{ height: '100%', boxSizing: 'border-box', background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', padding: '24px 22px', display: 'flex', flexDirection: 'column', gap: 14 }}>
                 <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--accent)' }}>Week {i + 1}</div>
                 <p style={{ fontSize: 15, lineHeight: 1.58, color: 'var(--fg)', margin: 0 }}>{w}</p>
               </div>
             </Reveal>
           ))}
         </div>
+      </section>
+      <section style={{ padding: '120px 32px 0', maxWidth: 1000, margin: '0 auto' }}>
+        <SectionHead eyebrow="THE 4 PROMISES" title="Built to give you clarity and certainty on:" />
+        <div style={{ marginTop: 36, display: 'flex', flexDirection: 'column' }}>
+          {SPRINT_PROMISES.map((p, i) => (
+            <Reveal key={p} delay={i * 60}>
+              <div style={{ display: 'flex', gap: 20, alignItems: 'baseline', padding: '22px 0', borderTop: '1px solid var(--border)' }}>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 14, color: 'var(--accent)', flexShrink: 0 }}>{i + 1}</span>
+                <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 20, letterSpacing: '-0.015em', color: 'var(--fg)', lineHeight: 1.25 }}>{p}</div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+        <p style={{ fontSize: 16, lineHeight: 1.6, color: 'var(--fg-muted)', margin: '20px 0 0', maxWidth: '62ch' }}>In the cohort you work on these 4 with other students, and I give live feedback in every session.</p>
       </section>
       <FAQBlock items={SPRINT_FAQ} />
       <CTAPanel><PLButton onClick={toForm}>Join The Sprint Waitlist</PLButton></CTAPanel>

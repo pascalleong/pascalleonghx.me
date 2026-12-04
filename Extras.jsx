@@ -1,13 +1,13 @@
 // Extras — About, the interactive Career-Moat tools (live calculator + tool spaces), and FAQ.
 
 /* ---- About Pascal ---- */
-const PROOF = [['1st', 'Business cohort, Monash University Foundation Year'], ['Gold', 'International Digital Innovation and Invention Challenge 2021'], ['Silver', 'Darulaman International Innovation, Competition and Exhibition 2021'], ['10+', 'Web3 and blockchain partners secured as first Head of PR'], ['10/10', "A's in SPM, Malaysia's national exam (like India's Class 12 boards)"], ['Scholar', 'Monash High Achiever Scholarship recipient']];
+const PROOF = [['#1', 'Business stream, Monash University Foundation Year'], ['Gold', 'Medalist · International Digital Innovation & Invention Challenge 2021'], ['Scholar', 'Monash High Achiever Scholarship'], ['#1', 'Pure Science stream, final year of high school'], ['Silver', 'Medalist · Darulaman International Innovation, Competition & Exhibition 2021'], ['10+', 'Web3 sponsors & strategic partners secured as Founding Head of PR']];
 const ProofGrid = ({ onMore }) => {
   const [narrow, setNarrow] = React.useState(() => window.matchMedia('(max-width: 639px)').matches);
   React.useEffect(() => { const m = window.matchMedia('(max-width: 639px)'), f = () => setNarrow(m.matches); m.addEventListener('change', f); return () => m.removeEventListener('change', f); }, []);
   return (
     <>
-      <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, fontWeight: 500, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--accent)', marginBottom: 18, whiteSpace: 'nowrap' }}>INTERNATIONAL AWARD-WINNER · 1ST IN ACADEMICS · SCHOLARSHIP RECIPIENT</div>
+      <div className="pl-proof-eb" style={{ fontFamily: 'var(--font-mono)', fontSize: 11, fontWeight: 500, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--accent)', marginBottom: 18, whiteSpace: 'nowrap' }}>INTERNATIONAL MEDALIST · #1 IN ACADEMICS · MONASH SCHOLAR</div>
       <div style={{ display: 'grid', gridTemplateColumns: narrow ? 'repeat(2, minmax(0, 1fr))' : 'repeat(3, minmax(0, 1fr))', gap: '28px 32px' }}>
         {PROOF.map(([n, l]) => (
           <div key={l}>
@@ -16,35 +16,35 @@ const ProofGrid = ({ onMore }) => {
           </div>
         ))}
       </div>
-      {onMore && <a href="#/about" onClick={(e) => { e.preventDefault(); onMore(); setTimeout(() => { const el = document.getElementById('record'); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' }); }, 400); }} style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, marginTop: 14, color: 'var(--accent)', fontWeight: 600, fontSize: 14, cursor: 'pointer' }}>See my past records</a>}
+      {onMore && <a href="#/about" onClick={(e) => { e.preventDefault(); onMore(); setTimeout(() => { const el = document.getElementById('record'); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' }); }, 400); }} style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, marginTop: 14, color: 'var(--accent)', fontWeight: 600, fontSize: 14, cursor: 'pointer' }}>See my track record</a>}
     </>
   );
 };
 const About = ({ onMore, hideEyebrow }) => (
   <section style={{ padding: '120px 32px 0', maxWidth: 1100, margin: '0 auto' }}>
-    <div style={{ display: 'grid', gridTemplateColumns: '0.85fr 1.15fr', gap: 56, alignItems: 'center' }}>
-      <Reveal>
+    <div className="pl-about" style={{ display: 'grid', gridTemplateColumns: '0.85fr 1.15fr', gap: 56, alignItems: 'center' }}>
+      <Reveal className="pl-about-pic">
         <div style={{ position: 'relative', borderRadius: 'var(--radius-xl)', border: '1px solid var(--border)', overflow: 'hidden', aspectRatio: '4 / 5', background: 'var(--bg-card)' }}>
           <img src="assets/pascal-portrait.jpg" alt="Pascal Leong" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: '60% 30%' }} />
           <div aria-hidden style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, transparent 55%, var(--slate-950-a55))' }}></div>
         </div>
       </Reveal>
-      <Reveal delay={120}>
+      <Reveal delay={120} className="pl-about-txt">
         {hideEyebrow ? null : <Eyebrow>Who's behind this</Eyebrow>}
         <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'clamp(28px, 3.6vw, 42px)', letterSpacing: '-0.035em', lineHeight: 1.06, margin: hideEyebrow ? '0 0 22px' : '20px 0 22px', color: 'var(--fg)' }}>
-          I ranked 1st in my cohort, and it bought me almost nothing.
+          I ranked 1st in my stream, and it bought me almost nothing.
         </h2>
         <p style={{ fontSize: 16.5, lineHeight: 1.65, color: 'var(--fg-muted)', margin: '0 0 18px', maxWidth: '52ch' }}>
-          In my foundation year I ran on one formula: study hard, work hard, score well. 12+ hours a day, Sundays included. I finished 1st in my business cohort. People around me thought I was killing it. But deep down, I was the only one who knew something was missing.
+          In my foundation year I ran on one formula: study hard, work hard, score well. 12+ hours a day, Sundays included. I finished 1st in my business stream. People around me thought I was killing it. But deep down, I was the only one who knew something was missing.
         </p>
         <p style={{ fontSize: 16.5, lineHeight: 1.65, color: 'var(--fg-muted)', margin: '0 0 18px', maxWidth: '52ch' }}>
           So I priced my own degree. Without scholarships, 3 years at Monash cost RM120k+, and every tutorial hour cost RM208. I was paying for The 4 Hidden Assets (Credential, Knowledge, Status and Infrastructure) and cashing in only one: the grade.
         </p>
         <p style={{ fontSize: 16.5, lineHeight: 1.65, color: 'var(--fg-muted)', margin: '0 0 18px', maxWidth: '52ch' }}>
-          So I started extracting maximum value from all 4. Grades stayed, as one asset out of 4 instead of the whole game. My goal was to get close to the people building Web3 and blockchain, one of the fields I'm most drawn to. The fastest route to them was a role that dealt with outside parties, and my club didn't have one. So I proposed it, and became the first Head of PR at the Monash Blockchain Club.
+          So I started extracting maximum value from all 4. Grades stayed, as one asset out of 4 instead of the whole game. My goal was to get close to the people building Web3 and blockchain, one of the fields I'm most drawn to. The fastest route to them was a role that dealt with outside parties, and my club didn't have one. So I proposed it, and became the founding Head of Public Relations at the Monash Blockchain Club.
         </p>
         <p style={{ fontSize: 16.5, lineHeight: 1.65, color: 'var(--fg-muted)', margin: '0 0 18px', maxWidth: '52ch' }}>
-          The title gave me a legitimate reason to reach C-suite executives and founders. The PR team I led secured 10+ leading Web3 and blockchain companies and organizations, including World, IOTA, Pudgy Penguins, KDX and the Blockchain for Good Alliance (BGA). For our members, it opened something bigger than a club event: real industry exposure and doors to internships in a space that runs nothing like a corporate ladder: open, creative and growing fast, built on technology that moves trust from middlemen to code. At one Web3 event at Monash, I met a builder in the Ethereum ecosystem, only a few years older than us, earning RM8k to RM10k a month. For me, it meant direct contact with founders and C-suite executives, and a shorter path to internships and graduate roles of my own. Every founder I met is one more door I can open for the students I work with.
+          The title gave me a legitimate reason to reach C-suite executives and founders. The PR team I led secured 10+ leading Web3 and blockchain sponsors and strategic partners, including World, IOTA, Pudgy Penguins, KDX and the Blockchain for Good Alliance (BGA). For our members, it opened something bigger than a club event: real industry exposure and doors to internships in a space that runs nothing like a corporate ladder: open, creative and growing fast, built on technology that moves trust from middlemen to code. At one Web3 event at Monash, I met a builder in the Ethereum ecosystem, only a few years older than us, earning RM8k to RM10k a month. For me, it meant direct contact with founders and C-suite executives, and a shorter path to internships and graduate roles of my own. Every founder I met is one more door I can open for the students I work with.
         </p>
         <p style={{ fontSize: 16.5, lineHeight: 1.65, color: 'var(--fg-muted)', margin: '0 0 18px', maxWidth: '52ch' }}>
           Honestly, I'm a pretty normal person, around average in IQ and EQ. What changed my results was a set of thinking tools most students are never taught: start from first principles, follow each decision 2 to 5 moves down the line, and keep the big picture and the small detail in view at once. Those tools sit behind every result in my record. They can be learned. It takes agency and a new way of seeing your degree, as one whole system. Once you see the whole system, your choices change, and once your choices change, so do your results.
@@ -170,7 +170,7 @@ const FaqLink = ({ to, children }) => {
 };
 const FAQItem = ({ q, a, open, onToggle }) => (
   <div style={{ borderBottom: '1px solid var(--border)' }}>
-    <button onClick={(e) => { if (!open) window.plTrack('faq_open', { q: typeof q === 'string' ? q : '', location: window.plLoc ? window.plLoc(e.currentTarget) : '' }); onToggle(); }} style={{ width: '100%', background: 'none', border: 'none', cursor: 'pointer', padding: '24px 0', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 20, textAlign: 'left' }}>
+    <button className="pl-faq-btn" onClick={(e) => { if (!open) window.plTrack('faq_open', { q: typeof q === 'string' ? q : '', location: window.plLoc ? window.plLoc(e.currentTarget) : '' }); onToggle(); }} style={{ width: '100%', background: 'none', border: 'none', cursor: 'pointer', padding: '24px 0', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 20, textAlign: 'left' }}>
       <span style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 18, letterSpacing: '-0.01em', color: 'var(--fg)' }}>{q}</span>
       <iconify-icon icon="ph:plus-bold" width="18" style={{ color: 'var(--accent)', flexShrink: 0, transform: open ? 'rotate(45deg)' : 'none', transition: 'transform var(--dur-base) var(--ease-snap)' }}></iconify-icon>
     </button>
@@ -187,7 +187,7 @@ const FAQ = () => {
       "Yes, and it stays free. I built The Unit Navigator over 3 years at Monash because nobody handed me one.",
       <>If a 1-on-1 or a live cohort isn't possible for you right now, you are not locked out. The same system I run is free in 4 places: The Unit Navigator, my Tuesday newsletter on Substack, my socials (e.g., YouTube, Instagram), and the <FaqLink to="library">Library</FaqLink> (top menu, under Free), with my Dictionary, prompts and every past issue.</>,
       <>Money should never be the reason you graduate without a plan. You need time, agency and determination.</>,
-      <>When you want more than the free system, there are 2 ways to work with me. <FaqLink to="sprint">The 28-Day Career Moat Sprint</FaqLink> is the live cohort: 4 weeks building your Career Moat with me and other students on the same path. <FaqLink to="table">The Architect's Table</FaqLink> is the done-for-you 1-on-1: I run the audits, build the plan and set up the systems with you and for you, personalized to your degree, so all you do is execute.</>,
+      <>When you want more than the free system, there are 2 ways to work with me. <FaqLink to="sprint">The 28-Day Career Moat Sprint</FaqLink> is the live cohort: 4 weeks building your Career Moat with me and other students on the same path. <FaqLink to="table">The Architect's Table</FaqLink> is the 1-on-1 built together: I run the audits, build the plan and set up the systems with you, personalized to your degree, and you carry them out.</>,
     ] },
     { q: "Will this work at my university, in my country?", a: [
       "Yes. Every university sells you the same bundle at one price: The 4 Hidden Assets. The 4 Hidden Assets are the 4 separable assets bundled into every degree at a single price: Credential, Knowledge, Status, and Infrastructure. Only the fees, the units and the job market change by country.",
@@ -196,7 +196,7 @@ const FAQ = () => {
     ] },
     { q: "Do I need to be technical or good with AI?", a: [
       "No. If you've used ChatGPT or any AI chatbot at a basic level, you're ready. Every free resource comes with the exact prompts and step-by-step templates.",
-      <>In <FaqLink to="table">The Architect's Table</FaqLink>, my 8-week 1-on-1, I go further: I set up my full toolkit around your degree and walk you through it live. That covers the Degree Arbitrage and Career Moat audits with scorecards, The 3/10/50 Filter, my AI workflows, a second brain, and the mental models I use to make decisions. You learn each one by using it on your own units, with me checking your work.</>,
+      <>In <FaqLink to="table">The Architect's Table</FaqLink>, my 8-week 1-on-1, I go further: I set up my full toolkit around your degree. You watch short recorded lessons for each step, and our live time goes to your own case. That covers the Degree Arbitrage and Career Moat audits with scorecards, The 3/10/50 Filter, my AI workflows, a second brain, and the mental models I use to make decisions. You learn each one by using it on your own units, with me checking your work.</>,
     ] },
     { q: "I already have high grades (GPA, CGPA or %). Why would I need this?", a: [
       "Keep the grades. Then ask yourself 3 questions. Is there a straight line from your grades to the job you want: the pay, the work you'd actually do, the company and the city? If there is, how much of the hiring decision do grades decide, in this era and in your country? In the US, only 42% of employers plan to screen graduates by GPA in 2026, down from 73% in 2019 (NACE Job Outlook 2026). And what decides the rest?",

@@ -170,13 +170,13 @@ const StickyCTA = ({ onCTA, route }) => {
       opacity: visible ? 1 : 0,
       transition: 'transform var(--dur-slow) var(--ease-out), opacity var(--dur-base) var(--ease-out)',
     }}>
-      <div style={{
+      <div className="pl-sticky-pill" style={{
         pointerEvents: 'auto', display: 'flex', alignItems: 'center', gap: 18, flexWrap: 'wrap', justifyContent: 'center',
         background: 'var(--slate-900-a92)', backdropFilter: 'blur(16px) saturate(160%)', WebkitBackdropFilter: 'blur(16px) saturate(160%)',
         border: '1px solid var(--border-strong)', borderRadius: 'var(--radius-pill)', boxShadow: '0 12px 40px var(--black-a50)',
         padding: '10px 12px 10px 22px', maxWidth: 720,
       }}>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10, fontSize: 14, color: 'var(--fg)', fontWeight: 500 }}>
+        <span className="pl-sticky-label" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, fontSize: 14, color: 'var(--fg)', fontWeight: 500 }}>
           <span style={{ width: 7, height: 7, borderRadius: 999, background: 'var(--accent)', flexShrink: 0 }}></span>
           <span>The Unit Navigator <span style={{ color: 'var(--fg-muted)' }}>· Free</span></span>
         </span>

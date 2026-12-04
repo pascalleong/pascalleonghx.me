@@ -257,7 +257,7 @@ function DegreeCalculator() {
       </p>
 
       {tuition && salary && (
-        <button onClick={goResults} style={DS.btnDanger}>
+        <button onClick={goResults} style={DS.btnPrimary}>
           Show me the Ground Truth
         </button>
       )}
@@ -290,7 +290,7 @@ function DegreeCalculator() {
       <div style={{ ...DS.card, boxShadow:DPL.glowSoft }}>
         <DEyebrow>Capital Burn Rate</DEyebrow>
         <div style={{ fontFamily:DPL.fD, fontSize:40, fontWeight:900,
-          letterSpacing:"-0.04em", color:DPL.fg, lineHeight:1 }}>
+          letterSpacing:"-0.04em", color:DPL.amber, textShadow:"0 0 20px rgba(245,158,11,0.5)", lineHeight:1 }}>
           {R.c.cur}<AnimatedNumber value={Math.round(R.burnPerHour)} />
           <span style={{ fontSize:16, fontWeight:500, color:DPL.fgMuted, letterSpacing:0 }}>/hr</span>
         </div>
@@ -355,7 +355,7 @@ function DegreeCalculator() {
         {[
           { l:"Breakeven",        v:<><AnimatedNumber value={R.beMonths}/> months</>,      s:`${R.beYears.toFixed(1)} years post-grad` },
           { l:"AI-adjusted ROI",  v:<><AnimatedNumber value={Math.round(R.roi)} suffix="%"/></>, s:R.roi<0?"Negative return":"Positive return", c:R.roi<0?DPL.red:DPL.green },
-          { l:"Salary at breakeven", v:<>{R.c.cur}<AnimatedNumber value={Math.round(R.salaryBe)}/></>, s:R.salaryBe<R.annual?"AI-compressed":"Intact" },
+          { l:"Salary at breakeven", v:<>{R.c.cur}<AnimatedNumber value={Math.round(R.salaryBe)}/></>, s:R.salaryBe<R.annual?"AI-compressed":"Intact", c:R.salaryBe<R.annual?DPL.amber:undefined },
           { l:"Time compression", v:<><AnimatedNumber value={Math.round(R.compression)} suffix="×"/></>, s:"AI progress multiplier" },
         ].map((m,i) => (
           <div key={i} style={DS.miniCard}>

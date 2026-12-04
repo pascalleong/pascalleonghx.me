@@ -25,12 +25,17 @@ const TkNotice = () => (
   <p style={{ fontSize: 13.5, lineHeight: 1.55, color: 'var(--fg-muted)', margin: '0 0 14px', maxWidth: '60ch' }}>Your answers are saved anonymously to improve this tool. Nothing links them to you unless you choose to email yourself the result.</p>
 );
 
-const ExposureBlock = ({ role }) => (
+// Severity pair: highest exposure is serious, significant and moderate are caution, the rest stay mint.
+const EXPOSURE_TONE = { 'Gradient 4': 'serious', 'Gradient 3': 'caution', 'Gradient 2': 'caution' };
+const ExposureBlock = ({ role }) => {
+  const tone = EXPOSURE_TONE[role.gradient];
+  return (
   <div>
-    <div style={{ fontFamily: 'var(--font-display)', fontWeight: 900, fontSize: 'clamp(30px, 5vw, 44px)', letterSpacing: '-0.04em', lineHeight: 1.05, color: 'var(--accent)' }}>{EXPOSURE_NAME[role.gradient]}</div>
+    <div style={{ fontFamily: 'var(--font-display)', fontWeight: 900, fontSize: 'clamp(30px, 5vw, 44px)', letterSpacing: '-0.04em', lineHeight: 1.05, color: tone ? 'var(--severity-' + tone + ')' : 'var(--accent)', textShadow: tone ? 'var(--severity-' + tone + '-glow)' : undefined }}>{EXPOSURE_NAME[role.gradient]}</div>
     <div style={{ ...tkMono, fontSize: 10.5, letterSpacing: '0.08em', textTransform: 'none', lineHeight: 1.6, color: 'var(--fg-muted)', marginTop: 12, maxWidth: '64ch' }}>{tkSource(role)}</div>
   </div>
-);
+  );
+};
 
 const TkPanel = ({ children, glow, style }) => (
   <div className={glow ? 'chosen-glow' : ''} style={{ background: 'var(--bg-card)', border: '1px solid ' + (glow ? 'var(--accent)' : 'var(--border)'), borderRadius: 'var(--radius-lg)', padding: 'clamp(20px, 3vw, 28px)', ...style }}>{children}</div>
@@ -38,25 +43,24 @@ const TkPanel = ({ children, glow, style }) => (
 
 const ResultEmail = ({ tool, summary }) => {
   const [email, setEmail] = React.useState('');
-  const [tue, setTue] = React.useState(false);
   const [done, setDone] = React.useState(false);
   return (
     <TkPanel>
       {done ? (
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <iconify-icon icon="ph:check-circle-bold" width="22" style={{ color: 'var(--accent)', flexShrink: 0 }}></iconify-icon>
-          <span style={{ fontSize: 15, fontWeight: 600, color: 'var(--fg)', lineHeight: 1.45 }}>Check your inbox. Your result is on its way.</span>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+            <iconify-icon icon="ph:check-circle-bold" width="22" style={{ color: 'var(--accent)', flexShrink: 0 }}></iconify-icon>
+            <span style={{ fontSize: 15, fontWeight: 600, color: 'var(--fg)', lineHeight: 1.45 }}>You're in. Take a screenshot of this result now to keep it.</span>
+          </div>
+          <InboxSteps lead="My welcome email brings you The Unit Navigator, and Tuesday's issue comes from the same address. If that email sits in Promotions or Spam, the next issues land there too." />
         </div>
       ) : (
-        <form action={window.PL_LINKS.subscribeAction} method="post" onSubmit={(e) => { e.preventDefault(); if (!email) return; window.plSubscribe(email); tkRecord({ tool, summary, emailed: true, tuesday: tue }); if (tue && window.plTrack) window.plTrack('newsletter_submit', { location: window.plLoc ? window.plLoc(e.currentTarget) : '' }); setDone(true); }}>
+        <form action={window.PL_LINKS.subscribeAction} method="post" onSubmit={(e) => { e.preventDefault(); if (!email) return; window.plSubscribe(email); tkRecord({ tool, summary, emailed: true, tuesday: true }); window.plTrack && window.plTrack('newsletter_submit', { location: window.plLoc ? window.plLoc(e.currentTarget) : '' }); setDone(true); }}>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
             <input type="email" name="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Your best email" aria-label="Your best email" style={{ ...tkField, flex: '1 1 220px', width: 'auto', minWidth: 0 }} />
-            <PLButton type="submit">Email Me My Result</PLButton>
+            <PLButton type="submit">Get The Unit Navigator Free</PLButton>
           </div>
-          <label style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: 14, fontSize: 14.5, color: 'var(--fg-muted)', cursor: 'pointer', minHeight: 44 }}>
-            <input type="checkbox" checked={tue} onChange={(e) => setTue(e.target.checked)} style={{ width: 20, height: 20, accentColor: 'var(--accent)', flexShrink: 0 }} />
-            Also send me the Tuesday issue.
-          </label>
+          <div style={{ marginTop: 12, fontSize: 13.5, lineHeight: 1.5, color: 'var(--fg-muted)' }}>1 email with The Unit Navigator, then my Tuesday issue. Unsubscribe in one click.</div>
         </form>
       )}
       <div style={{ marginTop: 12, fontSize: 14.5, color: 'var(--fg-muted)' }}>Want it built with you? <a onClick={() => window.PL_NAV && window.PL_NAV('table')} style={{ color: 'var(--accent)', fontWeight: 600, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', minHeight: 44 }}>Apply For The Architect's Table</a></div>

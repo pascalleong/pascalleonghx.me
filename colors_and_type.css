@@ -101,7 +101,10 @@
 
   /* Severity pair — exception to the one-accent rule. Two-tier risk/warning
      data only (e.g. a chart comparing a worse stat to a less-bad stat).
-     Never for brand, CTAs, or general emphasis — those stay mint/teal. */
+     Never for brand, CTAs, or general emphasis — those stay mint/teal.
+     Caution = the outcome is degraded (below skill level, underemployed, a cost such as burn per hour).
+     Serious = the student is shut out (no job, job gone, no permanent job, highest AI exposure).
+     Never on offers, discounts, seat scarcity or gains; those stay mint (rule set 2026-11-29). */
   --severity-caution:      #F59E0B; /* tier 1 — lower severity */
   --severity-serious:      #EF4444; /* tier 2 — higher severity, the more alarming stat */
   --severity-caution-glow: 0 0 20px rgba(245, 158, 11, 0.5);

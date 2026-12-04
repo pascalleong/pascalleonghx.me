@@ -50,9 +50,12 @@ const SubscribeBand = ({ onNav }) => {
             <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'clamp(24px, 3vw, 32px)', letterSpacing: '-0.03em', lineHeight: 1.12, margin: 0, color: 'var(--fg)', textWrap: 'balance' }}>Know what changed for graduates this week, and the 1 move to make.</h2>
           </div>
           {done ? (
-            <div style={{ display: 'flex', alignItems: 'center', gap: 12, background: 'var(--accent-soft)', border: '1px solid var(--accent)', borderRadius: 'var(--radius-md)', padding: '16px 20px' }}>
-              <iconify-icon icon="ph:check-circle-bold" width="22" style={{ color: 'var(--accent)' }}></iconify-icon>
-              <span style={{ fontSize: 15, fontWeight: 600, color: 'var(--fg)' }}>You're in. Your first issue lands on Tuesday.</span>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12, background: 'var(--accent-soft)', border: '1px solid var(--accent)', borderRadius: 'var(--radius-md)', padding: '16px 20px' }}>
+                <iconify-icon icon="ph:check-circle-bold" width="22" style={{ color: 'var(--accent)' }}></iconify-icon>
+                <span style={{ fontSize: 15, fontWeight: 600, color: 'var(--fg)' }}>You're in. Your first issue lands on Tuesday.</span>
+              </div>
+              <InboxSteps lead="My welcome email arrives first, with The Unit Navigator inside. Tuesday's issue comes from the same address, so if that email sits in Promotions or Spam, Tuesday's issue lands there too." />
             </div>
           ) : <SubscribeForm onDone={() => setDone(true)} />}
         </div>

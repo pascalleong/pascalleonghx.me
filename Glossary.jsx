@@ -6,15 +6,13 @@ const GLOSSARY_SRC = `### The 3/10/50 Filter
 Strategically exploiting the university infrastructure to extract massive, asymmetric market value to build your own career using minimum time, money, and cognitive load. Consists of 4 pillars.
 
 ### Academic Arbitrage
-Optimizing your unit and curriculum choices to maximize the hard skills and proof of work the market pays for, not the grades the rubric rewards.
+Optimizing your academic choices (the units you pick, who you work with, how you learn, and when and where you put in the hours) to maximize the hard skills and proof of work the market pays for, not the grades the rubric rewards.
 
 ### Identity Arbitrage
-Using who you are at university (a student, or a role like Head of PR) as a legitimate reason to reach decision-makers who would ignore you otherwise.
-
-Use it while the reason lasts, because it shrinks at graduation and ends when the fresh-grad window closes.
+Using who you are at university (a student, or a leadership role) as a legitimate reason to reach decision-makers and experts who would ignore you otherwise. Use it while the reason lasts, because it shrinks at graduation and ends when the fresh-grad window closes.
 
 ### Resource Arbitrage
-Using what your university gives you access to (money, facilities, software, clubs, events, speakers, the alumni network) for your own goals, at little or no extra cost.
+Using the 5 kinds of resources your university gives you access to (Places, Tools & info, Money, People, Programmes) for your own goals, at little or no extra cost.
 
 ### Brand Arbitrage
 Borrowing the trust of your university’s name, or anything that carries it (a club, a title, an event), so people take you seriously before you have your own proof.
