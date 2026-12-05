@@ -6,7 +6,7 @@ const homeMono = { fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: 
 const INBOX_STEPS = [
   'Open my welcome email. If you cannot see it, check Promotions and Spam.',
   'Gmail app: tap ⋮, then Move to, then Primary. On a computer, drag it onto the Primary tab. In Spam, tap Not spam.',
-  'Reply with one word. A reply tells your inbox you want my emails.',
+  'Reply "done". Any reply tells your inbox you want my emails.',
 ];
 const InboxSteps = ({ lead }) => (
   <div style={{ width: '100%', boxSizing: 'border-box', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)', padding: '16px 18px', background: 'var(--bg-card)', textAlign: 'left' }}>
@@ -25,14 +25,17 @@ const InboxSteps = ({ lead }) => (
 const NavigatorOptin = ({ id, micro }) => {
   const [done, setDone] = React.useState(false);
   const [email, setEmail] = React.useState('');
+  const [late, setLate] = React.useState(false);
+  // Email first: opening that first email teaches the inbox to file Tuesday's issue in Primary. The direct link appears only after 60 s, so nobody hits a dead end.
+  React.useEffect(() => { if (!done) return; const t = setTimeout(() => setLate(true), 60000); return () => clearTimeout(t); }, [done]);
   if (done) return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 16, maxWidth: 520 }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12, background: 'var(--accent-soft)', border: '1px solid var(--accent)', borderRadius: 'var(--radius-md)', padding: '16px 20px' }}>
-        <iconify-icon icon="ph:check-circle-bold" width="22" style={{ color: 'var(--accent)', flexShrink: 0 }}></iconify-icon>
-        <span style={{ fontSize: 15, fontWeight: 600, color: 'var(--fg)', lineHeight: 1.45 }}>You're in. Your Unit Navigator is ready. Open it now.</span>
+      <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12, background: 'var(--accent-soft)', border: '1px solid var(--accent)', borderRadius: 'var(--radius-md)', padding: '16px 20px' }}>
+        <span className="pulse-ring" aria-hidden style={{ width: 8, height: 8, borderRadius: 999, background: 'var(--accent)', flexShrink: 0, marginTop: 8 }}></span>
+        <span style={{ fontSize: 15, lineHeight: 1.5, color: 'var(--fg-muted)' }}><strong style={{ display: 'block', fontSize: 16, fontWeight: 700, color: 'var(--fg)', marginBottom: 2 }}>Check your inbox</strong>The Unit Navigator is in an email from pascalleonghx@substack.com.</span>
       </div>
-      <PLButton href={window.PL_LINKS.navigatorDuplicate}>Open The Unit Navigator</PLButton>
-      <InboxSteps lead="I also emailed you a copy of the link to keep. Tuesday's issue comes from the same address, so if that email sits in Promotions or Spam, the next issues land there too." />
+      <InboxSteps lead="Tuesday's issue comes from the same address, so if this email sits in Promotions or Spam, the next issues land there too." />
+      {late && <a href={window.PL_LINKS.navigatorDuplicate} target="_blank" rel="noopener" onClick={(e) => window.plTrack && window.plTrack('cta_click', { location: window.plLoc ? window.plLoc(e.currentTarget) : '', label: 'navigator-fallback' })} style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, fontSize: 14, color: 'var(--accent)', textDecoration: 'underline', textUnderlineOffset: 3 }}>Nothing yet? Open it here</a>}
     </div>
   );
   return (
@@ -69,7 +72,9 @@ const HomeObjections = () => (
   </section>
 );
 
-const WWM_FACTS = [['8', 'weeks'], ['5', 'pieces of work'], ['ph:seal-check-bold', 'each checked by me']];
+// Value Equation (Hormozi): fast first win, guided at every step, risk carried by me. Facts from references/value-offer.md v1.1 and delivery-plan.md v2.
+const WWM_FACTS = [['14 days', 'to your first project, live online'], ['24 h', 'my reply to any message, any day'], ['ph:shield-check-bold', 'Up to 4 more weeks with me if a piece is missing and you did your part']];
+const WWM_PROMISES = ["What to pull out of your degree's 4 Hidden Assets", 'How to use every semester you have left', 'Which career paths you can realistically win', 'How to position yourself for the companies you want'];
 const WWM_CSS = '.pl-wwm{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr);gap:clamp(24px,4vw,48px);align-items:stretch}'
   + '.pl-wwm-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}'
   + '@keyframes pl-live-glow{0%,100%{text-shadow:0 0 18px rgba(45,212,191,0.45),0 0 48px rgba(45,212,191,0.22)}50%{text-shadow:0 0 30px rgba(45,212,191,0.9),0 0 90px rgba(45,212,191,0.45)}}'
@@ -90,13 +95,16 @@ const WorkWithMe = ({ onNav }) => (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 18, justifyContent: 'center' }}>
             <div style={{ ...homeMono, color: 'var(--accent)' }}>By application only</div>
             <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 900, fontSize: 'clamp(34px, 4.6vw, 54px)', letterSpacing: '-0.045em', lineHeight: 1.0, color: 'var(--fg)', margin: 0 }}>The Architect's Table</h3>
-            <p style={{ fontSize: 'clamp(17px, 1.6vw, 19px)', lineHeight: 1.55, color: 'var(--fg-muted)', margin: 0, maxWidth: '44ch' }}>8 weeks, 1-on-1. <span style={{ color: 'var(--fg)', fontWeight: 600 }}>5 pieces of work built on your own degree</span>, each one checked by me. Built to give you clarity and certainty on 4 things, from your degree's 4 Hidden Assets to the companies you want to work for.</p>
+            <p style={{ fontSize: 'clamp(17px, 1.6vw, 19px)', lineHeight: 1.55, color: 'var(--fg-muted)', margin: 0, maxWidth: '44ch' }}>In 8 weeks, you and I build <span style={{ color: 'var(--fg)', fontWeight: 600 }}>5 pieces of work on your own degree</span>, so you leave with clarity and certainty on 4 things:</p>
+            <ol style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
+              {WWM_PROMISES.map((t, i) => <li key={t} style={{ display: 'flex', gap: 10, alignItems: 'baseline', fontSize: 16, lineHeight: 1.45, color: 'var(--fg)' }}><span style={{ fontFamily: 'var(--font-mono)', fontSize: 13, color: 'var(--accent)', flexShrink: 0 }}>{i + 1}</span><span>{t}</span></li>)}
+            </ol>
             <div className="pl-wwm-facts" style={{ marginTop: 4 }}>
               {WWM_FACTS.map(([n, l]) => (
                 <div key={l} style={{ background: 'var(--bg-elevated)', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)', padding: '14px 12px', display: 'flex', flexDirection: 'column', gap: 8, minWidth: 0 }}>
                   {n.startsWith('ph:')
                     ? <iconify-icon icon={n} width="34" height="34" style={{ color: 'var(--accent)', display: 'block' }}></iconify-icon>
-                    : <span style={{ fontFamily: 'var(--font-display)', fontWeight: 900, fontSize: 34, letterSpacing: '-0.04em', lineHeight: 1, color: 'var(--fg)' }}>{n}</span>}
+                    : <span style={{ fontFamily: 'var(--font-display)', fontWeight: 900, fontSize: 'clamp(24px, 2.6vw, 32px)', letterSpacing: '-0.04em', lineHeight: 1, color: 'var(--fg)' }}>{n}</span>}
                   <span style={{ fontSize: 13, lineHeight: 1.35, color: 'var(--fg-muted)' }}>{l}</span>
                 </div>
               ))}
@@ -116,7 +124,8 @@ const WorkWithMe = ({ onNav }) => (
               <iconify-icon icon="ph:armchair-bold" width="20" style={{ color: 'var(--accent)', flexShrink: 0 }}></iconify-icon>
               <span style={{ fontSize: 15.5, fontWeight: 700, color: 'var(--fg)' }}>Only 3 seats per round</span>
             </div>
-            <PLButton onClick={() => onNav('table')} style={{ width: '100%', marginTop: 4 }}>Apply For 1-on-1 With Pascal</PLButton>
+            <div style={{ fontSize: 14.5, lineHeight: 1.55, color: 'var(--fg-muted)' }}>When these 3 seats fill, the next round opens at 60% off, and this rate does not come back. See every week of the plan before you decide.</div>
+            <PLButton onClick={(e) => { window.plTrack && window.plTrack('cta_click', { location: window.plLoc ? window.plLoc(e.currentTarget) : '', label: 'home-wwm-see-plan' }); onNav('table'); }} style={{ width: '100%', marginTop: 4 }}>See Your Full 8-Week Plan</PLButton>
           </div>
         </div>
       </div>

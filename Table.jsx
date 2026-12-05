@@ -4,61 +4,89 @@
 const CURRENT_ROUND = 1;
 
 const TABLE_OBJECTIONS = [
-  { icon: 'fingerprint', q: 'Is this personalized, or a template?', a: 'Personalized. Every audit, plan and project is built on your own units, fees, goals and target market. That market includes employers, clients, and a business of your own.' },
-  { icon: 'arrows-clockwise', q: 'What if I fall behind?', a: 'If a piece is missing after week 8 and you did your part, we keep working 1-on-1 until it exists, for up to 4 more weeks. Your part is 2 things: attend the 3 live calls and send your weekly update in 6 of the 8 weeks.' },
+  { icon: 'fingerprint', q: 'Is this personalized, or a template?', a: 'Personalized. Every audit, plan and project is built on your own units, fees, goals and target market. That market is the employers, clients, or your own customers you want to reach.' },
+  { icon: 'arrows-clockwise', q: 'What if I fall behind?', a: 'If a piece is missing after week 8 and you did your part, we keep working 1-on-1 until it exists, for up to 4 more weeks. Your part is 2 things: attend Session 1, the progress call and Session 2, and send your weekly update in 6 of the 8 weeks.' },
   { icon: 'user-circle', q: 'Do I work with Pascal himself?', a: 'Yes. Every call, reply and review is 1-on-1 with me, never an assistant.' },
 ];
 const TABLE_PIECES = [
   ['Your Capital Burn Rate and Hurdle Rate', "See what each class hour costs you, and drop the hours that don't pay it back."],
   ['A scored Degree Arbitrage audit', 'Know which of The 4 Hidden Assets you are leaving unused.'],
   ['A scored Career Moat audit', 'See your weakest layers, and fix all of them, in priority order.'],
-  ['One shipped proof-of-work project on a page you own', 'Send the employer you want a real link to your own work, the work that shows who you are, so you hold a clear spot in their mind that no other applicant holds.'],
-  ['Your Semester Map and 90-Day Map', 'Know what to do in every semester you have left and in your next 90 days, and keep the momentum going. You keep my full student toolkit (first-principles methods, mental models, scorecards, templates, prompts, calculators and AI workflows), plus every new tool I build during your 90 days, so you can run it all without me. During the 8 weeks I reply to your weekly update within 48 hours, and I review your progress at day 30, 60 and 90.'],
+  ['One shipped proof-of-work project on a page you own', 'Send the employers, clients, or your own customers you want a real link to your own work, the work that shows who you are, so you hold a clear spot in their mind that no other applicant holds. 1 project is the minimum. If you have the time, stack 2 or 3, and I guide each one.'],
+  ['Your Semester Map and 90-Day Map', 'Know what to do in every semester you have left and in your next 90 days, and keep the momentum going. You keep my full student toolkit (first-principles methods, mental models, scorecards, templates, prompts, calculators and AI workflows), plus every new tool I build during your 90 days, so you can run it all without me. During the 8 weeks I reply to any message within 24 hours, and I review your progress at day 30, 60 and 90.'],
 ];
 
-// Sample timetable. Real days are set with each student in Session 1.
-// Each week: [touchpoint on the session day, what is due at the end of the week]
+// Sample timetable from projects/hub-business-model/curriculum/delivery-plan.md §1 and §3 (v2, 2026-12-04). Real days are set with each student in Session 1.
+// No call lengths on the site (Pascal, 2026-12-04): calls often run longer.
+// Each week: [start of week: call and lessons, during the week: guided work, end of week: what is due]
+const TABLE_RHYTHM = [
+  ['ph:play-circle-bold', 'Monday', 'New short video lessons from me teach the step before you do it.'],
+  ['ph:lightning-bold', 'Tuesday and Thursday', "Today's move: one action for the day, plus one quick recall question, so last week's lesson sticks."],
+  ['ph:clipboard-text-bold', 'Friday', 'Your weekly update (done, stuck, next) in about 5 minutes, or a 20-minute call if you prefer. I review it and tell you the next step.'],
+  ['ph:chat-circle-dots-bold', 'Any day', 'Message me about anything. I reply within 24 hours.'],
+];
 const TABLE_WEEKS = [
-  ['Live Session 1 on Zoom (90+ minutes): we map your degree, fees and goals', 'Due: 01 Capital Burn Rate and Hurdle Rate'],
-  ['Weekly check-in', 'Due: 02 Degree Arbitrage audit'],
-  ['Weekly check-in', 'Due: 03 Career Moat audit'],
-  ['Live progress call on Zoom (about 45 minutes)', 'Project scoped and started'],
-  ['Weekly check-in', 'Build week'],
-  ['Weekly check-in', 'Build week'],
-  ['Weekly check-in', 'Due: 04 Proof-of-work project, shipped'],
-  ['Live Session 2 on Zoom (60+ minutes): your Semester Map and 90-Day Map, built together', 'Due: 05 Your Semester Map and 90-Day Map'],
+  ['Session 1 on Zoom: we map your degree, fees and goals, and set your 14-day project', '5 lessons: what every hour costs, your degree as a building, knowing yourself first', 'Run the Burn Rate calculator · set up your Undergraduate OS · write your know-yourself page', 'Due: 01 Capital Burn Rate and Hurdle Rate'],
+  ['', '4 lessons: mapping your units with AI, running assignments with an AI stack, the 5 kinds of resources your university gives you, proof of work', 'Map your units with AI · run one real assignment through your AI stack · put your first project live, with a 60-second video update', 'Quick win: your first project is live'],
+  ['', '3 lessons: reaching decision-makers, recall that lasts, choosing where to compete', 'Write your first message to a decision-maker, checked by me · score 10 real job posts for one path', 'Due: 02 Degree Arbitrage audit'],
+  ['Progress call on Zoom: we choose your path, and you practise defending your work to a recruiter', '5 lessons: career capital, your options, sizing a big decision, Plan A, B and Z, your route in', 'Score your career capital · set Plan A, B and Z · draw your career route', 'Due: 03 Career Moat audit'],
+  ['', '5 lessons: picking units, placing them across semesters, cutting low-value work (ROI triage)', 'Guided build week: rank your electives · triage this semester · send 5 messages to people a step ahead of you', 'Guided build week: I check every step'],
+  ['', '4 lessons: your semester plan, checking your claims, choosing one clear label', 'Guided build week: plan every semester you have left · check every claim on your CV · pick the one label people remember you by', 'Due: 05 Semester Map'],
+  ['', '4 lessons: your name stack, your first 3 people, finishing proof that gets seen', 'Guided build week: finish your proof page for your target companies · line up your first 3 people', 'Due: 04 Proof-of-work project, shipped'],
+  ['Session 2 on Zoom: you show what you built, see your before and after, and we build your 90-Day Map together', '3 lessons: your 90 days, handing repeat work to AI agents, one weekly review that runs your whole toolkit', 'Hand one repeat task to an AI agent · run your first weekly review', 'Due: 05 90-Day Map'],
 ];
 const TABLE_AFTER = [
   ['Day 30', '30-Day Progress Review: early wins, obstacles and next steps'],
   ['Day 60', '60-Day Progress Review: refine the strategy and keep the momentum'],
   ['Day 90', '90-Day Progress Review: check the outcomes and plan your next phase'],
 ];
-const TABLE_DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const TABLE_PERKS = [
   '30-Day, 60-Day and 90-Day Progress Reviews after the 8 weeks',
-  'Priority access to seats in The 28-Day Career Moat Sprint, before the public waitlist',
-  'The recording of each of our 3 live Zoom calls, yours to keep (recorded only with your OK)',
-  'My full student toolkit and the recorded lessons, plus every new tool I build during your 90 days',
+  'The recording of every Zoom call we have, including any 20-minute weekly calls, yours to keep (recorded only with your OK)',
+  'My full student toolkit and every recorded lesson, plus every new tool I build during your 90 days',
+  '2 Sprint Friend Passes: 2 friends you choose get 50% off a seat in The 28-Day Career Moat Sprint when it opens',
+  '3 months of The Compound free when it opens: my paid membership where past students keep building with me after graduation, and hear first what I learn from the job market',
 ];
 
 const TABLE_FAQ = [
-  { q: 'How much does it cost?', a: "Round 1 is the founding round: 80% off the full rate. Each round has only 3 seats. When a round fills, the next one opens at 60% off, then 40%, then 20%, then the full rate. You see your exact rate right after you apply, and nothing is charged on the form. Whatever round you join in, your rate stays locked for any renewal." },
+  { q: 'How much does it cost?', a: "Round 1 is the founding round: 80% off the full rate. Each round has only 3 seats. When a round fills, the next one opens at 60% off, then 40%, then 20%, then the full rate. You see your exact rate right after you apply. The application form is free, and sending it does not mean you are accepted: we first talk it through on a free 20-minute call or on WhatsApp, and you pay only after we both agree it fits. Whatever round you join in, your rate stays locked for any renewal." },
   { q: 'What happens before I pay?', a: [
     'We talk first, in a free 20-minute call or on WhatsApp. I look at your situation, your goals, your course and unit selection, and your timing.',
     'If the 1-on-1 suits you, you have my full commitment for the 8 weeks and the 90 days after. If it will not give you full value, I will tell you straight, and I will not take your money. Nothing is charged, and there is no pressure to join. I value your time, my time and your money.',
   ] },
   { q: 'What if I change my mind?', a: "Cancel any time before Session 1 and you get a full refund. You do not need to give a reason. Once Session 1 starts, the fee is non-refundable, because Session 1 is where we design your academic and projected career blueprint, and the rest of the 8 weeks is built on it. The full rules are on the Refund Policy page." },
   { q: 'How long does it take?', a: '8 weeks of 1-on-1 work, plus 90 days of follow-up support, with progress reviews at day 30, 60 and 90.' },
-  { q: 'Why choose me?', a: [
-    'Each of the 5 pieces rests on something I studied, used on myself, or did with real people.',
-    "Capital Burn Rate and Hurdle Rate: I majored in Finance at Monash. My units covered financial modelling, corporate valuation, and investments and portfolio management. My economics electives covered how people and firms make decisions. I've run these numbers on my own degree for a few years.",
-    'Degree Arbitrage audit: I priced my own degree (RM120k+ without scholarships) and learned to pull value from all 4 Hidden Assets. I also study how education works in the countries I serve. Monash\'s motto, Ancora Imparo ("I am still learning"), is how I live.',
-    'Career Moat audit: as the founding Head of Public Relations at the Monash Blockchain Club, I worked with founders and C-suite executives and heard what they look for when they hire. I follow AI and Web3 almost every day, and every Tuesday my newsletter shares 3 education and AI insights, 2 mental models and 1 execution framework. I also just graduated, so you learn from a peer who sat where you sit.',
-    'Proof-of-work project: I majored in Digital Marketing. My focus is strategy: how anyone, in any field, gets their work seen by the right people.',
-    'Your Semester Map and 90-Day Map: we build them together, and I stay with you through 3 progress reviews over the next 90 days.',
-    "Goals come first. We start from what you want your life to look like, using your strengths, the job market and your university, then work backward to this semester. Grades count as 1 asset out of 4. I won't push you to chase marks, or money at any cost.",
-  ] },
 ];
+// Authority section. Facts from pascal-story (04-proof, 01-facts, ST08, ST31, ST33); the About page holds the full record.
+const TABLE_WHY = [
+  ['A system built and tested on my own degree.', 'Degree Arbitrage and the Career Moat are one system I built: Degree Arbitrage is the method, and the Career Moat is the result. I tested its numbers on my own degree for a few years, starting with one: RM208, what 1 class hour cost me before my scholarship. You will not find this system anywhere else, and you run the same numbers in your own currency (₹, RM, US$ or any other).'],
+  ['Ranked 1st in the business stream at Monash University Foundation Year, and earned the Monash High Achiever Scholarship.', 'So I know the grade game from the top, and what it costs: 12+ hours a day, Sundays included, for a rank that moved my career almost nowhere. That is why we start from the life you want and work backward to this semester. Grades count as 1 asset out of 4.'],
+  ['Secured 10+ Web3 sponsors and strategic partners as the founding Head of Public Relations at the Monash Blockchain Club.', 'I proposed the role to the club president, then led the team that reached founders and C-suite executives. That taught me what decision-makers look for, and how a student title opens their door. You learn to use yours while it lasts.'],
+  ['Ranked 3rd at my real estate agency as a part-timer, against full-time agents: RM1.5M in property deals closed while I studied full-time.', 'I did it in my foundation year, next to a full-time timetable, by planning every hour of a 12-hour day. Closing a deal taught me how a person decides to say yes. Later I interned at an AI agent startup (October to December 2025) in marketing and business development. I use both to aim your work at the employers, clients, or your own customers you want, so they say yes to you.'],
+  ['Ran a freelance digital marketing project while studying Digital Marketing and Finance at Monash.', 'My focus is strategy: how anyone, in any field, gets their work seen by the right people. Your proof-of-work project needs the same, so it lands in front of the people who can say yes.'],
+];
+const TableWhy = () => (
+  <section style={{ padding: '120px 32px 0', maxWidth: 1000, margin: '0 auto' }}>
+    <SectionHead eyebrow="WHY WORK WITH ME" title="What I bring to your table." />
+    <div style={{ marginTop: 36, display: 'flex', flexDirection: 'column' }}>
+      {TABLE_WHY.map(([h, b], i) => (
+        <Reveal key={h} delay={i * 60}>
+          <div style={{ display: 'flex', gap: 20, alignItems: 'baseline', padding: '22px 0', borderTop: '1px solid var(--border)' }}>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: 14, color: 'var(--accent)', flexShrink: 0 }}>0{i + 1}</span>
+            <div>
+              <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 20, letterSpacing: '-0.015em', color: 'var(--fg)', lineHeight: 1.25 }}>{h}</div>
+              <div style={{ fontSize: 15.5, lineHeight: 1.55, color: 'var(--fg-muted)', marginTop: 6, maxWidth: '68ch' }}>{b}</div>
+            </div>
+          </div>
+        </Reveal>
+      ))}
+    </div>
+    <Reveal delay={320}>
+      <p style={{ fontSize: 16, lineHeight: 1.6, color: 'var(--fg-muted)', margin: '20px 0 0', maxWidth: '62ch' }}>I graduated in July 2026, so you learn from someone who sat where you sit a few months ago.</p>
+      <a href="#/about" onClick={(e) => { e.preventDefault(); window.PL_NAV && window.PL_NAV('about'); }} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, minHeight: 44, marginTop: 8, color: 'var(--accent)', fontWeight: 700, fontSize: 15.5, textDecoration: 'none' }}>More About Me<iconify-icon icon="ph:arrow-right-bold" width="16"></iconify-icon></a>
+    </Reveal>
+  </section>
+);
 const tableMono = { fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.14em', textTransform: 'uppercase' };
 
 const useWide = (q = '(min-width: 768px)') => {
@@ -74,42 +102,58 @@ const TableChip = ({ kind, children }) => {
 
 const TableTimetable = () => {
   const wide = useWide('(min-width: 900px)');
+  const cols = '64px minmax(0, 1.25fr) minmax(0, 1.25fr) minmax(0, 0.8fr)';
+  const head = ['Start of the week', 'During the week, with my guidance', 'End of the week'];
+  const Cell = ({ call, lessons }) => (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+      {call && <TableChip kind="call">{call}</TableChip>}
+      <div style={{ display: 'flex', gap: 8, alignItems: 'flex-start', fontSize: 13.5, lineHeight: 1.45, color: 'var(--fg-muted)' }}><iconify-icon icon="ph:play-circle-bold" width="16" style={{ color: 'var(--accent)', flexShrink: 0, marginTop: 1 }}></iconify-icon><span>{lessons}</span></div>
+    </div>
+  );
+  const work = { fontSize: 13.5, lineHeight: 1.5, color: 'var(--fg)' };
   return (
     <section style={{ padding: '120px 32px 0', maxWidth: 1100, margin: '0 auto' }}>
       <SectionHead eyebrow="THE TIMETABLE" title="Your 8 weeks, then 90 days, week by week." />
       <Reveal delay={80}>
-        <p style={{ fontSize: 15.5, lineHeight: 1.6, color: 'var(--fg-muted)', margin: '20px 0 0', maxWidth: '62ch' }}>A sample layout. In Session 1 we pick your real days around your classes. There are 3 live Zoom calls in the 8 weeks: Session 1 in week 1, a progress call in week 4 and Session 2 in week 8. Every week you send me one update of about 5 minutes (what you did, where you are stuck, what is next) as a voice note, a Loom or text, and I reply within 48 hours with a written or recorded review. That is the weekly check-in. Short recorded lessons teach each step before you do it, so live time goes to your own case. My full toolkit is open to you from day 1.</p>
+        <p style={{ fontSize: 15.5, lineHeight: 1.6, color: 'var(--fg-muted)', margin: '20px 0 0', maxWidth: '62ch' }}>A sample layout. In Session 1 we set your real days around your classes. You hear from me several times every week, every step comes with a short video lesson and my guidance, and my full toolkit is open to you from day 1.</p>
+      </Reveal>
+      <Reveal delay={100}>
+        <style>{'.pl-rhythm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}@media (max-width:899px){.pl-rhythm{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:559px){.pl-rhythm{grid-template-columns:minmax(0,1fr)}}'}</style>
+        <div className="pl-rhythm" data-mobile-layout="" style={{ marginTop: 28 }}>
+          {TABLE_RHYTHM.map(([icon, when, what]) => (
+            <div key={when} style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', padding: '16px 16px', display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}><iconify-icon icon={icon} width="18" style={{ color: 'var(--accent)' }}></iconify-icon><span style={{ ...tableMono, fontSize: 10.5, color: 'var(--accent)' }}>Every week · {when}</span></div>
+              <div style={{ fontSize: 14.5, lineHeight: 1.5, color: 'var(--fg)' }}>{what}</div>
+            </div>
+          ))}
+        </div>
       </Reveal>
       {wide ? (
         <Reveal delay={120}>
-          <div role="table" aria-label="8-week timetable" style={{ marginTop: 32, border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', overflow: 'hidden' }}>
-            <div role="row" style={{ display: 'grid', gridTemplateColumns: '72px minmax(0, 0.5fr) minmax(0, 2.2fr) minmax(0, 0.5fr) minmax(0, 0.5fr) minmax(0, 0.5fr) minmax(0, 2.2fr) minmax(0, 0.5fr)', background: 'var(--bg-card)', borderBottom: '1px solid var(--border)' }} data-mobile-layout="">
+          <div role="table" aria-label="8-week timetable" style={{ marginTop: 20, border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', overflow: 'hidden' }}>
+            <div role="row" style={{ display: 'grid', gridTemplateColumns: cols, background: 'var(--bg-card)', borderBottom: '1px solid var(--border)' }} data-mobile-layout="">
               <div role="columnheader" style={{ ...tableMono, fontSize: 10.5, color: 'var(--fg-muted)', padding: '12px 12px' }}>Week</div>
-              {TABLE_DAYS.map((d) => <div key={d} role="columnheader" style={{ ...tableMono, fontSize: 10.5, color: 'var(--fg-muted)', padding: '12px 8px' }}>{d}</div>)}
+              {head.map((d) => <div key={d} role="columnheader" style={{ ...tableMono, fontSize: 10.5, color: 'var(--fg-muted)', padding: '12px 12px', borderLeft: '1px solid var(--border)' }}>{d}</div>)}
             </div>
-            {TABLE_WEEKS.map(([touch, due], i) => (
-              <div key={i} role="row" data-mobile-layout="" style={{ display: 'grid', gridTemplateColumns: '72px minmax(0, 0.5fr) minmax(0, 2.2fr) minmax(0, 0.5fr) minmax(0, 0.5fr) minmax(0, 0.5fr) minmax(0, 2.2fr) minmax(0, 0.5fr)', borderTop: i ? '1px solid var(--border)' : 'none', alignItems: 'stretch' }}>
+            {TABLE_WEEKS.map(([call, lessons, task, due], i) => (
+              <div key={i} role="row" data-mobile-layout="" style={{ display: 'grid', gridTemplateColumns: cols, borderTop: i ? '1px solid var(--border)' : 'none', alignItems: 'stretch' }}>
                 <div role="rowheader" style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 18, color: 'var(--fg)', padding: '14px 12px' }}>W{i + 1}</div>
-                {TABLE_DAYS.map((d, j) => (
-                  <div key={d} role="cell" style={{ padding: 6, borderLeft: '1px solid var(--border)', minHeight: 64 }}>
-                    {j === 1 && <TableChip>{touch}</TableChip>}
-                    {j === 5 && <TableChip kind={/^Due/.test(due) ? 'due' : 'build'}>{due}</TableChip>}
-                  </div>
-                ))}
+                <div role="cell" style={{ padding: 10, borderLeft: '1px solid var(--border)' }}><Cell call={call} lessons={lessons} /></div>
+                <div role="cell" style={{ padding: 10, borderLeft: '1px solid var(--border)', ...work }}>{task}</div>
+                <div role="cell" style={{ padding: 10, borderLeft: '1px solid var(--border)' }}><TableChip kind={/^Due/.test(due) ? 'due' : 'build'}>{due}</TableChip></div>
               </div>
             ))}
           </div>
         </Reveal>
       ) : (
-        <div style={{ marginTop: 28, display: 'flex', flexDirection: 'column', gap: 12 }}>
-          {TABLE_WEEKS.map(([touch, due], i) => (
+        <div style={{ marginTop: 20, display: 'flex', flexDirection: 'column', gap: 12 }}>
+          {TABLE_WEEKS.map(([call, lessons, task, due], i) => (
             <Reveal key={i} delay={i * 30}>
-              <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', padding: '16px 16px' }}>
-                <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 18, color: 'var(--fg)', marginBottom: 10 }}>Week {i + 1}</div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                  <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}><span style={{ ...tableMono, fontSize: 10.5, color: 'var(--fg-muted)', paddingTop: 9, width: 34, flexShrink: 0 }}>Mon</span><div style={{ flex: 1, minWidth: 0 }}><TableChip>{touch}</TableChip></div></div>
-                  <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}><span style={{ ...tableMono, fontSize: 10.5, color: 'var(--fg-muted)', paddingTop: 9, width: 34, flexShrink: 0 }}>Fri</span><div style={{ flex: 1, minWidth: 0 }}><TableChip kind={/^Due/.test(due) ? 'due' : 'build'}>{due}</TableChip></div></div>
-                </div>
+              <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', padding: '16px 16px', display: 'flex', flexDirection: 'column', gap: 10 }}>
+                <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 18, color: 'var(--fg)' }}>Week {i + 1}</div>
+                <Cell call={call} lessons={lessons} />
+                <div style={work}>{task}</div>
+                <TableChip kind={/^Due/.test(due) ? 'due' : 'build'}>{due}</TableChip>
               </div>
             </Reveal>
           ))}
@@ -165,7 +209,7 @@ const TableFounding = () => (
             </div>
           ))}
         </div>
-        <p style={{ fontSize: 15, lineHeight: 1.65, color: 'var(--fg-muted)', margin: '0 0 26px', maxWidth: '62ch' }}>A round opens only when the one before it fills, and the rate you join at stays locked for any renewal. The form charges nothing. You see your exact rate right after you apply. Then we check the fit on a free 20-minute call or on WhatsApp, and you pay only after we both agree it fits. If it will not give you full value, I tell you, and you pay nothing.</p>
+        <p style={{ fontSize: 15, lineHeight: 1.65, color: 'var(--fg-muted)', margin: '0 0 26px', maxWidth: '62ch' }}>A round opens only when the one before it fills, and the rate you join at stays locked for any renewal. The application form is free, and you see your exact rate right after you apply. Sending it does not mean you are accepted: we first talk it through on a free 20-minute call or on WhatsApp, and you pay only after we both agree it fits. If it will not give you full value, I tell you, and you pay nothing.</p>
         <PLButton href={PL_LINKS.apply}>Apply For 1-on-1 With Pascal</PLButton>
       </div>
     </Reveal>
@@ -235,7 +279,7 @@ const TablePromises = () => (
       ))}
     </div>
     <Reveal delay={260}>
-      <p style={{ fontSize: 16, lineHeight: 1.6, color: 'var(--fg-muted)', margin: '20px 0 0', maxWidth: '62ch' }}>The 4 Hidden Assets are the 4 parts bundled into every degree at one price: Credential, Knowledge, Status and Infrastructure. You also get your time back: my toolkit (templates, calculators, prompts and AI workflows) and the recorded lessons are yours to keep.</p>
+      <p style={{ fontSize: 16, lineHeight: 1.6, color: 'var(--fg-muted)', margin: '20px 0 0', maxWidth: '62ch' }}>The 4 Hidden Assets are the 4 parts bundled into every degree at one price: Credential, Knowledge, Status and Infrastructure. Across all 4 you get 3 returns: time back, money back, and more from every hour. The Undergraduate OS gives you all 3: my toolkit (templates, calculators, prompts and AI workflows) and the recorded lessons, yours to keep.</p>
     </Reveal>
   </section>
 );
@@ -247,10 +291,10 @@ const TablePage = () => (
         <Reveal>
           <Eyebrow><span style={{ letterSpacing: '2.4px' }}>THE ARCHITECT'S TABLE · 1-ON-1 WITH PASCAL</span></Eyebrow>
           <h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 900, fontSize: 'clamp(38px, 5.2vw, 64px)', letterSpacing: '-0.045em', lineHeight: 1.0, margin: '24px 0 22px', color: 'var(--fg)', textWrap: 'balance' }}>
-            Turn your degree into an edge no other graduate can copy.
+            Get maximum ROI from your degree. Most graduates never will.
           </h1>
           <p style={{ fontSize: 18, lineHeight: 1.6, color: 'var(--fg-muted)', margin: '0 0 14px', maxWidth: '46ch' }}>
-            8 weeks of 1-on-1 work, built around your units, your goals and your market. Built to give you clarity and certainty on 4 things, set out below.
+            Stop competing with the thousands of graduates who hold the same degree. In 8 weeks, 1-on-1, we build your Career Moat before you graduate: the advantage only you hold, built on your own units, goals and market.
           </p>
           <p style={{ fontSize: 18, lineHeight: 1.6, color: 'var(--fg-muted)', margin: '0 0 28px', maxWidth: '46ch' }}>
             Then 90 days of follow-up support, so the plan keeps moving after we finish.
@@ -263,9 +307,9 @@ const TablePage = () => (
           <div style={{ ...tableMono, fontSize: 10.5, color: 'var(--fg-muted)', marginTop: 16, lineHeight: 1.6 }}>By application only · Free fit call before you pay · Each round has only 3 seats</div>
         </Reveal>
         <Reveal delay={120}>
-          <div className="chosen-glow" style={{ background: 'var(--bg-card)', border: '1px solid var(--accent)', borderRadius: 'var(--radius-xl)', padding: 'clamp(24px, 3vw, 34px)' }}>
-            <img src="assets/framework-capital-burn.png" alt="Capital Burn Rate framework" style={{ display: 'block', width: '100%', aspectRatio: '16 / 10', objectFit: 'cover', borderRadius: 'var(--radius-lg)' }} />
-            <div style={{ ...tableMono, fontSize: 10.5, color: 'var(--fg-muted)', marginTop: 14, lineHeight: 1.6 }}>Inside piece 01: your Capital Burn Rate</div>
+          <div className="chosen-glow" style={{ background: 'var(--bg-card)', border: '1px solid var(--accent)', borderRadius: 'var(--radius-xl)', padding: 'clamp(14px, 2.4vw, 28px)' }}>
+            <DABlueprint />
+            <div style={{ ...tableMono, fontSize: 10.5, color: 'var(--fg-muted)', marginTop: 14, lineHeight: 1.6 }}>The Degree Arbitrage Blueprint: the system we build on your degree</div>
           </div>
         </Reveal>
       </div>
@@ -315,11 +359,12 @@ const TablePage = () => (
           <div style={{ ...tableMono, color: 'var(--accent)', marginBottom: 14 }}>MY PROMISES TO YOU</div>
           <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--fg)', margin: '0 0 12px' }}><span style={{ ...tableMono, fontSize: 10.5, color: 'var(--fg-muted)', display: 'block', marginBottom: 4 }}>Before you pay</span>If the 1-on-1 will not give you full value, I tell you on the fit call, and I do not take your money.</p>
           <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--fg)', margin: '0 0 12px' }}><span style={{ ...tableMono, fontSize: 10.5, color: 'var(--fg-muted)', display: 'block', marginBottom: 4 }}>Before Session 1</span>Cancel for any reason and you get a full refund.</p>
-          <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--fg)', margin: '0 0 12px' }}><span style={{ ...tableMono, fontSize: 10.5, color: 'var(--fg-muted)', display: 'block', marginBottom: 4 }}>How I reply</span>During the 8 weeks I reply to your weekly update within 48 hours, with a written or recorded review.</p>
-          <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--fg)', margin: 0 }}><span style={{ ...tableMono, fontSize: 10.5, color: 'var(--fg-muted)', display: 'block', marginBottom: 4 }}>The guarantee</span>If a piece is missing after week 8 and you did your part, we keep working 1-on-1 until it exists, for up to 4 more weeks. Your part: attend the 3 live calls and send your weekly update in 6 of the 8 weeks.</p>
+          <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--fg)', margin: '0 0 12px' }}><span style={{ ...tableMono, fontSize: 10.5, color: 'var(--fg-muted)', display: 'block', marginBottom: 4 }}>How I reply</span>During the 8 weeks I reply to any message within 24 hours, and to every weekly update with a written or recorded review.</p>
+          <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--fg)', margin: 0 }}><span style={{ ...tableMono, fontSize: 10.5, color: 'var(--fg-muted)', display: 'block', marginBottom: 4 }}>The guarantee</span>If a piece is missing after week 8 and you did your part, we keep working 1-on-1 until it exists, for up to 4 more weeks. Your part: attend Session 1, the progress call and Session 2, and send your weekly update in 6 of the 8 weeks.</p>
         </div>
       </Reveal>
     </section>
+    <TableWhy />
     <FAQBlock items={TABLE_FAQ} />
     <CTAPanel><PLButton href={PL_LINKS.apply}>Apply For 1-on-1 With Pascal</PLButton></CTAPanel>
   </>

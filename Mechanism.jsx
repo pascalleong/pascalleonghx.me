@@ -1,136 +1,58 @@
 // MechanismSection: the Degree Arbitrage building, The 4 Hidden Assets and the 4 pillars, and the Career Moat (3 + 1).
 
-// Degree Arbitrage building, redrawn from figure da-building in artifacts/degree-arbitrage-models-v7. Edit labels here only.
-const DA_BUILDING = {
-  multiplier: { t: 'Scalable Architecture', tag: 'Multiplier', s: 'makes the moat pay you when you are not in the room' },
-  roof: {
-    t: 'Career Moat',
-    items: [
-      { t: 'Asymmetric Capability', from: 'built mainly by Academic + Resource' },
-      { t: 'Calibrated Judgment', from: 'built by reps (practice)' },
-      { t: 'Relational Equity', from: 'built mainly by Identity + Brand' },
-    ],
-  },
-  beam: { t: 'Proof of Work System', s: 'turns what you extract into proof others can check' },
-  pillars: [
-    { t: 'Academic', asset: 'Knowledge' },
-    { t: 'Resource', asset: 'Infrastructure' },
-    { t: 'Identity', asset: 'Status' },
-    { t: 'Brand', asset: 'Credential' },
-  ],
-  assetsLabel: 'The 4 Hidden Assets you already paid for',
-  hurdles: [
-    { t: 'Class-hour Hurdle Rate', s: 'higher bar' },
-    { t: 'Any-hour Hurdle Rate', s: 'lower bar' },
-  ],
-  ground: {
-    label: 'The ground: what your fees cost you per hour',
-    items: [
-      { t: 'Capital Burn Rate', s: 'price of 1 class hour' },
-      { t: 'Active Semester Burn Rate', s: 'price of 1 hour of your 40-hour week' },
-    ],
-  },
-  toolbox: { label: 'Toolbox, at university and after', items: ['Productivity', 'AI orchestration', 'Second Brain', 'Mindset', 'Mental models'] },
-  // Count of shape-tagged figures in degree-arbitrage-models-v7/index.html, checked 2026-11-29.
-  modelCount: 98,
-};
+// The Degree Arbitrage Blueprint: the SVG of figure da-building, copied byte for byte from artifacts/degree-arbitrage-models-v8/index.html (Pascal, 2026-12-04: copy the exact model, edit nothing).
+// To update, re-copy the <svg> from the models page. Only the colour variables and class rules in DAB_CSS come from that page's dark theme.
+const DA_BLUEPRINT_SVG = `<svg viewBox="0 0 640 500" role="img" aria-label="Building: burn rates as ground, two hurdle lines, four hidden assets each feeding one arbitrage, Proof of Work beam, Career Moat roof, tools frame." xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker><marker id="arA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs><rect x="30" y="12" width="580" height="290" rx="8" style="fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:5 4"/><polygon points="60,150 320,20 580,150" class="cell hi"/><text x="320.0" y="58.0" class="mut" text-anchor="middle" font-size="11">× Scalable Architecture</text><text x="320.0" y="78.0" class="acc" text-anchor="middle" font-size="16" font-weight="700">Career Moat</text><rect x="108.0" y="98.0" width="124.0" height="44.0" rx="5" class="cell"/><text x="170.0" y="116.0" class="lab" text-anchor="middle" font-size="11" font-weight="600">Asymmetric</text><text x="170.0" y="131.0" class="lab" text-anchor="middle" font-size="11" font-weight="600">Capability</text><rect x="258.0" y="98.0" width="124.0" height="44.0" rx="5" class="cell"/><text x="320.0" y="116.0" class="lab" text-anchor="middle" font-size="11" font-weight="600">Calibrated</text><text x="320.0" y="131.0" class="lab" text-anchor="middle" font-size="11" font-weight="600">Judgment</text><rect x="408.0" y="98.0" width="124.0" height="44.0" rx="5" class="cell"/><text x="470.0" y="116.0" class="lab" text-anchor="middle" font-size="11" font-weight="600">Relational</text><text x="470.0" y="131.0" class="lab" text-anchor="middle" font-size="11" font-weight="600">Equity</text><rect x="70.0" y="176.0" width="500.0" height="34.0" rx="5" class="cell hi"/><text x="320.0" y="192.0" class="acc" text-anchor="middle" font-size="12" font-weight="700">Proof of Work System</text><text x="320.0" y="205.0" class="mut" text-anchor="middle" font-size="10">turns what you extract into proof others can check</text><rect x="75.0" y="236.0" width="108.0" height="56.0" rx="5" class="cell"/><text x="129.0" y="260.0" class="lab" text-anchor="middle" font-size="12" font-weight="700">Academic</text><text x="129.0" y="276.0" class="lab" text-anchor="middle" font-size="12">Arbitrage</text><line x1="129.0" y1="352.0" x2="129.0" y2="296.0" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#ar)"/><rect x="75.0" y="354.0" width="108.0" height="34.0" rx="5" class="cell"/><text x="129.0" y="376.0" class="lab" text-anchor="middle" font-size="12" font-weight="600">Knowledge</text><line x1="129.0" y1="234.0" x2="129.0" y2="212.0" style="stroke:var(--accent);stroke-width:1.8" marker-end="url(#arA)"/><rect x="205.0" y="236.0" width="108.0" height="56.0" rx="5" class="cell"/><text x="259.0" y="260.0" class="lab" text-anchor="middle" font-size="12" font-weight="700">Resource</text><text x="259.0" y="276.0" class="lab" text-anchor="middle" font-size="12">Arbitrage</text><line x1="259.0" y1="352.0" x2="259.0" y2="296.0" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#ar)"/><rect x="205.0" y="354.0" width="108.0" height="34.0" rx="5" class="cell"/><text x="259.0" y="376.0" class="lab" text-anchor="middle" font-size="12" font-weight="600">Infrastructure</text><line x1="259.0" y1="234.0" x2="259.0" y2="212.0" style="stroke:var(--accent);stroke-width:1.8" marker-end="url(#arA)"/><rect x="335.0" y="236.0" width="108.0" height="56.0" rx="5" class="cell"/><text x="389.0" y="260.0" class="lab" text-anchor="middle" font-size="12" font-weight="700">Identity</text><text x="389.0" y="276.0" class="lab" text-anchor="middle" font-size="12">Arbitrage</text><line x1="389.0" y1="352.0" x2="389.0" y2="296.0" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#ar)"/><rect x="335.0" y="354.0" width="108.0" height="34.0" rx="5" class="cell"/><text x="389.0" y="376.0" class="lab" text-anchor="middle" font-size="12" font-weight="600">Status</text><line x1="389.0" y1="234.0" x2="389.0" y2="212.0" style="stroke:var(--accent);stroke-width:1.8" marker-end="url(#arA)"/><rect x="465.0" y="236.0" width="108.0" height="56.0" rx="5" class="cell"/><text x="519.0" y="260.0" class="lab" text-anchor="middle" font-size="12" font-weight="700">Brand</text><text x="519.0" y="276.0" class="lab" text-anchor="middle" font-size="12">Arbitrage</text><line x1="519.0" y1="352.0" x2="519.0" y2="296.0" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#ar)"/><rect x="465.0" y="354.0" width="108.0" height="34.0" rx="5" class="cell"/><text x="519.0" y="376.0" class="lab" text-anchor="middle" font-size="12" font-weight="600">Credential</text><line x1="519.0" y1="234.0" x2="519.0" y2="212.0" style="stroke:var(--accent);stroke-width:1.8" marker-end="url(#arA)"/><line x1="190.0" y1="176.0" x2="175.0" y2="146.0" style="stroke:var(--accent);stroke-width:1.8" marker-end="url(#arA)"/><line x1="450.0" y1="176.0" x2="465.0" y2="146.0" style="stroke:var(--accent);stroke-width:1.8" marker-end="url(#arA)"/><text x="110.0" y="170.0" class="mut" text-anchor="middle" font-size="9">Academic + Resource</text><text x="530.0" y="170.0" class="mut" text-anchor="middle" font-size="9">Identity + Brand</text><line x1="320.0" y1="176.0" x2="320.0" y2="146.0" style="stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 3" marker-end="url(#ar)"/><text x="338.0" y="168.0" class="mut" text-anchor="start" font-size="9">reps</text><text x="320.0" y="345.0" class="mut" text-anchor="middle" font-size="10">The 4 Hidden Assets you already paid for</text><line x1="70.0" y1="406.0" x2="312.0" y2="406.0" class="ser hi" stroke-dasharray="6 4"/><line x1="328.0" y1="418.0" x2="570.0" y2="418.0" class="ser hi" stroke-dasharray="6 4"/><text x="191.0" y="400.0" class="acc" text-anchor="middle" font-size="10" font-weight="600">Class-hour Hurdle Rate (higher bar)</text><text x="449.0" y="412.0" class="acc" text-anchor="middle" font-size="10" font-weight="600">Any-hour Hurdle Rate (lower bar)</text><rect x="70.0" y="424.0" width="242.0" height="40.0" rx="5" class="cell"/><text x="191.0" y="441.0" class="lab" text-anchor="middle" font-size="12" font-weight="600">Capital Burn Rate</text><text x="191.0" y="456.0" class="mut" text-anchor="middle" font-size="10">price of 1 class hour</text><rect x="328.0" y="424.0" width="242.0" height="40.0" rx="5" class="cell"/><text x="449.0" y="441.0" class="lab" text-anchor="middle" font-size="12" font-weight="600">Active Semester Burn Rate</text><text x="449.0" y="456.0" class="mut" text-anchor="middle" font-size="10">price of 1 hour of your 40-hour week</text><line x1="40.0" y1="472.0" x2="600.0" y2="472.0" class="ax"/><text x="320.0" y="490.0" class="mut" text-anchor="middle" font-size="10">The ground: what your fees cost you per hour</text><text x="320.0" y="312.0" class="mut" text-anchor="middle" font-size="9">Dashed frame = The Undergraduate OS: tools you use now (uni) and later (career)</text><text x="320.0" y="324.0" class="mut" text-anchor="middle" font-size="9">Productivity · AI orchestration · Second Brain · Mindset · Mental models</text></svg>`;
+// Models behind the Blueprint, 2026-12-04: 115 in model-register.csv, 100 of them drawn in degree-arbitrage-models-v8. Copy says "More than 100".
+const DAB_CSS = '.dab-svg{--bg:#020817;--card:#0F1A30;--fg:#F1F5F9;--muted:#8A9BB5;--border:#1B2942;--strong:#2C3E5C;--accent:#2DD4BF;--soft:rgba(45,212,191,.10);--alert:#F59E0B;--alert-soft:rgba(245,158,11,.12);--danger:#EF4444;--danger-soft:rgba(239,68,68,.12);background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px;font-family:Inter,system-ui,sans-serif}'
+  + '.dab-svg svg{width:100%;height:auto;color:var(--fg);display:block}.dab-svg .lab{fill:var(--fg)}.dab-svg .mut{fill:var(--muted)}.dab-svg .acc{fill:var(--accent)}.dab-svg .alert{fill:var(--alert)}'
+  + '.dab-svg .cell{fill:var(--bg);stroke:var(--strong);stroke-width:1.2}.dab-svg .cell.hi{fill:var(--soft);stroke:var(--accent);stroke-width:2}.dab-svg .cell.warn{fill:var(--alert-soft);stroke:var(--alert);stroke-width:2}.dab-svg .cell.danger{fill:var(--danger-soft);stroke:var(--danger);stroke-width:2}'
+  + '.dab-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}.dab-hint{display:none}'
+  + '@media (max-width:639px){.dab-svg{padding:10px}.dab-scroll svg{min-width:600px}.dab-hint{display:block}}';
 
-const dabMono = { fontFamily: 'var(--font-mono)', fontSize: 10.5, letterSpacing: '0.12em', textTransform: 'uppercase' };
+// Caption, bottom to top, in the same order as the figure. Grade 5 wording (Pascal, 2026-12-04).
+const DAB_STEPS = [
+  'The ground. Your fees put a price on every hour of your degree. The two lines above it are the bar each hour has to clear.',
+  'The 4 pillars of Degree Arbitrage: Academic, Resource, Identity and Brand Arbitrage. Your fees already paid for The 4 Hidden Assets, and each pillar pulls one of them out of your degree. Academic pulls out Knowledge. Resource pulls out Infrastructure. Identity pulls out Status. Brand pulls out Credential.',
+  'The Proof of Work System. It turns what you pull out into proof that other people can check, like a project, a page or a result.',
+  'The roof is your Career Moat: the edge only you hold. It has 3 parts: rare skills (Asymmetric Capability), good judgment (Calibrated Judgment) and people who trust you (Relational Equity). Scalable Architecture, at the very top, makes that edge keep paying you when you are not in the room.',
+  'The dashed frame is The Undergraduate OS, your toolbox for the whole building: Productivity, AI orchestration, Second Brain, Mindset and Mental models.',
+];
 
-const DABuilding = () => {
-  const b = DA_BUILDING;
-  return (
-    <figure aria-label="The Degree Arbitrage Blueprint" style={{ margin: '44px 0 0' }}>
-      <style>{'.dab-pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.dab-roof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.dab-ground{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media (max-width:560px){.dab-pillars{grid-template-columns:repeat(2,minmax(0,1fr))}.dab-roof{gap:6px}.dab-frame{padding:14px 10px 12px!important}.dab-cell{padding:10px 6px!important}.dab-rt{font-size:12.5px!important}.dab-rf{font-size:11px!important}.dab-pillars .dab-cell{min-height:100px!important}}'}</style>
-      <div style={{ maxWidth: 860, margin: '0 auto' }}>
-        <Reveal>
-          <div style={{ display: 'flex', justifyContent: 'center' }}>
-            <div style={{ border: '1px dashed var(--accent)', borderRadius: 999, padding: '8px 18px', textAlign: 'center', background: 'var(--accent-soft)' }}>
-              <span style={{ fontWeight: 700, fontSize: 15, color: 'var(--fg)' }}><span style={{ color: 'var(--accent)' }}>× </span>{b.multiplier.t}</span>
-              <span style={{ ...dabMono, color: 'var(--accent)', marginLeft: 8 }}>{b.multiplier.tag}</span>
-              <div style={{ fontSize: 13, color: 'var(--fg-muted)', marginTop: 2 }}>{b.multiplier.s}</div>
-            </div>
-          </div>
-        </Reveal>
-        <div className="dab-frame" style={{ marginTop: 14, border: '1px dashed var(--border-strong)', borderRadius: 'var(--radius-lg)', padding: '22px 20px 16px' }}>
-          <Reveal delay={60}>
-            <div aria-hidden="true" style={{ height: 'clamp(28px, 6vw, 52px)', margin: '0 4%', background: 'linear-gradient(180deg, var(--accent), var(--accent-press))', clipPath: 'polygon(50% 0, 100% 100%, 0 100%)' }}></div>
-            <div style={{ background: 'var(--bg-card)', border: '1px solid var(--accent)', borderRadius: 'var(--radius-md)', padding: '14px 12px', boxShadow: 'var(--glow-mint-soft)' }}>
-              <div style={{ textAlign: 'center', fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 20, letterSpacing: '-0.02em', color: 'var(--accent)', marginBottom: 12 }}>{b.roof.t}</div>
-              <div className="dab-roof">
-                {b.roof.items.map((r) => (
-                  <div key={r.t} className="dab-cell" style={{ background: 'var(--bg-elevated)', border: '1px solid var(--border)', borderRadius: 'var(--radius-sm, 8px)', padding: '12px 12px', textAlign: 'center' }}>
-                    <div className="dab-rt" style={{ fontWeight: 700, fontSize: 14, lineHeight: 1.3, color: 'var(--fg)' }}>{r.t}</div>
-                    <div className="dab-rf" style={{ fontSize: 12, lineHeight: 1.4, color: 'var(--fg-muted)', marginTop: 4 }}>{r.from}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </Reveal>
-          <Reveal delay={120}>
-            <div style={{ marginTop: 10, background: 'var(--bg-elevated)', border: '1px solid var(--border-strong)', borderRadius: 'var(--radius-md)', padding: '12px 14px', textAlign: 'center' }}>
-              <div style={{ fontWeight: 700, fontSize: 15, color: 'var(--fg)' }}>{b.beam.t}</div>
-              <div style={{ fontSize: 13, lineHeight: 1.4, color: 'var(--fg-muted)', marginTop: 2 }}>{b.beam.s}</div>
-            </div>
-          </Reveal>
-          <Reveal delay={180}>
-            <div className="dab-pillars" style={{ marginTop: 10 }}>
-              {b.pillars.map((p) => (
-                <div key={p.t} className="dab-cell" style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)', padding: '16px 10px 12px', textAlign: 'center', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', minHeight: 132 }}>
-                  <div>
-                    <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 16, letterSpacing: '-0.01em', color: 'var(--fg)' }}>{p.t}</div>
-                    <div style={{ fontSize: 12.5, color: 'var(--fg-muted)' }}>Arbitrage</div>
-                  </div>
-                  <div style={{ borderTop: '1px solid var(--border)', paddingTop: 8, marginTop: 12, ...dabMono, letterSpacing: '0.06em', fontSize: 10.5, color: 'var(--accent)', overflowWrap: 'anywhere' }}>{p.asset}</div>
-                </div>
-              ))}
-            </div>
-            <div style={{ ...dabMono, color: 'var(--fg-muted)', textAlign: 'center', marginTop: 10 }}>{b.assetsLabel}</div>
-          </Reveal>
-          <div style={{ marginTop: 16, paddingTop: 12, borderTop: '1px dashed var(--border-strong)', textAlign: 'center' }}>
-            <div style={{ ...dabMono, color: 'var(--fg-subtle)' }}>{b.toolbox.label}</div>
-            <div style={{ fontSize: 13, lineHeight: 1.5, color: 'var(--fg-muted)', marginTop: 4 }}>{b.toolbox.items.join(' · ')}</div>
-          </div>
-        </div>
-        <Reveal delay={240}>
-          <div style={{ marginTop: 16, display: 'flex', flexDirection: 'column', gap: 8 }}>
-            {b.hurdles.map((h, i) => (
-              <div key={h.t}>
-                <div style={{ fontSize: 12.5, color: i === 0 ? 'var(--accent)' : 'var(--fg-muted)', marginBottom: 4 }}><span style={{ fontWeight: 700 }}>{h.t}</span> · {h.s}</div>
-                <div aria-hidden="true" style={{ borderTop: `2px dashed ${i === 0 ? 'var(--accent)' : 'var(--fg-subtle)'}` }}></div>
-              </div>
-            ))}
-          </div>
-          <div style={{ marginTop: 12, background: 'var(--bg-elevated)', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)', padding: '12px' }}>
-            <div className="dab-ground">
-              {b.ground.items.map((g) => (
-                <div key={g.t} style={{ textAlign: 'center' }}>
-                  <div style={{ fontWeight: 700, fontSize: 14, lineHeight: 1.3, color: 'var(--fg)' }}>{g.t}</div>
-                  <div style={{ fontSize: 12, lineHeight: 1.4, color: 'var(--fg-muted)', marginTop: 2 }}>{g.s}</div>
-                </div>
-              ))}
-            </div>
-            <div style={{ ...dabMono, color: 'var(--fg-subtle)', textAlign: 'center', marginTop: 10 }}>{b.ground.label}</div>
-          </div>
-        </Reveal>
-      </div>
-      <figcaption style={{ fontSize: 16, lineHeight: 1.65, color: 'var(--fg-muted)', margin: '26px auto 0', maxWidth: '62ch', textWrap: 'pretty' }}>
-        This is The Degree Arbitrage Blueprint. Read it from the ground up. Your fees set the price of every hour. Those fees already bought The 4 Hidden Assets. Each pillar pulls one out, the Proof of Work System turns it into proof others can check, and the Career Moat sits on top. Behind these floors sit {b.modelCount} drawn models. Picking the few your degree needs, in the right order, is the work I do with you.
-      </figcaption>
-    </figure>
-  );
-};
+// Drawn 640 wide. On phones it keeps a readable size and scrolls sideways inside its own box.
+const DABlueprint = ({ label }) => (
+  <div>
+    <style>{DAB_CSS}</style>
+    <div className="dab-svg">
+      <div className="dab-scroll" role="img" aria-label={label || 'The Degree Arbitrage Blueprint'} dangerouslySetInnerHTML={{ __html: DA_BLUEPRINT_SVG }} />
+    </div>
+    <div className="dab-hint" style={{ fontFamily: 'var(--font-mono)', fontSize: 10.5, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--fg-muted)', marginTop: 8 }}>Swipe sideways to see all of it</div>
+  </div>
+);
+
+const DABuilding = () => (
+  <figure aria-label="The Degree Arbitrage Blueprint" style={{ margin: '44px 0 0' }}>
+    <div style={{ maxWidth: 860, margin: '0 auto' }}><Reveal><DABlueprint /></Reveal></div>
+    <figcaption style={{ fontSize: 16, lineHeight: 1.65, color: 'var(--fg-muted)', margin: '26px auto 0', maxWidth: '62ch', textWrap: 'pretty' }}>
+      <span style={{ color: 'var(--fg)', fontWeight: 600 }}>This is The Degree Arbitrage Blueprint. Read it from the bottom up.</span>
+      <ol style={{ margin: '12px 0 0', paddingLeft: 22, display: 'flex', flexDirection: 'column', gap: 8 }}>
+        {DAB_STEPS.map((t) => <li key={t}>{t}</li>)}
+      </ol>
+      <span style={{ display: 'block', marginTop: 14, color: 'var(--fg)' }}>More than 100 models sit behind this Blueprint, and I keep adding more. In a 1-on-1, I pick the ones your degree needs, set the order you use them in, and we use them on your degree together.</span>
+    </figcaption>
+  </figure>
+);
 
 const MECH_ASSETS = [
-  { asset: 'Credential', pillar: 'Brand Arbitrage', icon: 'seal-check', d: "Borrowing the trust of your university's name, or anything that carries it (a club, a title, an event), so people take you seriously before you have your own proof." },
-  { asset: 'Knowledge', pillar: 'Academic Arbitrage', icon: 'books', d: 'Optimizing your academic choices (the units you pick, who you work with, how you learn, and when and where you put in the hours) to maximize the hard skills and proof of work the market pays for, not the grades the rubric rewards.' },
-  { asset: 'Status', pillar: 'Identity Arbitrage', icon: 'door-open', d: 'Using who you are at university (a student, or a leadership role) as a legitimate reason to reach decision-makers and experts who would ignore you otherwise. Use it while the reason lasts, because it shrinks at graduation and ends when the fresh-grad window closes.' },
-  { asset: 'Infrastructure', pillar: 'Resource Arbitrage', icon: 'buildings', d: 'Using the 5 kinds of resources your university gives you access to (Places, Tools & info, Money, People, Programmes) for your own goals, at little or no extra cost.' },
+  { asset: 'Credential', pillar: 'Brand Arbitrage', icon: 'seal-check', d: "Borrowing the trust of your university's name, or anything that carries it (a club, a title, an event), so people take you seriously before you have your own proof.", w: "Stays after graduation, and fades slowly as the names on your CV get older." },
+  { asset: 'Knowledge', pillar: 'Academic Arbitrage', icon: 'books', d: 'Optimizing 5 academic choices so your studies give you the hard skills and proof of work the market pays for, with your grades kept at the level you need:', list: ["How you learn.", "The units you pick, and what each one is for.", "How many hours each task gets.", "When and where you put in those hours.", "Who you work with."], w: "Ends on graduation day, when lectures, tutors and marking stop. What you learned stays with you." },
+  { asset: 'Status', pillar: 'Identity Arbitrage', icon: 'door-open', d: 'Using who you are at university (a student, or a leadership role) as a legitimate reason to reach decision-makers and experts who would ignore you otherwise.', w: "Drops on graduation day, when you stop being a student. It ends when you stop counting as a fresh grad, about 1 to 3 years later." },
+  { asset: 'Infrastructure', pillar: 'Resource Arbitrage', icon: 'buildings', d: 'Using the 5 kinds of resources your university gives you access to (Places, Tools & info, Money, People, Programmes) for your own goals, at little or no extra cost.', w: "Ends when your student account closes, often weeks after graduation. Then only a few alumni perks stay. Check your own university's date." },
 ];
 
 // Wording matches the Career Moat entry in Glossary.jsx and the Notion Dictionary.
 const MOAT_TERMS = [
-  { t: 'Asymmetric Capability', d: 'the polymathic synthesis of unrelated disciplines and ruthless critical thinking, applied to a high-value market gap.', q: 'can you do the rare thing' },
+  { t: 'Asymmetric Capability', d: 'a rare mix of skills from fields that look far apart, combined and aimed at a high-value gap the market pays for.', q: 'can you do the rare thing' },
   { t: 'Calibrated Judgment', d: 'the ability to choose the right problem and the right move under uncertainty, before the market confirms the answer.', q: 'do you point it at the right thing' },
   { t: 'Relational Equity', d: 'your deep human network, your personal brand, and the unquantifiable trust you hold with decision-makers.', q: 'do people trust you to do it' },
   { t: 'Scalable Architecture', mult: true, d: "the systems that decouple a moat's payout from your hourly presence.", q: "does it work when you're not in the room" },
@@ -156,6 +78,8 @@ const MechanismSection = ({ hideEyebrow }) => (
               Extracted by <span style={{ color: 'var(--accent)' }}>{a.pillar}</span>
             </div>
             <p style={{ fontSize: 15, lineHeight: 1.6, color: 'var(--fg-muted)', margin: 0 }}>{a.d}</p>
+            {a.list && <ol style={{ margin: 0, paddingLeft: 22, display: 'flex', flexDirection: 'column', gap: 4, fontSize: 15, lineHeight: 1.5, color: 'var(--fg)' }}>{a.list.map((t) => <li key={t}>{t}</li>)}</ol>}
+            {a.w && <p style={{ fontSize: 14, lineHeight: 1.55, color: 'var(--fg-muted)', margin: 'auto 0 0', paddingTop: 12, borderTop: '1px solid var(--border)' }}><span style={{ fontFamily: 'var(--font-mono)', fontSize: 10.5, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--accent)', marginRight: 8 }}>Window</span>{a.w}</p>}
           </div>
         </Reveal>
       ))}
@@ -178,4 +102,4 @@ const MechanismSection = ({ hideEyebrow }) => (
   </section>
 );
 
-Object.assign(window, { MechanismSection, DA_BUILDING });
+Object.assign(window, { MechanismSection, DABlueprint, DABuilding });

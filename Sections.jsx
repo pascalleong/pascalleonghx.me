@@ -24,7 +24,7 @@ const TruthSection = () => (
 const Pillars = ({ theme }) => {
   const items = [
     { icon: 'compass', title: 'Navigate the game', body: 'Outsmart the university game. Map where the market is actually going against Macro-Trends, not where the syllabus points you.' },
-    { icon: 'hourglass', title: 'Reclaim your time', body: 'Calculate your Capital Burn Rate. The 3-Phase Syllabus Audit reclaims roughly 20 hours a week from low-liquidity busywork.' },
+    { icon: 'hourglass', title: 'Reclaim your time', body: 'Calculate your Capital Burn Rate. Run The 3-Phase Syllabus Audit and gain back about 20 hours a week from low-liquidity busywork.' },
     { icon: 'lightbulb', title: 'Compound your edge', body: 'Reinvest that time into high-liquidity skills and mental models. Use AI to break the university\'s Information Asymmetry.' },
   ];
   return (
@@ -76,7 +76,7 @@ const ProductShowcase = ({ onCTA }) => {
             Your degree is the default.<br />This is the edge.
           </h2>
           <p style={{ fontSize: 16, lineHeight: 1.65, color: 'var(--fg-muted)', margin: '0 0 28px', maxWidth: '46ch' }}>
-            A single Notion system that audits where your hours actually go, then redirects them toward the skills the market will pay for. Built to reclaim ~20 hours a week.
+            A single Notion system that audits where your hours actually go, then redirects them toward the skills the market will pay for. Built to help you gain back about 20 hours a week.
           </p>
           <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 32px', display: 'flex', flexDirection: 'column', gap: 12 }}>
             {features.map((f) => (

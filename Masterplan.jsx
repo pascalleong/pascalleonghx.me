@@ -15,7 +15,7 @@ const ValueLadder = ({ onCTA, onNewsletter }) => {
     {
       n: '02', tag: 'Free for students', icon: 'compass',
       title: 'The Unit Navigator',
-      body: 'The duplicable Notion system. Audit your degree, calculate your Capital Burn Rate, and reclaim ~20 hours a week.',
+      body: 'The duplicable Notion system. Audit your degree, calculate your Capital Burn Rate, and gain back about 20 hours a week.',
       cta: 'Get The Unit Navigator Free', onClick: onCTA, lift: 0,
     },
     {

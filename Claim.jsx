@@ -10,7 +10,7 @@ const NavigatorClaim = () => {
     return () => window.removeEventListener('resize', f);
   }, []);
   const features = [
-    ['Phase 1 · The Reality Check', 'So you can see your 2 Burn Rates (what 1 hour of your degree costs you, in ₹, RM or $) and your Hurdle Rate, the minimum return an hour must clear.'],
+    ['Phase 1 · The Reality Check', 'So you can see your 2 Burn Rates (what 1 hour of your degree costs you, in your own currency: ₹, RM, US$ or any other) and your Hurdle Rate, the minimum return an hour must clear.'],
     ['Phase 2 · The Ikigai Engine', 'So you can set your Required Skill Stack: the 3 hard skills this year has to install, checked against where the market is still paying.'],
     ['Phase 3 · Execution', 'So you can get Ground Truth on any unit before you enroll, using 4 tactics: seniors, your future lecturer, live job ads and AI.'],
     ['The Best CO-STAR AI Prompt for unit selection', 'So you can get a take, audit or skip call on every unit, with the syllabus lines as evidence.'],
@@ -41,8 +41,7 @@ const NavigatorClaim = () => {
                   </div>
                 ))}
               </div>
-              <NavigatorOptin id="navigator-form" micro="Free. You also get the Tuesday issue. Unsubscribe in one click." />
-              <p style={{ fontSize: 14, lineHeight: 1.55, color: 'var(--fg-muted)', margin: '14px 0 0', maxWidth: '52ch' }}>Why your email: it's where I send your Notion link, plus one short issue every Tuesday with 1 move to make that week.</p>
+              <NavigatorOptin id="navigator-form" micro={<>Free. Your email gets your Notion link first. Then every Tuesday you get one short issue: 3 things happening in education and AI, 2 mental models to think with, and 1 thing to do that week. Unsubscribe in one click. <a href="#/kit" onClick={(e) => { e.preventDefault(); window.PL_NAV && window.PL_NAV('kit'); }} style={{ color: 'var(--accent)', fontWeight: 600, textDecoration: 'none', whiteSpace: 'nowrap' }}>See The Tuesday Issue</a></>} />
             </div>
             <div>
               <div style={{ borderRadius: 'var(--radius-lg)', border: '1px solid var(--border)', background: 'var(--bg-card)', padding: 'clamp(20px, 3vw, 32px)' }}>
@@ -52,7 +51,7 @@ const NavigatorClaim = () => {
                   <div style={{ display: 'flex', gap: 4, height: 56, marginBottom: 28 }}><div style={{ width: '74%', background: '#334155', color: '#E2E8F0', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '0 8px', minWidth: 0, fontSize: 'clamp(10px, 1.1vw, 13px)', fontWeight: 700, lineHeight: 1.25 }}>Busywork</div><div style={{ width: '26%', background: '#64748B', color: '#F8FAFC', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '0 8px', minWidth: 0, fontSize: 'clamp(10px, 1.1vw, 13px)', fontWeight: 700, lineHeight: 1.25 }}>Skills</div></div>
                 <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--accent)', marginBottom: 10 }}>After the audit: building a moat</div>
                   <div style={{ display: 'flex', gap: 4, height: 56, marginBottom: 28 }}><div style={{ width: '40%', background: '#334155', color: '#E2E8F0', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '0 8px', minWidth: 0, fontSize: 'clamp(10px, 1.1vw, 13px)', fontWeight: 700, lineHeight: 1.25 }}>Required minimum</div><div style={{ width: '60%', background: 'var(--accent)', color: '#020817', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '0 8px', minWidth: 0, fontSize: 'clamp(10px, 1.1vw, 13px)', fontWeight: 700, lineHeight: 1.25, boxShadow: 'inset 0 0 0 1px var(--accent)' }}>Skills + moat</div></div>
-                <div style={{ border: '1px solid var(--accent)', borderRadius: 'var(--radius-md)', padding: '18px 16px', textAlign: 'center', fontSize: 14, lineHeight: 1.4, color: 'var(--fg-muted)', background: 'var(--accent-soft)' }}><span style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 20, color: 'var(--accent)', marginRight: 8 }}>+20 hrs / week</span>redirected from busywork into a Career Moat</div>
+                <div style={{ border: '1px solid var(--accent)', borderRadius: 'var(--radius-md)', padding: '18px 16px', textAlign: 'center', fontSize: 14, lineHeight: 1.4, color: 'var(--fg-muted)', background: 'var(--accent-soft)' }}><span style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 20, color: 'var(--accent)', display: 'block', marginBottom: 4 }}>Gain back about 20 hours a week</span>to put into your Career Moat instead of busywork</div>
                 <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10.5, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--fg-muted)', marginTop: 14, textAlign: 'center' }}>Inside Phase 1: your Capital Burn Rate. Illustration.</div>
               </div>
             </div>

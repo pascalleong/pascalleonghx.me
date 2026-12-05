@@ -11,7 +11,7 @@ window.PL_LINKS = {
   navigatorDuplicate: "https://pascalleonghx.notion.site/The-Unit-Navigator-v4-updated-Sept-18-2f5d22b726a980669066d03fa223f161",
   terms: "terms.html", refund: "refund.html", privacy: "privacy.html", contact: "contact.html",
   ga4Id: "G-PV2KYCSX74",
-  clarityId: "CLARITY_ID_HERE"
+  clarityId: "znkh3z3v4u"
 };
 
 const NavMenu = ({ label, items, active, onNav }) => {

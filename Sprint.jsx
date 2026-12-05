@@ -1,10 +1,10 @@
 // SprintPage: The 28-Day Career Moat Sprint waitlist.
 
 const SPRINT_WEEKS = [
-  'Capital Burn Rate and Hurdle Rate, built live. You leave with your own numbers.',
-  'The 4 pillars of Degree Arbitrage, run live on two volunteer degrees. You leave with your own 4-pillar audit.',
-  'Scope a proof-of-work project with AI as the execution layer. You ship it in public.',
-  'Career Moat synthesis and your next 90 days. You leave with your Career Moat one-pager.',
+  'Your Capital Burn Rate and Hurdle Rate, built live. You leave with your own numbers.',
+  'The 4 pillars of Degree Arbitrage, run live on two volunteer degrees. You leave with your scored Degree Arbitrage and Career Moat audit, and the 1 or 2 career paths you can realistically win.',
+  'Scope a proof-of-work project with AI as the execution layer. You ship at least 1 in public, on a page you own. Stack 2 or 3 if you have the time, and I give feedback on each one.',
+  'Your Semester Map for next semester and your 90-Day Map, with your Career Moat one-pager on the front. You leave knowing your next moves.',
 ];
 const SPRINT_PROMISES = [
   "Extracting Maximum Value from your degree's 4 Hidden Assets",
@@ -30,10 +30,10 @@ const SprintPage = () => {
           <Reveal>
             <Eyebrow>The 28-Day Career Moat Sprint · Live cohort</Eyebrow>
             <h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 900, fontSize: 'clamp(38px, 5.4vw, 64px)', letterSpacing: '-0.045em', lineHeight: 1.0, margin: '24px 0 24px', color: 'var(--fg)', textWrap: 'balance' }}>
-              28 days. 4 pieces of proof. <span style={{ color: 'var(--accent)' }}>Built on the degree you already paid for.</span>
+              28 days. 5 pieces of work. <span style={{ color: 'var(--accent)' }}>Built on the degree you already paid for.</span>
             </h1>
             <p style={{ fontSize: 18, lineHeight: 1.6, color: 'var(--fg-muted)', margin: '0 0 36px', maxWidth: '56ch' }}>
-              A live cohort: one 90-minute session a week, peer review, and one project shipped in public by Week 3. In 28 days you leave with your own Capital Burn Rate and Hurdle Rate, your 4-pillar audit, one shipped proof-of-work project and your Career Moat one-pager. Built for Year 2 to 5 and final-semester students who want to build with others on the same path. If you want your own case worked 1-on-1, see The Architect's Table.
+              A live cohort: one 90-minute session a week, peer review, and one project shipped in public by Week 3. In 28 days you leave with 5 pieces of work: your Capital Burn Rate and Hurdle Rate, a scored Degree Arbitrage audit, a scored Career Moat audit, at least 1 shipped proof-of-work project on a page you own, and your Semester Map (every semester you have left) and 90-Day Map. They are the same 5 pieces as the 1-on-1, built with you in a group. In the 1-on-1, every piece is built on your own case with me. Built for Year 2 to 5 and final-semester students who want to build with others on the same path. If you want your own case worked 1-on-1, see The Architect's Table.
             </p>
           </Reveal>
           <Reveal delay={120}>

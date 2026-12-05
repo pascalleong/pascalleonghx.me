@@ -6,16 +6,30 @@ const GLOSSARY_SRC = `### The 3/10/50 Filter
 Strategically exploiting the university infrastructure to extract massive, asymmetric market value to build your own career using minimum time, money, and cognitive load. Consists of 4 pillars.
 
 ### Academic Arbitrage
-Optimizing your academic choices (the units you pick, who you work with, how you learn, and when and where you put in the hours) to maximize the hard skills and proof of work the market pays for, not the grades the rubric rewards.
+Optimizing 5 academic choices so your studies give you the hard skills and proof of work the market pays for, with your grades kept at the level you need:
+
+1. How you learn.
+2. The units you pick, and what each one is for.
+3. How many hours each task gets.
+4. When and where you put in those hours.
+5. Who you work with.
+
+Window: Ends on graduation day, when lectures, tutors and marking stop. What you learned stays with you.
 
 ### Identity Arbitrage
-Using who you are at university (a student, or a leadership role) as a legitimate reason to reach decision-makers and experts who would ignore you otherwise. Use it while the reason lasts, because it shrinks at graduation and ends when the fresh-grad window closes.
+Using who you are at university (a student, or a leadership role) as a legitimate reason to reach decision-makers and experts who would ignore you otherwise.
+
+Window: Drops on graduation day, when you stop being a student. It ends when you stop counting as a fresh grad, about 1 to 3 years later.
 
 ### Resource Arbitrage
 Using the 5 kinds of resources your university gives you access to (Places, Tools & info, Money, People, Programmes) for your own goals, at little or no extra cost.
 
+Window: Ends when your student account closes, often weeks after graduation. Then only a few alumni perks stay. Check your own university's date.
+
 ### Brand Arbitrage
 Borrowing the trust of your university’s name, or anything that carries it (a club, a title, an event), so people take you seriously before you have your own proof.
+
+Window: Stays after graduation, and fades slowly as the names on your CV get older.
 
 ### Pascal’s Degree-Unit Selection Inversion
 The mechanic under Academic Arbitrage where your degree selection (macro) runs Passion & Mission > Vocation > Profession, but your unit selection (micro) inverts to Profession → Vocation → Passion & Mission.
@@ -31,7 +45,7 @@ An action where the potential upside massively outweighs the input cost (time, c
 ### Career Moat
 Your un-replicable advantage: The intersection of 3 variables neither AI nor another graduate can copy, Asymmetric Capability, Calibrated Judgment, and Relational Equity. A 4th element, Scalable Architecture, multiplies a moat that already exists but does not create one.
 
-1. Asymmetric Capability: the polymathic synthesis of unrelated disciplines and ruthless critical thinking, applied to a high-value market gap.
+1. Asymmetric Capability: a rare mix of skills from fields that look far apart, combined and aimed at a high-value gap the market pays for.
 
 2. Calibrated Judgment: the ability to choose the right problem and the right move under uncertainty, before the market confirms the answer.
 

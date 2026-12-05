@@ -48,18 +48,21 @@ const RECORD = [
     ['Gold Medalist', 'International Digital Innovation & Invention Challenge', 'International · 2021'],
     ['Silver Medalist', 'Darulaman International Innovation, Competition & Exhibition', 'International · 2021'],
     ['Champion', 'MSSWPKL State Basketball Skills Challenge', 'State · U18 Team · 2021'],
-    ['2nd Place', 'St John Ambulance First Aid Competition, Short Case', 'State · 2021'],
+    ['1st Runner-up', 'St John Ambulance First Aid Competition, Short Case', 'State · 2021'],
   ]],
   ['ACADEMICS', 'graduation-cap', [
     ['#1', 'Business stream, Monash University Foundation Year', '2023'],
-    ['Scholar', 'Monash High Achiever Scholarship', 'Monash University'],
+    ['Scholar', 'Monash High Achiever Scholarship', '2023 to 2026'],
     ['#1', 'Pure Science stream, final year of high school', '2021'],
   ]],
   ['LEADERSHIP', 'users-three', [
     ['Founding Head of Public Relations', 'Monash Blockchain Club: secured 10+ Web3 sponsors & strategic partners', '2025'],
-    ['Winner', 'Co-Curricular Student of the Year', '2021'],
-    ['President', 'Chess Club', '2020 and 2021'],
-    ['Best Club', 'Chess Club', '2020 and 2021'],
+    ['Winner', 'Co-Curricular Student of the Year, high school', '2021'],
+    ['President', 'High school Chess Club', '2020 and 2021'],
+    ['Best Club', 'High school Chess Club, best club in the whole school', '2020 and 2021'],
+  ]],
+  ['WORK', 'briefcase', [
+    ['3rd', 'Real estate agency, as a part-timer against full-time agents: RM1.5M in property deals closed', 'Part-time · during foundation year'],
   ]],
 ];
 const RecordSection = () => {
