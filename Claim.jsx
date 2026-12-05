@@ -29,10 +29,10 @@ const NavigatorClaim = () => {
       </section>
       <section style={{ maxWidth: 1100, margin: '0 auto', padding: '72px 32px 0' }}>
         <Reveal>
-          <div style={{ maxWidth: 760 }}>
+          <div>
             <div>
               <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, fontWeight: 500, textTransform: 'uppercase', letterSpacing: '0.16em', color: 'var(--fg-muted)', marginBottom: 16 }}>WHAT'S INSIDE</div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 16, marginBottom: 36 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: wide ? 'repeat(2, minmax(0, 1fr))' : 'minmax(0, 1fr)', gap: wide ? '24px 48px' : 16, marginBottom: 36 }}>
                 {features.map(([n, d]) => (
                   <div key={n} style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
                     <iconify-icon icon="ph:check-bold" width="17" style={{ color: 'var(--accent)', flexShrink: 0, marginTop: 3 }}></iconify-icon>
@@ -43,7 +43,7 @@ const NavigatorClaim = () => {
                   </div>
                 ))}
               </div>
-              <p style={{ fontSize: 15, lineHeight: 1.55, color: 'var(--fg-muted)', margin: '0 0 36px', maxWidth: '52ch' }}>Your email gets your Notion link first. Then every Tuesday you get one short issue: 3 things happening in education and AI, 2 Mental Models to think with, and 1 thing to do that week. <a href="#/kit" onClick={(e) => { e.preventDefault(); window.PL_NAV && window.PL_NAV('kit'); }} style={{ color: 'var(--accent)', fontWeight: 600, textDecoration: 'none' }}>See The Tuesday Issue</a>.</p>
+              <p style={{ fontSize: 15, lineHeight: 1.55, color: 'var(--fg-muted)', margin: '0 0 36px', maxWidth: '80ch' }}>Your email gets your Notion link first. Then every Tuesday you get one short issue: 3 things happening in education and AI, 2 Mental Models to think with, and 1 thing to do that week. <a href="#/kit" onClick={(e) => { e.preventDefault(); window.PL_NAV && window.PL_NAV('kit'); }} style={{ color: 'var(--accent)', fontWeight: 600, textDecoration: 'none' }}>See The Tuesday Issue</a>.</p>
             </div>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: wide ? 'repeat(3, minmax(0, 1fr))' : 'minmax(0, 1fr)', gap: 20, marginTop: 56, paddingTop: 28, borderTop: '1px solid var(--border)' }}>

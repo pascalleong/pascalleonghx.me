@@ -61,7 +61,7 @@ const MOAT_TERMS = [
 ];
 
 const MechanismSection = ({ hideEyebrow }) => (
-  <section id="blueprint" style={{ padding: '120px 32px 0', maxWidth: 1100, margin: '0 auto' }}>
+  <section style={{ padding: '120px 32px 0', maxWidth: 1100, margin: '0 auto' }}>
     <SectionHead eyebrow={hideEyebrow ? '' : 'The System'} title="Your degree bundles 4 assets at one price.">
       <p style={{ fontSize: 17, lineHeight: 1.65, color: 'var(--fg-muted)', margin: '22px 0 0', maxWidth: '62ch', textWrap: 'pretty' }}>
         <span style={{ color: 'var(--fg)', fontWeight: 600 }}>The 4 Hidden Assets:</span> the 4 separable assets bundled into every degree at a single price: Credential, Knowledge, Status, and Infrastructure. Each is extracted by exactly one pillar of Degree Arbitrage.

@@ -84,7 +84,7 @@ const SprintPage = () => {
             </Reveal>
           ))}
         </div>
-        <p style={{ fontSize: 16, lineHeight: 1.6, color: 'var(--fg-muted)', margin: '20px 0 0', maxWidth: '62ch' }}>In the cohort you work on these 4 with other students, and I give live feedback in every session. I give that feedback as a certified coach. I trained for it and hold 2 professional certificates: Goodwill Career Coach and Navigator, and Microsoft Leadership Coaching and Mentoring using AI.</p>
+        <p style={{ fontSize: 16, lineHeight: 1.6, color: 'var(--fg-muted)', margin: '20px 0 0', maxWidth: '62ch' }}>In the cohort you work on these 4 with other students, and I give live feedback in every session.</p>
       </section>
       <FAQBlock items={SPRINT_FAQ} />
       <CTAPanel><PLButton onClick={toForm}>Join The Sprint Waitlist</PLButton></CTAPanel>

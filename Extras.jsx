@@ -1,7 +1,7 @@
 // Extras — About, the interactive Career-Moat tools (live calculator + tool spaces), and FAQ.
 
 /* ---- About Pascal ---- */
-const PROOF = [['RM1.5M', 'Property deals closed in one month while studying full-time · ranked 3rd at my agency as a part-time agent against full-time agents'], ['10+', 'Web3 sponsors and strategic partners secured as Founding Head of Public Relations'], ['#1', 'Business stream · Monash University Foundation Year'], ['Scholar', 'Monash High Achiever Scholarship · 2023 to 2026'], ['Gold', 'International Digital Innovation & Invention Challenge · 2021'], ['#1', 'Pure Science stream · final year of high school']];
+const PROOF = [['#1', 'Business stream, Monash University Foundation Year'], ['#1', 'Pure Science stream, final year of high school'], ['Scholar', 'Monash High Achiever Scholarship, 2023 to 2026'], ['Gold', 'Medalist · International Digital Innovation & Invention Challenge 2021'], ['RM1.5M', 'Property deals closed in one month · ranked 3rd at my agency, as a part-timer against full-time agents'], ['10+', 'Web3 sponsors & strategic partners secured as Founding Head of PR']];
 // "Who's behind this" story: Copilot's draft adopted by Pascal (2026-12-06), cleaned only for voice bans (no negation contrast). Facts per pascal-story.
 const ABOUT_STORY = [
   ['p', "In my foundation year, I ran on one formula: study hard, work hard and score well. I put in more than 12 hours a day of study and work, Sundays included, and finished 1st in my business stream."],
@@ -40,7 +40,7 @@ const ProofGrid = ({ onMore }) => {
   React.useEffect(() => { const m = window.matchMedia('(max-width: 639px)'), f = () => setNarrow(m.matches); m.addEventListener('change', f); return () => m.removeEventListener('change', f); }, []);
   return (
     <>
-      <div className="pl-proof-eb" style={{ fontFamily: 'var(--font-mono)', fontSize: 11, fontWeight: 500, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--accent)', marginBottom: 18, whiteSpace: 'nowrap' }}>THE TRACK RECORD BEHIND THE METHOD</div>
+      <div className="pl-proof-eb" style={{ fontFamily: 'var(--font-mono)', fontSize: 11, fontWeight: 500, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--accent)', marginBottom: 18, whiteSpace: 'nowrap' }}>INTERNATIONAL MEDALIST · #1 IN ACADEMICS · MONASH SCHOLAR</div>
       <div style={{ display: 'grid', gridTemplateColumns: narrow ? 'repeat(2, minmax(0, 1fr))' : 'repeat(3, minmax(0, 1fr))', gap: '28px 32px' }}>
         {PROOF.map(([n, l]) => (
           <div key={l}>
