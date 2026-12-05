@@ -189,17 +189,23 @@ const plSubscribe = (email) => {
 const CountUp = ({ value, duration = 600 }) => {
   const s = String(value), m = s.match(/^(\D*)([\d,]*\.?\d+)(.*)$/);
   const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const [p, setP] = React.useState(m && !reduced ? 0 : 1);
+  // Animate once per value per page load, not on every route return: the route remounts <main>,
+  // so a fresh mount checks the session flag before counting again.
+  const onceKey = m ? 'pl-cu:' + s : '';
+  const alreadyRun = onceKey && (() => { try { return sessionStorage.getItem(onceKey) === '1'; } catch (e) { return false; } })();
+  const [p, setP] = React.useState(m && !reduced && !alreadyRun ? 0 : 1);
+  const [done, setDone] = React.useState(!!alreadyRun);
   const ref = React.useRef(null);
   React.useEffect(() => {
-    if (!m || reduced || !ref.current) return;
+    if (!m || reduced || done || !ref.current) return;
     let raf = 0, io;
-    const go = () => { const t0 = performance.now(); const tick = (t) => { const k = Math.min(1, (t - t0) / duration); setP(1 - Math.pow(1 - k, 3)); if (k < 1) raf = requestAnimationFrame(tick); }; raf = requestAnimationFrame(tick); };
+    const go = () => { try { sessionStorage.setItem(onceKey, '1'); } catch (e) {} setDone(true); const t0 = performance.now(); const tick = (t) => { const k = Math.min(1, (t - t0) / duration); setP(1 - Math.pow(1 - k, 3)); if (k < 1) raf = requestAnimationFrame(tick); }; raf = requestAnimationFrame(tick); };
     io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { io.disconnect(); go(); } }, { threshold: 0.4 });
     io.observe(ref.current);
     return () => { io.disconnect(); cancelAnimationFrame(raf); };
   }, []);
-  if (!m) return s;
+  const finished = done && p === 1;
+  if (!m || finished) return <span role="text" aria-label={s}>{s}</span>;
   const dec = (m[2].split('.')[1] || '').length, comma = m[2].includes(',');
   const cur = parseFloat(m[2].replace(/,/g, '')) * p;
   const txt = m[1] + (comma ? cur.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) : cur.toFixed(dec)) + m[3];

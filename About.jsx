@@ -57,12 +57,14 @@ const RECORD = [
   ]],
   ['LEADERSHIP', 'users-three', [
     ['Founding Head of Public Relations', 'Monash Blockchain Club: secured 10+ Web3 sponsors & strategic partners', '2025'],
-    ['Winner', 'Co-Curricular Student of the Year, high school', '2021'],
-    ['President', 'High school Chess Club', '2020 and 2021'],
-    ['Best Club', 'High school Chess Club, best club in the whole school', '2020 and 2021'],
+    ['Winner', 'Co-Curricular Student of the Year, final year of high school', '2021'],
+    ['President', 'Chess Club, high school', '2020 and 2021'],
+    ['Best Club', 'Chess Club, high school · awarded the best club in the whole school', '2020 and 2021'],
   ]],
   ['WORK', 'briefcase', [
-    ['3rd', 'Real estate agency, as a part-timer against full-time agents: RM1.5M in property deals closed', 'Part-time · during foundation year'],
+    ['3rd', 'Real estate agency, as a part-timer against full-time agents: RM1.5M in property deals closed in a single month', 'Part-time · during foundation year'],
+    ['Certified', 'Goodwill Career Coach and Navigator Professional Certificate (Coursera)', '2026'],
+    ['Certified', 'Microsoft Leadership Coaching and Mentoring using AI Professional Certificate (Coursera)', '2026'],
   ]],
 ];
 const RecordSection = () => {
@@ -76,8 +78,7 @@ const RecordSection = () => {
       <Reveal>
         <Eyebrow>PROOF</Eyebrow>
         <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'clamp(28px, 3.6vw, 42px)', letterSpacing: '-0.035em', lineHeight: 1.06, margin: '20px 0 12px', color: 'var(--fg)' }}>My Track Record</h2>
-        <p style={{ fontSize: 15.5, lineHeight: 1.6, color: 'var(--fg-muted)', margin: '0 0 28px', maxWidth: '60ch' }}>{total} records in {RECORD.length} groups. Tap a group to open it.</p>
-      </Reveal>
+        <p style={{ fontSize: 15.5, lineHeight: 1.6, color: 'var(--fg-muted)', margin: '0 0 28px', maxWidth: '60ch' }}>{total} records in {RECORD.length} groups. Tap a group to open it.</p>      </Reveal>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
         {RECORD.map(([g, icon, rows], gi) => {
           const isOpen = open.has(g);

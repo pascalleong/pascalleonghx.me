@@ -45,7 +45,7 @@ An action where the potential upside massively outweighs the input cost (time, c
 ### Career Moat
 Your un-replicable advantage: The intersection of 3 variables neither AI nor another graduate can copy, Asymmetric Capability, Calibrated Judgment, and Relational Equity. A 4th element, Scalable Architecture, multiplies a moat that already exists but does not create one.
 
-1. Asymmetric Capability: a rare mix of skills from fields that look far apart, combined and aimed at a high-value gap the market pays for.
+1. Asymmetric Capability: the ability to produce a valuable outcome that few others can match, built through exceptional depth, an unusual combination of skills, or both.
 
 2. Calibrated Judgment: the ability to choose the right problem and the right move under uncertainty, before the market confirms the answer.
 

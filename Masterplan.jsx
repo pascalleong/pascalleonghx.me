@@ -9,7 +9,7 @@ const ValueLadder = ({ onCTA, onNewsletter }) => {
     {
       n: '01', tag: 'Free · every Tuesday', icon: 'envelope-simple',
       title: 'Project 12',
-      body: 'The weekly Tuesday newsletter. One mental model, one Ground Truth read on the AI market, one move to make this week.',
+      body: 'The weekly Tuesday newsletter. One Mental Model, one Ground Truth read on the AI market, one move to make this week.',
       cta: 'Read The Newsletter', onClick: onNewsletter, lift: 0,
     },
     {
@@ -154,10 +154,14 @@ const StickyCTA = ({ onCTA, route }) => {
       io.disconnect(); seen.clear();
       document.querySelectorAll('footer').forEach((el) => io.observe(el));
       if (route === 'table') document.querySelectorAll('main a[href*="tally.so"]').forEach((el) => io.observe(el));
+      // Hide the bar whenever a real sign-up form or an Apply CTA is on screen, so it never covers the action it competes with.
+      document.querySelectorAll('main form').forEach((el) => io.observe(el));
     };
     watch();
     const t = setTimeout(watch, 600);
-    return () => { clearTimeout(t); io.disconnect(); ro.disconnect(); document.body.classList.remove('pl-has-sticky'); };
+    // Forms can appear or change after React settles (opt-in success state); re-scan once more.
+    const t2 = setTimeout(watch, 2500);
+    return () => { clearTimeout(t); clearTimeout(t2); io.disconnect(); ro.disconnect(); document.body.classList.remove('pl-has-sticky'); };
   }, [dismissed, route]);
   if (dismissed) return null;
   const visible = show && !blocked;

@@ -1,7 +1,7 @@
 // Extras — About, the interactive Career-Moat tools (live calculator + tool spaces), and FAQ.
 
 /* ---- About Pascal ---- */
-const PROOF = [['#1', 'Business stream, Monash University Foundation Year'], ['Gold', 'Medalist · International Digital Innovation & Invention Challenge 2021'], ['Scholar', 'Monash High Achiever Scholarship, 2023 to 2026'], ['#1', 'Pure Science stream, final year of high school'], ['Silver', 'Medalist · Darulaman International Innovation, Competition & Exhibition 2021'], ['10+', 'Web3 sponsors & strategic partners secured as Founding Head of PR']];
+const PROOF = [['#1', 'Business stream, Monash University Foundation Year'], ['#1', 'Pure Science stream, final year of high school'], ['Scholar', 'Monash High Achiever Scholarship, 2023 to 2026'], ['Gold', 'Medalist · International Digital Innovation & Invention Challenge 2021'], ['RM1.5M', 'Property deals closed in one month · ranked 3rd at my agency, as a part-timer against full-time agents'], ['10+', 'Web3 sponsors & strategic partners secured as Founding Head of PR']];
 const ProofGrid = ({ onMore }) => {
   const [narrow, setNarrow] = React.useState(() => window.matchMedia('(max-width: 639px)').matches);
   React.useEffect(() => { const m = window.matchMedia('(max-width: 639px)'), f = () => setNarrow(m.matches); m.addEventListener('change', f); return () => m.removeEventListener('change', f); }, []);
@@ -16,6 +16,7 @@ const ProofGrid = ({ onMore }) => {
           </div>
         ))}
       </div>
+      {onMore && <p style={{ fontSize: 14.5, lineHeight: 1.6, color: 'var(--fg-muted)', margin: '22px 0 0', maxWidth: '60ch' }}>I coach on a studied method, not guesswork: Goodwill Career Coach and Navigator Professional Certificate (Coursera); Microsoft Leadership Coaching and Mentoring using AI Professional Certificate (Coursera). Full record on the About page.</p>}
       {onMore && <a href="#/about" onClick={(e) => { e.preventDefault(); onMore(); setTimeout(() => { const el = document.getElementById('record'); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' }); }, 400); }} style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, marginTop: 14, color: 'var(--accent)', fontWeight: 600, fontSize: 14, cursor: 'pointer' }}>See my track record</a>}
     </>
   );
@@ -35,28 +36,43 @@ const About = ({ onMore, hideEyebrow }) => (
           I ranked 1st in my stream, and it bought me almost nothing.
         </h2>
         <p style={{ fontSize: 16.5, lineHeight: 1.65, color: 'var(--fg-muted)', margin: '0 0 18px', maxWidth: '52ch' }}>
-          In my foundation year I ran on one formula: study hard, work hard, score well. 12+ hours a day, Sundays included. I finished 1st in my business stream. The formula had worked everywhere I pointed it. The same year I won the chess tournament at Monash University Foundation Year. I also worked part-time as a real estate agent, next to full-time study: I closed RM1.5M in property deals and ranked 3rd at my agency, up against full-time agents. People around me thought I was killing it. But deep down, I was the only one who knew something was missing.
+          In my foundation year I ran on one formula: study hard, work hard, score well. 12+ hours a day, Sundays included. I finished 1st in my business stream. The formula had worked everywhere I pointed it, so I kept pointing it at everything: that same year I was champion of the chess tournament hosted at Monash University Foundation Year, and I worked part-time as a real estate agent next to full-time study, closing RM1.5M in property deals in a single month and ranking 3rd at my agency, up against full-time agents. People around me thought I was killing it. But deep down, I was the only one who knew something was missing.
         </p>
         <p style={{ fontSize: 16.5, lineHeight: 1.65, color: 'var(--fg-muted)', margin: '0 0 18px', maxWidth: '52ch' }}>
           So I priced my own degree. Without scholarships, 3 years at Monash cost RM120k+, and every tutorial hour cost RM208. That fee pays for 4 assets bundled into one price, The 4 Hidden Assets: Credential, Knowledge, Status and Infrastructure. I was cashing in only one of them, Knowledge, and only as a grade.
         </p>
         <p style={{ fontSize: 16.5, lineHeight: 1.65, color: 'var(--fg-muted)', margin: '0 0 18px', maxWidth: '52ch' }}>
-          So I started extracting maximum value from all 4. My goal was to get close to the people building Web3 and blockchain, one of the fields I'm most drawn to. I worked backward from that goal. The fastest route to them was a role that dealt with outside parties, and the Monash Blockchain Club didn't have one. So I proposed it, and became its founding Head of Public Relations.
+          So I started extracting maximum value from all 4. I had several pathways, and one of the major ones was getting close to the people building Web3 and blockchain. Once the goal was clear, I reverse engineered the path back from it: the fastest route to those people was a role that dealt with outside parties, and the Monash Blockchain Club didn't have one. Therefore I proposed the role, and became its founding Head of Public Relations.
         </p>
         <p style={{ fontSize: 16.5, lineHeight: 1.65, color: 'var(--fg-muted)', margin: '0 0 18px', maxWidth: '52ch' }}>
-          Each step used a different asset. The Knowledge came first: a year on the club's research team before I pitched anyone in the field. The title gave me Status, a legitimate reason to reach founders and C-suite executives. The Monash name behind the club was the Credential that made them take a student seriously. The club and free student entry to blockchain events were the Infrastructure that put me in the same rooms. The PR team I led secured 10+ Web3 sponsors and strategic partners, including World, IOTA, Pudgy Penguins, KDX and the Blockchain for Good Alliance (BGA). Our members got real industry exposure and doors to internships.
+          I was still on the club's research team at that point, and that is where most of the Knowledge came from: a year on the research team, plus an elective I took, Introduction to Financial Technology, where I first learned blockchain technology and Web3. I ran my own system on that one unit to extract maximum value from it, so what I learned in class became what I used in real life.
         </p>
         <p style={{ fontSize: 16.5, lineHeight: 1.65, color: 'var(--fg-muted)', margin: '0 0 18px', maxWidth: '52ch' }}>
-          That was my walk from Point A to Point B. Today I have direct contact with founders and C-suite executives. I interned at an AI agent startup in marketing and business development. In my final year, I chose to build Project 12, so I can take you from your Point A to the Point B you want.
+          Then each asset did its job. The title gave me Status, a legitimate reason to reach founders and C-suite executives. The Monash name and the Blockchain Club behind me were the Credential that made them take a student seriously, and my student status opened the door. The club and free student entry to blockchain events were the Infrastructure that put me in the same rooms.
         </p>
         <p style={{ fontSize: 16.5, lineHeight: 1.65, color: 'var(--fg-muted)', margin: '0 0 18px', maxWidth: '52ch' }}>
-          Honestly, I'm a pretty normal person. What changed my results was a set of thinking tools most students are never taught: start from first principles, reverse engineer the path from the end goal, follow each decision 2 to 5 moves down the line, and switch on purpose between the big picture and the small detail. Stay too long in the detail and you lose your direction. Stay too long in the big picture and you never act. All of these can be learned.
+          The PR team I led secured 10+ Web3 sponsors and strategic partners, including World, IOTA, Pudgy Penguins, KDX and the Blockchain for Good Alliance (BGA). Our members got real industry exposure and doors to internships, and that is what I am proudest of: I am grateful the role let me help them get it.
         </p>
         <p style={{ fontSize: 16.5, lineHeight: 1.65, color: 'var(--fg-muted)', margin: '0 0 18px', maxWidth: '52ch' }}>
-          The biggest shift is how you see your degree. It is one part of your career path and your life plan, so every choice in it should be made on purpose. Weigh 5 things: the career you want, your life goals, what you want deep down (if it is only money, then the skill and the unique edge that earn it), where the world is heading, and what you enjoy. When your end point is clear, reverse engineer the path back from it. When it is not clear yet, at least aim in a clear direction. For most students, I believe a degree should feed the career they build after it. Picking a degree and drifting through it is like marrying someone only because you reached the age.
+          One thing worth saying straight: this looks simple in hindsight, but it was not. Behind every move sat systems, frameworks and Mental Models: knowing which asset to pull, in which order, at which moment, and when to hold back. Degree Arbitrage is a method, not a lucky story, and it takes real work to run. This one pathway is what it looked like on my degree; yours will be built on your own.
+        </p>
+        <p style={{ fontSize: 16.5, lineHeight: 1.65, color: 'var(--fg-muted)', margin: '0 0 18px', maxWidth: '52ch' }}>
+          That was my walk from Point A, a first-year student with a formula and no direction, to Point B. What you see in that walk is only one part of the Career Moat: the direct contact with founders and C-suite executives is Relational Equity. The moat has 3 more parts: Asymmetric Capability, Calibrated Judgment, and Scalable Architecture on top. The same walk is what I now build with students, on their own degree.
+        </p>
+        <p style={{ fontSize: 16.5, lineHeight: 1.65, color: 'var(--fg-muted)', margin: '0 0 18px', maxWidth: '52ch' }}>
+          Honestly, I'm a pretty normal person. What changed my results was not talent: it was a different lens, and executing on it. A set of thinking tools most students are never taught, the systems I built from them, the mindset behind it, and AI to amplify all of it.
+        </p>
+        <p style={{ fontSize: 16.5, lineHeight: 1.65, color: 'var(--fg-muted)', margin: '0 0 18px', maxWidth: '52ch' }}>
+          Start from first principles, reverse engineer the path from the end goal, follow each decision 2 to 5 moves down the line, and switch on purpose between the big picture and the small detail. Stay too long in the detail and you lose your direction. Stay too long in the big picture and you never act. None of that is magic, and none of it is mine only: I turned it into one replicable system, so any student can take it and run it on their own degree.
+        </p>
+        <p style={{ fontSize: 16.5, lineHeight: 1.65, color: 'var(--fg-muted)', margin: '0 0 18px', maxWidth: '52ch' }}>
+          The biggest shift is how you see your degree. It is not a default you follow because it is what comes next. It is an investment, in the same league as a car loan or a house loan: depending on your region, 5 to even 7 figures of money, and 3 to 5 years of your one life. No one would buy a house on autopilot, yet most students buy a degree that way.
+        </p>
+        <p style={{ fontSize: 16.5, lineHeight: 1.65, color: 'var(--fg-muted)', margin: '0 0 18px', maxWidth: '52ch' }}>
+          So every choice in it should be made on purpose. Weigh 5 things: the career you want, your life goals, what you want deep down (if it is only money, then the skill and the unique edge that earn it), where the world is heading, and what you enjoy. When your end point is clear, reverse engineer the path back from it. When it is not clear yet, at least aim in a clear direction. For most students, I believe a degree should feed the career they build after it. Picking a degree and drifting through it is like marrying someone only because you reached the age.
         </p>
         <p style={{ fontSize: 16.5, lineHeight: 1.65, color: 'var(--fg)', fontWeight: 600, margin: '0 0 30px', maxWidth: '52ch' }}>
-          I'm curious about almost everything, so I've run more trials, made more errors and iterated more than most. What worked became one system of first principles, mental models, frameworks, templates and AI tools. You can use it totally free. If you join a 1-on-1 or the live cohort, you get the chance to have me tailor it to you, starting from the end goal you want. That system is The Degree Arbitrage Blueprint: Degree Arbitrage is the method that extracts all 4 Hidden Assets, and your Career Moat is what it builds.
+          I'm curious about almost everything, so I've run more trials, made more errors and iterated more than most. What worked became one system of first principles, Mental Models, frameworks, templates and AI tools, The Degree Arbitrage Blueprint. You can use it totally free. If you join a 1-on-1 or the live cohort, I tailor it to your degree, starting from the end goal you want: Degree Arbitrage is the method that extracts all 4 Hidden Assets, and your Career Moat is what it builds.
         </p>
         {onMore && <a href="#/about" onClick={(e) => { e.preventDefault(); onMore(); }} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, minHeight: 44, marginBottom: 22, color: 'var(--accent)', fontWeight: 600, fontSize: 15, cursor: 'pointer' }}>More about me <iconify-icon icon="ph:arrow-right-bold" width="14"></iconify-icon></a>}
         <ProofGrid onMore={onMore} />
@@ -72,9 +88,9 @@ const BurnRateCalc = ({ onGetNavigator }) => {
   const reclaimWk = Math.round(hours * (busywork / 100));
   const Slider = ({ label, value, setValue, min, max, unit }) => (
     <div style={{ marginBottom: 26 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 12 }}>
-        <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, fontWeight: 500, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--fg-muted)' }}>{label}</span>
-        <span style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 20, color: 'var(--fg)' }}>{value}{unit}</span>
+      <div className="pl-calc-head" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 12, marginBottom: 12, flexWrap: 'wrap' }}>
+        <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, fontWeight: 500, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--fg-muted)', flex: '1 1 180px', minWidth: 0 }}>{label}</span>
+        <span style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 20, color: 'var(--fg)', flexShrink: 0 }}>{value}{unit}</span>
       </div>
       <input type="range" min={min} max={max} value={value} onChange={(e) => { if (window.__plCalcPV !== window.PL_PV) { window.__plCalcPV = window.PL_PV; window.plTrack('calculator_use', { location: window.plLoc ? window.plLoc(e.currentTarget) : '' }); } setValue(Number(e.target.value)); }}
         style={{ width: '100%', minHeight: 44, accentColor: 'var(--accent)', cursor: 'pointer' }} />
@@ -201,7 +217,7 @@ const FAQ = () => {
     ] },
     { q: "Do I need to be technical or good with AI?", a: [
       "No. If you've used ChatGPT or any AI chatbot at a basic level, you're ready. Every free resource comes with the exact prompts and step-by-step templates.",
-      <>In <FaqLink to="table">The Architect's Table</FaqLink>, my 8-week 1-on-1, we meet on Zoom for Session 1, a progress call in week 4 and Session 2. Every week you send me a short update (about 5 minutes) or book a 20-minute call, and I reply to any message within 24 hours. Short recorded lessons teach each step, so our calls go to your own case. I set up my full toolkit around your degree, and you keep it: the Degree Arbitrage and Career Moat audits with scorecards, The 3/10/50 Filter, my AI workflows, a second brain, and the mental models I use to make decisions. You learn each one by using it on your own units, with me checking your work.</>,
+      <>In <FaqLink to="table">The Architect's Table</FaqLink>, my 8-week 1-on-1, we meet on Zoom for Session 1, a progress call in week 4 and Session 2. Every week you send me a short update (about 5 minutes) or book a 20-minute call, and I reply to any message within 24 hours. Short recorded lessons teach each step, so our calls go to your own case. I set up my full toolkit around your degree, and you keep it: the Degree Arbitrage and Career Moat audits with scorecards, The 3/10/50 Filter, my AI workflows, a second brain, and the Mental Models I use to make decisions. You learn each one by using it on your own units, with me checking your work.</>,
     ] },
     { q: "I already have high grades (GPA, CGPA or %). Why would I need this?", a: [
       "Keep the grades. Then ask yourself 3 questions. Is there a straight line from your grades to the job you want: the pay, the work you'd actually do, the company and the city? If there is, how much of the hiring decision do grades decide, in this era and in your country? In the US, only 42% of employers plan to screen graduates by GPA in 2026, down from 73% in 2019 (NACE Job Outlook 2026). And what decides the rest?",

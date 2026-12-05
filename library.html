@@ -59,7 +59,7 @@
   main section[style*="padding: 120px"] { padding-top: clamp(64px, 10vw, 120px) !important; }
   @media (max-width: 767px) {
     body { font-size: 16px; }
-    main :is(p, li, blockquote, dd, figcaption):is([style*="font-size: 12"], [style*="font-size: 13"], [style*="font-size: 14"], [style*="font-size: 15"]) { font-size: 15px !important; }
+    main :is(p, li, blockquote, dd, figcaption):is([style*="font-size: 12"], [style*="font-size: 13"], [style*="font-size: 14"], [style*="font-size: 15"]) { font-size: 15.5px !important; }
     main h1:not([style*="clamp"]) { font-size: clamp(32px, 8.5vw, 44px) !important; }
     main h2:not([style*="clamp"]) { font-size: clamp(26px, 7vw, 36px) !important; }
     main h3:not([style*="clamp"]) { font-size: clamp(18px, 4.8vw, 22px) !important; }
@@ -75,17 +75,26 @@
   @media (max-width: 767px) {
     input, select, textarea { font-size: 16px !important; }
     a, button { touch-action: manipulation; }
-    main section:is([style*="padding: 120px"], [style*="padding: 130px"], [style*="padding: 100px"], [style*="padding: 96px"], [style*="padding: 90px"], [style*="padding: 80px"], [style*="padding: 70px"], [style*="padding: 72px"]) { padding-top: 56px !important; }
+    /* Readability floor (Ali Abdaal / Dan Koe mobile reference): body copy 17px, looser leading, one idea per screen. */
+    main p { font-size: 17px !important; line-height: 1.68 !important; }
+    main li { font-size: 17px !important; line-height: 1.65 !important; }
+    main :is(p, li, blockquote, dd, figcaption):is([style*="font-size: 12"], [style*="font-size: 13"], [style*="font-size: 14"], [style*="font-size: 15"]) { font-size: 15.5px !important; line-height: 1.6 !important; }
+    main h1:not([style*="clamp"]) { font-size: clamp(32px, 8.5vw, 44px) !important; }
+    main h2:not([style*="clamp"]) { font-size: clamp(26px, 7vw, 36px) !important; line-height: 1.16 !important; }
+    main h2[style*="clamp"] { line-height: 1.12 !important; }
+    main h3:not([style*="clamp"]) { font-size: clamp(18px, 4.8vw, 22px) !important; }
+    main h3[style*="clamp"] { line-height: 1.18 !important; }
+    main section:is([style*="padding: 120px"], [style*="padding: 130px"], [style*="padding: 100px"], [style*="padding: 96px"], [style*="padding: 90px"], [style*="padding: 80px"], [style*="padding: 70px"], [style*="padding: 72px"]) { padding-top: 64px !important; padding-bottom: 12px !important; }
     #app > footer { margin-top: 64px !important; padding: 28px 20px calc(24px + env(safe-area-inset-bottom)) !important; }
     .pl-m2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
-    /* Home hero: headline full width, promise beside the visual, form full width. */
+    /* Home hero: one column on phones — headline, promise and visual each full width, then the form. Reads in one glance. */
     main section.pl-hero { padding: 20px 20px 8px !important; }
-    .pl-hero-grid { grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr) !important; grid-template-areas: "eb eb" "h1 h1" "p vis" "form form" "get get"; column-gap: 14px !important; row-gap: 0 !important; align-items: stretch !important; }
+    .pl-hero-grid { grid-template-columns: minmax(0, 1fr) !important; grid-template-areas: "eb" "h1" "p" "vis" "form" "get"; column-gap: 0 !important; row-gap: 12px !important; align-items: stretch !important; }
     .pl-hero-copy, .pl-hero-visr { display: contents; }
-    .pl-hero-eb { grid-area: eb; } .pl-hero-h1 { grid-area: h1; } .pl-hero-p { grid-area: p; } .pl-hero-form { grid-area: form; margin-top: 18px; } .pl-hero-vis { grid-area: vis; margin-top: 16px; } .pl-hero-get { grid-area: get; margin-top: 14px !important; }
+    .pl-hero-eb { grid-area: eb; } .pl-hero-h1 { grid-area: h1; } .pl-hero-p { grid-area: p; } .pl-hero-form { grid-area: form; margin-top: 10px; } .pl-hero-vis { grid-area: vis; margin-top: 4px; } .pl-hero-get { grid-area: get; margin-top: 10px !important; }
     .pl-hero-h1 h1 { margin-top: 14px !important; }
-    .pl-hero-p p { font-size: 15px !important; line-height: 1.55 !important; margin: 16px 0 0 !important; }
-    .pl-hero-vis, .pl-hero-vis > div, .pl-hero-vis .pl-crowd { height: 100% !important; min-height: 176px; }
+    .pl-hero-p p { font-size: 15px !important; line-height: 1.55 !important; margin: 12px 0 0 !important; }
+    .pl-hero-vis, .pl-hero-vis > div, .pl-hero-vis .pl-crowd { height: 100% !important; min-height: 220px; }
     .pl-crowd-l { display: none; }
     .pl-crowd-r { top: 10px !important; right: 10px !important; }
     .pl-crowd-r > div:first-child { font-size: 22px !important; }
@@ -100,6 +109,8 @@
     .pl-pstat-n { font-size: 32px !important; }
     .pl-card-c { padding: 20px 18px !important; gap: 10px !important; }
     .pl-wwm-80 { font-size: 64px !important; }
+    /* 1-on-1 card on phones: the 80% box sits under the promise list, not squeezed beside it. */
+    .pl-wwm-facts { display: none; }
     /* About: portrait floats beside the headline, the story wraps under it. */
     .pl-about { display: block !important; }
     .pl-about-pic { float: left; width: 40%; margin: 4px 16px 10px 0; }
@@ -109,6 +120,7 @@
     .pl-about-txt::after { content: ""; display: block; clear: both; }
     .pl-proof-eb { white-space: normal !important; }
     .pl-faq-btn { padding: 18px 0 !important; }
+    .pl-faq-btn span { font-size: 17px !important; }
     .pl-sticky-label { display: none !important; }
     .pl-sticky-pill { padding: 6px !important; gap: 4px !important; }
     .pl-vision-row { font-size: 21px !important; }
@@ -142,7 +154,7 @@ The person who routes rented, pre-built AI capability into a real workflow that 
 
 Window: Stays after graduation, and fades slowly as the names on your CV get older.</div></div><div id="capital-burn-rate" class="lib-card" style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px 24px 26px; box-shadow: var(--shadow-sm); scroll-margin-top: 100px; break-inside: avoid; margin-bottom: 16px;"><div style="font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px;">Cost and Return</div><div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin: 0px 0px 12px;"><h3 style="font-family: var(--font-display); font-weight: 700; font-size: 19px; letter-spacing: -0.015em; color: var(--fg); margin: 0px; line-height: 1.2;">Capital Burn Rate</h3><button type="button" aria-label="Copy Link to Capital Burn Rate" title="Copy Link" style="flex: 0 0 auto; min-width: 44px; min-height: 44px; margin: -12px -12px 0px 0px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; background: none; border: 0px; cursor: pointer; color: var(--fg-muted); font-family: var(--font-mono); font-size: 10.5px;"><iconify-icon icon="ph:link-bold" width="16"></iconify-icon></button></div><div style="font-size: 14.5px; line-height: 1.65; color: var(--fg-muted); white-space: pre-line;">The cost of one hour of your degree, calculated as total tuition divided by total contact hours (contact hours = the total number of hours you spend in direct instruction with your lecturers. For most students, it's the sum of all lecture and tutorial hours). It is what drips away every time you sit in a lecture, whether you are learning anything or not.</div></div><div id="career-moat" class="lib-card" style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px 24px 26px; box-shadow: var(--shadow-sm); scroll-margin-top: 100px; break-inside: avoid; margin-bottom: 16px;"><div style="font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px;">Career Moat</div><div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin: 0px 0px 12px;"><h3 style="font-family: var(--font-display); font-weight: 700; font-size: 19px; letter-spacing: -0.015em; color: var(--fg); margin: 0px; line-height: 1.2;">Career Moat</h3><button type="button" aria-label="Copy Link to Career Moat" title="Copy Link" style="flex: 0 0 auto; min-width: 44px; min-height: 44px; margin: -12px -12px 0px 0px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; background: none; border: 0px; cursor: pointer; color: var(--fg-muted); font-family: var(--font-mono); font-size: 10.5px;"><iconify-icon icon="ph:link-bold" width="16"></iconify-icon></button></div><div style="font-size: 14.5px; line-height: 1.65; color: var(--fg-muted); white-space: pre-line;">Your un-replicable advantage: The intersection of 3 variables neither AI nor another graduate can copy, Asymmetric Capability, Calibrated Judgment, and Relational Equity. A 4th element, Scalable Architecture, multiplies a moat that already exists but does not create one.
 
-1. Asymmetric Capability: a rare mix of skills from fields that look far apart, combined and aimed at a high-value gap the market pays for.
+1. Asymmetric Capability: the ability to produce a valuable outcome that few others can match, built through exceptional depth, an unusual combination of skills, or both.
 
 2. Calibrated Judgment: the ability to choose the right problem and the right move under uncertainty, before the market confirms the answer.
 
@@ -312,7 +324,7 @@ The system runs in 3 steps: find the leak, cut what doesn't belong, route the su
     tools: ['Free Career Tools | Pascal Leong', 'Free calculators and diagnostics for your degree: the AI Displacement Clock and the Career Moat Scorecard.'],
     navigator: ['The Unit Navigator (Free) | Pascal Leong', 'The 3-Phase Syllabus Audit in one free Notion page. Price every class hour and decide which units to take, audit or skip.'],
     library: ['The Library: Dictionary, Prompts, Insights | Pascal Leong', 'Every term, prompt and Tuesday issue for getting full value from your degree. Free.'],
-    kit: ['The Tuesday Issue | Pascal Leong', 'One short issue every Tuesday: 3 education and AI insights, 2 mental models, 1 execution framework.'],
+    kit: ['The Tuesday Issue | Pascal Leong', 'One short issue every Tuesday: 3 education and AI insights, 2 Mental Models, 1 execution framework.'],
     hub: ['Pascal Leong | Links', 'Every free tool, the newsletter and the ways to work with Pascal Leong, in one place.'],
   };
   const setMeta = (r) => {

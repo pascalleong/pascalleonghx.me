@@ -25,7 +25,7 @@ const Pillars = ({ theme }) => {
   const items = [
     { icon: 'compass', title: 'Navigate the game', body: 'Outsmart the university game. Map where the market is actually going against Macro-Trends, not where the syllabus points you.' },
     { icon: 'hourglass', title: 'Reclaim your time', body: 'Calculate your Capital Burn Rate. Run The 3-Phase Syllabus Audit and gain back about 20 hours a week from low-liquidity busywork.' },
-    { icon: 'lightbulb', title: 'Compound your edge', body: 'Reinvest that time into high-liquidity skills and mental models. Use AI to break the university\'s Information Asymmetry.' },
+    { icon: 'lightbulb', title: 'Compound your edge', body: 'Reinvest that time into high-liquidity skills and Mental Models. Use AI to break the university\'s Information Asymmetry.' },
   ];
   return (
     <section style={{ padding: '120px 32px 0', maxWidth: 1200, margin: '0 auto' }}>

@@ -71,7 +71,7 @@ const EssayReader = ({ essay, all, onOpen, onBack, onNewsletter }) => {
           <div style={{ marginTop: 56, padding: '34px 30px', background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-md)' }}>
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--accent)', letterSpacing: '0.16em', textTransform: 'uppercase', marginBottom: 10 }}>Every Tuesday</div>
             <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 23, letterSpacing: '-0.02em', color: 'var(--fg)', margin: '0 0 8px' }}>Don't just get a degree. Architect a moat.</h3>
-            <p style={{ fontSize: 15.5, lineHeight: 1.6, color: 'var(--fg-muted)', margin: '0 0 18px', maxWidth: '46ch' }}>3 Education × AI updates, 2 mental models, 1 move. Free.</p>
+            <p style={{ fontSize: 15.5, lineHeight: 1.6, color: 'var(--fg-muted)', margin: '0 0 18px', maxWidth: '46ch' }}>3 Education × AI updates, 2 Mental Models, 1 move. Free.</p>
             <button onClick={onNewsletter} style={{ background: 'var(--accent)', color: 'var(--accent-on)', border: 'none', borderRadius: 'var(--radius-md)', padding: '13px 22px', fontSize: 14.5, fontWeight: 700, fontFamily: 'var(--font-body)', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 8 }}>
               Get The Tuesday Issue Free <iconify-icon icon="ph:arrow-right-bold" width="16"></iconify-icon>
             </button>

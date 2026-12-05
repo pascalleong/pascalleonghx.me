@@ -72,11 +72,9 @@ const HomeObjections = () => (
   </section>
 );
 
-// Value Equation (Hormozi): fast first win, guided at every step, risk carried by me. Facts from references/value-offer.md v1.1 and delivery-plan.md v2.
-const WWM_FACTS = [['14 days', 'to your first project, live online'], ['24 h', 'my reply to any message, any day'], ['ph:shield-check-bold', 'Up to 4 more weeks with me if a piece is missing and you did your part']];
-const WWM_PROMISES = ["What to pull out of your degree's 4 Hidden Assets", 'How to use every semester you have left', 'Which career paths you can realistically win', 'How to position yourself for the companies you want'];
+// Value Equation (Hormozi): the exact 4 promises (value-offer.md §1, Pascal's words, do not reword), one premium promise, one CTA. The Table page carries the full offer.
+const WWM_PROMISES = ['Extracting Maximum Value from your degree\u2019s 4 Hidden Assets', 'Architecting every semester left with intention', 'Identifying the career paths you can realistically win in', 'Positioning yourself for the companies you want to work for'];
 const WWM_CSS = '.pl-wwm{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr);gap:clamp(24px,4vw,48px);align-items:stretch}'
-  + '.pl-wwm-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}'
   + '@keyframes pl-live-glow{0%,100%{text-shadow:0 0 18px rgba(45,212,191,0.45),0 0 48px rgba(45,212,191,0.22)}50%{text-shadow:0 0 30px rgba(45,212,191,0.9),0 0 90px rgba(45,212,191,0.45)}}'
   + '@keyframes pl-live-dot{0%,100%{opacity:1}50%{opacity:0.25}}'
   + '.pl-live-glow{animation:pl-live-glow 2.4s ease-in-out infinite}.pl-live-dot{animation:pl-live-dot 1.2s ease-in-out infinite}'
@@ -95,20 +93,11 @@ const WorkWithMe = ({ onNav }) => (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 18, justifyContent: 'center' }}>
             <div style={{ ...homeMono, color: 'var(--accent)' }}>By application only</div>
             <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 900, fontSize: 'clamp(34px, 4.6vw, 54px)', letterSpacing: '-0.045em', lineHeight: 1.0, color: 'var(--fg)', margin: 0 }}>The Architect's Table</h3>
-            <p style={{ fontSize: 'clamp(17px, 1.6vw, 19px)', lineHeight: 1.55, color: 'var(--fg-muted)', margin: 0, maxWidth: '44ch' }}>In 8 weeks, you and I build <span style={{ color: 'var(--fg)', fontWeight: 600 }}>5 pieces of work on your own degree</span>, so you leave with clarity and certainty on 4 things:</p>
+            <p style={{ fontSize: 'clamp(17px, 1.6vw, 19px)', lineHeight: 1.55, color: 'var(--fg-muted)', margin: 0, maxWidth: '44ch' }}>8 weeks. 1-on-1, with me. We build <span style={{ color: 'var(--fg)', fontWeight: 600 }}>5 pieces of work on your own degree</span>, so you leave with clarity and certainty on:</p>
             <ol style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
               {WWM_PROMISES.map((t, i) => <li key={t} style={{ display: 'flex', gap: 10, alignItems: 'baseline', fontSize: 16, lineHeight: 1.45, color: 'var(--fg)' }}><span style={{ fontFamily: 'var(--font-mono)', fontSize: 13, color: 'var(--accent)', flexShrink: 0 }}>{i + 1}</span><span>{t}</span></li>)}
             </ol>
-            <div className="pl-wwm-facts" style={{ marginTop: 4 }}>
-              {WWM_FACTS.map(([n, l]) => (
-                <div key={l} style={{ background: 'var(--bg-elevated)', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)', padding: '14px 12px', display: 'flex', flexDirection: 'column', gap: 8, minWidth: 0 }}>
-                  {n.startsWith('ph:')
-                    ? <iconify-icon icon={n} width="34" height="34" style={{ color: 'var(--accent)', display: 'block' }}></iconify-icon>
-                    : <span style={{ fontFamily: 'var(--font-display)', fontWeight: 900, fontSize: 'clamp(24px, 2.6vw, 32px)', letterSpacing: '-0.04em', lineHeight: 1, color: 'var(--fg)' }}>{n}</span>}
-                  <span style={{ fontSize: 13, lineHeight: 1.35, color: 'var(--fg-muted)' }}>{l}</span>
-                </div>
-              ))}
-            </div>
+            <p style={{ fontSize: 15.5, lineHeight: 1.55, color: 'var(--fg-muted)', margin: 0, maxWidth: '44ch' }}>Every piece is built on your own units, fees, goals and target market. You see every week of the plan before you decide, and the first call is free.</p>
           </div>
           <div style={{ background: 'var(--bg-elevated)', border: '1px solid var(--accent)', borderRadius: 'var(--radius-lg)', padding: 'clamp(20px, 3vw, 32px)', display: 'flex', flexDirection: 'column', gap: 14, justifyContent: 'center' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -124,7 +113,7 @@ const WorkWithMe = ({ onNav }) => (
               <iconify-icon icon="ph:armchair-bold" width="20" style={{ color: 'var(--accent)', flexShrink: 0 }}></iconify-icon>
               <span style={{ fontSize: 15.5, fontWeight: 700, color: 'var(--fg)' }}>Only 3 seats per round</span>
             </div>
-            <div style={{ fontSize: 14.5, lineHeight: 1.55, color: 'var(--fg-muted)' }}>When these 3 seats fill, the next round opens at 60% off, and this rate does not come back. See every week of the plan before you decide.</div>
+            <div style={{ fontSize: 14.5, lineHeight: 1.55, color: 'var(--fg-muted)' }}>When these 3 seats fill, the next round opens at 60% off, and this rate does not come back.</div>
             <PLButton onClick={(e) => { window.plTrack && window.plTrack('cta_click', { location: window.plLoc ? window.plLoc(e.currentTarget) : '', label: 'home-wwm-see-plan' }); onNav('table'); }} style={{ width: '100%', marginTop: 4 }}>See Your Full 8-Week Plan</PLButton>
           </div>
         </div>

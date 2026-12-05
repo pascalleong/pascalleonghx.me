@@ -45,7 +45,7 @@ const Hub = ({ theme, onNav, onSpace }) => (
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         <HubRow num="01" icon="seal-check" label="Apply For 1-on-1 With Pascal" sublabel="The Architect's Table · 8 weeks" primary onClick={() => onNav && onNav('table')} />
         <HubRow num="02" icon="compass" label="Get The Unit Navigator Free" sublabel="Free duplicable Notion system" onClick={() => onNav && onNav('navigator')} />
-        <HubRow num="03" icon="envelope-simple" label="Project 12, the Tuesday newsletter" sublabel="3 updates, 2 mental models, 1 move" onClick={() => onNav && onNav('kit')} />
+        <HubRow num="03" icon="envelope-simple" label="Project 12, the Tuesday newsletter" sublabel="3 updates, 2 Mental Models, 1 move" onClick={() => onNav && onNav('kit')} />
         <HubRow num="04" icon="users-three" label="Join The Sprint Waitlist" sublabel="The 28-Day Career Moat Sprint" onClick={() => onNav && onNav('sprint')} />
         <HubRow num="05" icon="book-open-text" label="Library" sublabel="Ground Truth, long-form" onClick={() => onSpace && onSpace('essays')} />
       </div>

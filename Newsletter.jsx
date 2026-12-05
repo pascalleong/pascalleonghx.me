@@ -20,7 +20,7 @@ const Newsletter = () => {
               Frameworks, not motivation.
             </h2>
             <p style={{ fontSize: 16, lineHeight: 1.65, color: '#4A4A4A', margin: 0, maxWidth: '44ch' }}>
-              Every Tuesday: 3 Education × AI updates, 2 mental models, 1 move. Free.
+              Every Tuesday: 3 Education × AI updates, 2 Mental Models, 1 move. Free.
             </p>
           </div>
           <div>
