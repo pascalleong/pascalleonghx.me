@@ -33,7 +33,7 @@ const Hub = ({ theme, onNav, onSpace }) => (
         <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 12 }}><LogoName height={20} theme={theme} /></div>
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--accent)', letterSpacing: '0.22em', textTransform: 'uppercase' }}>
           <span style={{ width: 18, height: 1, background: 'currentColor', opacity: 0.5 }}></span>
-          Strategic Architect
+          Degree-to-Career Architect
           <span style={{ width: 18, height: 1, background: 'currentColor', opacity: 0.5 }}></span>
         </div>
         <div style={{ marginTop: 10, fontFamily: 'var(--font-mono)', fontSize: 10.5, color: 'var(--fg-muted)', letterSpacing: '0.18em', textTransform: 'uppercase' }}>

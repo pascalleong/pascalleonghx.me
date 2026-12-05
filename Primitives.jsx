@@ -186,26 +186,26 @@ const plSubscribe = (email) => {
   } catch (err) {}
 };
 
-const CountUp = ({ value, duration = 600 }) => {
+const CountUp = ({ value, duration = 900 }) => {
   const s = String(value), m = s.match(/^(\D*)([\d,]*\.?\d+)(.*)$/);
   const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Animate once per value per page load, not on every route return: the route remounts <main>,
-  // so a fresh mount checks the session flag before counting again.
-  const onceKey = m ? 'pl-cu:' + s : '';
-  const alreadyRun = onceKey && (() => { try { return sessionStorage.getItem(onceKey) === '1'; } catch (e) { return false; } })();
-  const [p, setP] = React.useState(m && !reduced && !alreadyRun ? 0 : 1);
-  const [done, setDone] = React.useState(!!alreadyRun);
+  // Counts up every time the number scrolls into view (Pascal, 2026-12-06). A timed fallback ends at the real value, so a number never sticks at 0.
+  const [p, setP] = React.useState(m && !reduced ? 0 : 1);
   const ref = React.useRef(null);
   React.useEffect(() => {
-    if (!m || reduced || done || !ref.current) return;
-    let raf = 0, io;
-    const go = () => { try { sessionStorage.setItem(onceKey, '1'); } catch (e) {} setDone(true); const t0 = performance.now(); const tick = (t) => { const k = Math.min(1, (t - t0) / duration); setP(1 - Math.pow(1 - k, 3)); if (k < 1) raf = requestAnimationFrame(tick); }; raf = requestAnimationFrame(tick); };
-    io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { io.disconnect(); go(); } }, { threshold: 0.4 });
+    if (!m || reduced || !ref.current) return;
+    let raf = 0, started = false;
+    // Same pattern as Reveal: IntersectionObserver plus a scroll check, because some browsers report intersections late.
+    const inView = () => { const r = ref.current && ref.current.getBoundingClientRect(); return r && r.top < window.innerHeight * 0.92 && r.bottom > 0; };
+    const check = () => { if (inView()) go(); };
+    const go = () => { if (started) return; started = true; io.disconnect(); window.removeEventListener('scroll', check, true); clearTimeout(fb); const t0 = performance.now(); const tick = (t) => { const k = Math.min(1, (t - t0) / duration); setP(1 - Math.pow(1 - k, 3)); if (k < 1) raf = requestAnimationFrame(tick); }; raf = requestAnimationFrame(tick); };
+    const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) go(); }, { threshold: 0.4 });
     io.observe(ref.current);
-    return () => { io.disconnect(); cancelAnimationFrame(raf); };
+    window.addEventListener('scroll', check, true);
+    const fb = setTimeout(check, 400);
+    return () => { io.disconnect(); window.removeEventListener('scroll', check, true); clearTimeout(fb); cancelAnimationFrame(raf); };
   }, []);
-  const finished = done && p === 1;
-  if (!m || finished) return <span role="text" aria-label={s}>{s}</span>;
+  if (!m) return s;
   const dec = (m[2].split('.')[1] || '').length, comma = m[2].includes(',');
   const cur = parseFloat(m[2].replace(/,/g, '')) * p;
   const txt = m[1] + (comma ? cur.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) : cur.toFixed(dec)) + m[3];

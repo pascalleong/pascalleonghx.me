@@ -1,22 +1,55 @@
 // Extras — About, the interactive Career-Moat tools (live calculator + tool spaces), and FAQ.
 
 /* ---- About Pascal ---- */
-const PROOF = [['#1', 'Business stream, Monash University Foundation Year'], ['#1', 'Pure Science stream, final year of high school'], ['Scholar', 'Monash High Achiever Scholarship, 2023 to 2026'], ['Gold', 'Medalist · International Digital Innovation & Invention Challenge 2021'], ['RM1.5M', 'Property deals closed in one month · ranked 3rd at my agency, as a part-timer against full-time agents'], ['10+', 'Web3 sponsors & strategic partners secured as Founding Head of PR']];
+const PROOF = [['RM1.5M', 'Property deals closed in one month while studying full-time · ranked 3rd at my agency as a part-time agent against full-time agents'], ['10+', 'Web3 sponsors and strategic partners secured as Founding Head of Public Relations'], ['#1', 'Business stream · Monash University Foundation Year'], ['Scholar', 'Monash High Achiever Scholarship · 2023 to 2026'], ['Gold', 'International Digital Innovation & Invention Challenge · 2021'], ['#1', 'Pure Science stream · final year of high school']];
+// "Who's behind this" story: Copilot's draft adopted by Pascal (2026-12-06), cleaned only for voice bans (no negation contrast). Facts per pascal-story.
+const ABOUT_STORY = [
+  ['p', "In my foundation year, I ran on one formula: study hard, work hard and score well. I put in more than 12 hours a day of study and work, Sundays included, and finished 1st in my business stream."],
+  ['p', "The formula had worked everywhere I pointed it, so I kept pointing it at everything. That same year, I won the chess tournament hosted at Monash University Foundation Year. While studying full-time, I also worked part-time as a real estate agent, closed RM1.5 million in property deals in a single month and ranked 3rd at my agency against full-time agents."],
+  ['p', "From the outside, it looked like I was killing it. But deep down, I knew something was missing."],
+  ['p', "What was missing was direction. I had a formula for execution, but I did not yet have a framework for deciding where that execution should be pointed. I knew how to work hard, but I had never consciously decided what all that work was meant to build."],
+  ['p', "So I priced my own degree."],
+  ['p', "Without scholarships, 3 years at Monash would cost more than RM120,000, with every tutorial hour costing about RM208. I realised that this price bought several things at once. It bundled together 4 Hidden Assets:"],
+  ['list', ['Credential', 'Knowledge', 'Status', 'Infrastructure']],
+  ['p', "I was extracting only one of them, Knowledge, and using it mainly to produce grades."],
+  ['p', "Identifying the 4 Hidden Assets was only the beginning. Assets create value when they are intentionally deployed toward a destination, and owning them changes nothing until you do."],
+  ['p', "That raised the question I had overlooked:"],
+  ['q', "What am I trying to build with my degree?"],
+  ['p', "If you already know the career or field you want to enter, that future becomes your destination. You can then reverse engineer the capabilities, judgment, relationships and systems required to reach it, and build a Career Moat that protects your position once you get there."],
+  ['p', "If you do not yet have one precise destination, you still need a clear direction. Your Career Moat becomes the unifying objective: building a combination of advantages that neither AI nor another graduate can easily replicate, even while the exact role, industry or opportunity keeps changing."],
+  ['p', "For me, one major direction was getting close to the people building Web3 and blockchain. Once that endpoint became clear, every decision became easier. Instead of asking which module, club or title looked most impressive, I started asking:"],
+  ['q', "Which choice moves me closer to that destination while strengthening my Career Moat?"],
+  ['p', "With the goal defined, I reverse engineered the path back from it. The fastest route to the people building the industry was through a role that dealt directly with outside organisations. The Monash Blockchain Club did not have one, so I proposed the role and became its founding Head of Public Relations."],
+  ['p', "At the same time, I spent a year on the Monash Blockchain Club's research team, where I studied blockchain technology, Web3 and the wider digital-asset world. I also took Introduction to Financial Technology, the university elective where I first learned many of these ideas formally."],
+  ['p', "Together, the research team and the elective built my Knowledge. The Head of Public Relations title gave me Status, and a legitimate reason to approach founders and C-suite executives. The Monash name and the Blockchain Club behind me provided Credential. The club, the university and free student access to blockchain events provided Infrastructure."],
+  ['p', "Each asset did a different job, and all 4 were deployed toward the same destination."],
+  ['p', "The PR team I led went on to secure more than 10 Web3 sponsors and strategic partners, including World, IOTA, Pudgy Penguins, KDX and the Blockchain for Good Alliance."],
+  ['p', "The result I am proudest of came after the title and the partnerships: helping our members gain real industry exposure and pathways to internships."],
+  ['p', "That experience became one application of the system I now call Degree Arbitrage: intentionally extracting and deploying all 4 Hidden Assets in your degree toward the future you want to build."],
+  ['p', "Your destination determines what you need to build. Degree Arbitrage deploys the 4 Hidden Assets in your degree toward it. The result is a Career Moat that neither AI nor another graduate can easily replicate."],
+  ['p', "Your Career Moat is the distinctive combination of what you can do, how you think and judge, who knows and trusts you, and what you have built. One achievement, qualification or technical skill is too small to carry it alone."],
+  ['p', "My Web3 pathway strengthened one part of that larger moat. Direct relationships with founders and C-suite executives built Relational Equity. A complete Career Moat also needs Asymmetric Capability, Calibrated Judgment and Scalable Architecture."],
+  ['p', "That changed how I understood university. A degree is one of the largest investments many students will make, in money, time and opportunity. Most students still treat it as a qualification to complete, or a default path to follow because it comes next."],
+  ['p', "So it should be intentionally architected around the life and career each student is trying to build."],
+  ['p', "When your destination is clear, reverse engineer the path from it. When it is still unclear, choose a direction, run deliberate experiments and build a Career Moat that keeps your options open while making you harder to replace or replicate."],
+  ['p', "My path is evidence of what this method can produce. Another student does not need to copy it. Every student begins with different goals, strengths, constraints and opportunities, and the purpose of Degree Arbitrage is to architect those ingredients into a path of their own."],
+  ['end', "Today, I help students do exactly that: extract all 4 Hidden Assets from their degrees, deploy them toward an intentional destination and build a Career Moat around what makes them uniquely valuable."],
+];
 const ProofGrid = ({ onMore }) => {
   const [narrow, setNarrow] = React.useState(() => window.matchMedia('(max-width: 639px)').matches);
   React.useEffect(() => { const m = window.matchMedia('(max-width: 639px)'), f = () => setNarrow(m.matches); m.addEventListener('change', f); return () => m.removeEventListener('change', f); }, []);
   return (
     <>
-      <div className="pl-proof-eb" style={{ fontFamily: 'var(--font-mono)', fontSize: 11, fontWeight: 500, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--accent)', marginBottom: 18, whiteSpace: 'nowrap' }}>INTERNATIONAL MEDALIST · #1 IN ACADEMICS · MONASH SCHOLAR</div>
+      <div className="pl-proof-eb" style={{ fontFamily: 'var(--font-mono)', fontSize: 11, fontWeight: 500, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--accent)', marginBottom: 18, whiteSpace: 'nowrap' }}>THE TRACK RECORD BEHIND THE METHOD</div>
       <div style={{ display: 'grid', gridTemplateColumns: narrow ? 'repeat(2, minmax(0, 1fr))' : 'repeat(3, minmax(0, 1fr))', gap: '28px 32px' }}>
         {PROOF.map(([n, l]) => (
           <div key={l}>
-            <div style={{ fontFamily: 'var(--font-display)', fontWeight: 900, fontSize: 30, letterSpacing: '-0.03em', color: 'var(--fg)' }}>{n === 'RM5,000' ? <CountUp value={n} /> : n}</div>
+            <div style={{ fontFamily: 'var(--font-display)', fontWeight: 900, fontSize: 30, letterSpacing: '-0.03em', color: 'var(--fg)' }}><CountUp value={n} /></div>
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--fg-muted)', letterSpacing: '0.1em', textTransform: 'uppercase', marginTop: 4 }}>{l}</div>
           </div>
         ))}
       </div>
-      {onMore && <p style={{ fontSize: 14.5, lineHeight: 1.6, color: 'var(--fg-muted)', margin: '22px 0 0', maxWidth: '60ch' }}>I coach on a studied method, not guesswork: Goodwill Career Coach and Navigator Professional Certificate (Coursera); Microsoft Leadership Coaching and Mentoring using AI Professional Certificate (Coursera). Full record on the About page.</p>}
+      {onMore && <p style={{ fontSize: 14.5, lineHeight: 1.6, color: 'var(--fg-muted)', margin: '22px 0 0', maxWidth: '60ch' }}>I am also a certified coach, with the Goodwill Career Coach and Navigator Professional Certificate and the Microsoft Leadership Coaching and Mentoring using AI Professional Certificate. My full record is on the About page.</p>}
       {onMore && <a href="#/about" onClick={(e) => { e.preventDefault(); onMore(); setTimeout(() => { const el = document.getElementById('record'); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' }); }, 400); }} style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, marginTop: 14, color: 'var(--accent)', fontWeight: 600, fontSize: 14, cursor: 'pointer' }}>See my track record</a>}
     </>
   );
@@ -35,45 +68,9 @@ const About = ({ onMore, hideEyebrow }) => (
         <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'clamp(28px, 3.6vw, 42px)', letterSpacing: '-0.035em', lineHeight: 1.06, margin: hideEyebrow ? '0 0 22px' : '20px 0 22px', color: 'var(--fg)' }}>
           I ranked 1st in my stream, and it bought me almost nothing.
         </h2>
-        <p style={{ fontSize: 16.5, lineHeight: 1.65, color: 'var(--fg-muted)', margin: '0 0 18px', maxWidth: '52ch' }}>
-          In my foundation year I ran on one formula: study hard, work hard, score well. 12+ hours a day, Sundays included. I finished 1st in my business stream. The formula had worked everywhere I pointed it, so I kept pointing it at everything: that same year I was champion of the chess tournament hosted at Monash University Foundation Year, and I worked part-time as a real estate agent next to full-time study, closing RM1.5M in property deals in a single month and ranking 3rd at my agency, up against full-time agents. People around me thought I was killing it. But deep down, I was the only one who knew something was missing.
-        </p>
-        <p style={{ fontSize: 16.5, lineHeight: 1.65, color: 'var(--fg-muted)', margin: '0 0 18px', maxWidth: '52ch' }}>
-          So I priced my own degree. Without scholarships, 3 years at Monash cost RM120k+, and every tutorial hour cost RM208. That fee pays for 4 assets bundled into one price, The 4 Hidden Assets: Credential, Knowledge, Status and Infrastructure. I was cashing in only one of them, Knowledge, and only as a grade.
-        </p>
-        <p style={{ fontSize: 16.5, lineHeight: 1.65, color: 'var(--fg-muted)', margin: '0 0 18px', maxWidth: '52ch' }}>
-          So I started extracting maximum value from all 4. I had several pathways, and one of the major ones was getting close to the people building Web3 and blockchain. Once the goal was clear, I reverse engineered the path back from it: the fastest route to those people was a role that dealt with outside parties, and the Monash Blockchain Club didn't have one. Therefore I proposed the role, and became its founding Head of Public Relations.
-        </p>
-        <p style={{ fontSize: 16.5, lineHeight: 1.65, color: 'var(--fg-muted)', margin: '0 0 18px', maxWidth: '52ch' }}>
-          I was still on the club's research team at that point, and that is where most of the Knowledge came from: a year on the research team, plus an elective I took, Introduction to Financial Technology, where I first learned blockchain technology and Web3. I ran my own system on that one unit to extract maximum value from it, so what I learned in class became what I used in real life.
-        </p>
-        <p style={{ fontSize: 16.5, lineHeight: 1.65, color: 'var(--fg-muted)', margin: '0 0 18px', maxWidth: '52ch' }}>
-          Then each asset did its job. The title gave me Status, a legitimate reason to reach founders and C-suite executives. The Monash name and the Blockchain Club behind me were the Credential that made them take a student seriously, and my student status opened the door. The club and free student entry to blockchain events were the Infrastructure that put me in the same rooms.
-        </p>
-        <p style={{ fontSize: 16.5, lineHeight: 1.65, color: 'var(--fg-muted)', margin: '0 0 18px', maxWidth: '52ch' }}>
-          The PR team I led secured 10+ Web3 sponsors and strategic partners, including World, IOTA, Pudgy Penguins, KDX and the Blockchain for Good Alliance (BGA). Our members got real industry exposure and doors to internships, and that is what I am proudest of: I am grateful the role let me help them get it.
-        </p>
-        <p style={{ fontSize: 16.5, lineHeight: 1.65, color: 'var(--fg-muted)', margin: '0 0 18px', maxWidth: '52ch' }}>
-          One thing worth saying straight: this looks simple in hindsight, but it was not. Behind every move sat systems, frameworks and Mental Models: knowing which asset to pull, in which order, at which moment, and when to hold back. Degree Arbitrage is a method, not a lucky story, and it takes real work to run. This one pathway is what it looked like on my degree; yours will be built on your own.
-        </p>
-        <p style={{ fontSize: 16.5, lineHeight: 1.65, color: 'var(--fg-muted)', margin: '0 0 18px', maxWidth: '52ch' }}>
-          That was my walk from Point A, a first-year student with a formula and no direction, to Point B. What you see in that walk is only one part of the Career Moat: the direct contact with founders and C-suite executives is Relational Equity. The moat has 3 more parts: Asymmetric Capability, Calibrated Judgment, and Scalable Architecture on top. The same walk is what I now build with students, on their own degree.
-        </p>
-        <p style={{ fontSize: 16.5, lineHeight: 1.65, color: 'var(--fg-muted)', margin: '0 0 18px', maxWidth: '52ch' }}>
-          Honestly, I'm a pretty normal person. What changed my results was not talent: it was a different lens, and executing on it. A set of thinking tools most students are never taught, the systems I built from them, the mindset behind it, and AI to amplify all of it.
-        </p>
-        <p style={{ fontSize: 16.5, lineHeight: 1.65, color: 'var(--fg-muted)', margin: '0 0 18px', maxWidth: '52ch' }}>
-          Start from first principles, reverse engineer the path from the end goal, follow each decision 2 to 5 moves down the line, and switch on purpose between the big picture and the small detail. Stay too long in the detail and you lose your direction. Stay too long in the big picture and you never act. None of that is magic, and none of it is mine only: I turned it into one replicable system, so any student can take it and run it on their own degree.
-        </p>
-        <p style={{ fontSize: 16.5, lineHeight: 1.65, color: 'var(--fg-muted)', margin: '0 0 18px', maxWidth: '52ch' }}>
-          The biggest shift is how you see your degree. It is not a default you follow because it is what comes next. It is an investment, in the same league as a car loan or a house loan: depending on your region, 5 to even 7 figures of money, and 3 to 5 years of your one life. No one would buy a house on autopilot, yet most students buy a degree that way.
-        </p>
-        <p style={{ fontSize: 16.5, lineHeight: 1.65, color: 'var(--fg-muted)', margin: '0 0 18px', maxWidth: '52ch' }}>
-          So every choice in it should be made on purpose. Weigh 5 things: the career you want, your life goals, what you want deep down (if it is only money, then the skill and the unique edge that earn it), where the world is heading, and what you enjoy. When your end point is clear, reverse engineer the path back from it. When it is not clear yet, at least aim in a clear direction. For most students, I believe a degree should feed the career they build after it. Picking a degree and drifting through it is like marrying someone only because you reached the age.
-        </p>
-        <p style={{ fontSize: 16.5, lineHeight: 1.65, color: 'var(--fg)', fontWeight: 600, margin: '0 0 30px', maxWidth: '52ch' }}>
-          I'm curious about almost everything, so I've run more trials, made more errors and iterated more than most. What worked became one system of first principles, Mental Models, frameworks, templates and AI tools, The Degree Arbitrage Blueprint. You can use it totally free. If you join a 1-on-1 or the live cohort, I tailor it to your degree, starting from the end goal you want: Degree Arbitrage is the method that extracts all 4 Hidden Assets, and your Career Moat is what it builds.
-        </p>
+        {ABOUT_STORY.map(([k, t], i) => k === 'list'
+          ? <ul key={i} style={{ margin: '0 0 18px', paddingLeft: 22, color: 'var(--fg)', fontSize: 16.5, lineHeight: 1.7 }}>{t.map((x) => <li key={x}>{x}</li>)}</ul>
+          : <p key={i} style={{ fontSize: 16.5, lineHeight: 1.65, color: k === 'q' || k === 'end' ? 'var(--fg)' : 'var(--fg-muted)', fontWeight: k === 'q' || k === 'end' ? 600 : 400, margin: k === 'end' ? '0 0 30px' : '0 0 18px', maxWidth: '52ch' }}>{t}</p>)}
         {onMore && <a href="#/about" onClick={(e) => { e.preventDefault(); onMore(); }} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, minHeight: 44, marginBottom: 22, color: 'var(--accent)', fontWeight: 600, fontSize: 15, cursor: 'pointer' }}>More about me <iconify-icon icon="ph:arrow-right-bold" width="14"></iconify-icon></a>}
         <ProofGrid onMore={onMore} />
       </Reveal>

@@ -31,7 +31,7 @@ const ThreeDoors = ({ onNav }) => {
 const SubscribeForm = ({ onDone }) => {
   const [email, setEmail] = React.useState('');
   return (
-    <form action={window.PL_LINKS.subscribeAction} method="post" onSubmit={(e) => { e.preventDefault(); if (email) { window.plSubscribe(email); window.plTrack && window.plTrack('newsletter_submit', { location: window.plLoc ? window.plLoc(e.currentTarget) : '' }); onDone && onDone(email); } }} style={{ display: 'flex', gap: 10, flexWrap: 'wrap', maxWidth: 520 }}>
+    <form action={window.PL_LINKS.subscribeAction} method="post" onSubmit={(e) => { e.preventDefault(); if (email) { window.plSubscribe(email); window.plTrack && window.plTrack('newsletter_submit', { location: window.plLoc ? window.plLoc(e.currentTarget) : '' }); onDone && onDone(email); } }} className="pl-subform" style={{ display: 'flex', gap: 10, flexWrap: 'wrap', maxWidth: 520 }}>
       <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Your best email" aria-label="Your best email"
         style={{ flex: '1 1 220px', minWidth: 0, minHeight: 48, boxSizing: 'border-box', background: 'var(--bg-input)', color: 'var(--fg)', border: '1px solid var(--fg-subtle)', borderRadius: 'var(--radius-md)', padding: '14px 16px', fontSize: 15, fontFamily: 'var(--font-body)' }} />
       <PLButton type="submit">Get The Tuesday Issue Free</PLButton>
@@ -44,7 +44,7 @@ const SubscribeBand = ({ onNav }) => {
   return (
     <section style={{ padding: '48px 32px 0', maxWidth: 1000, margin: '0 auto' }}>
       <Reveal>
-        <div style={{ border: '1px solid var(--border)', borderRadius: 'var(--radius-xl)', padding: 'clamp(28px, 5vw, 48px)', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: 36, alignItems: 'center' }}>
+        <div className="pl-subband" style={{ border: '1px solid var(--border)', borderRadius: 'var(--radius-xl)', padding: 'clamp(28px, 5vw, 48px)', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: 36, alignItems: 'center' }}>
           <div>
             <div style={{ ...doorMono, color: 'var(--accent)', marginBottom: 14 }}>Every Tuesday</div>
             <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'clamp(24px, 3vw, 32px)', letterSpacing: '-0.03em', lineHeight: 1.12, margin: 0, color: 'var(--fg)', textWrap: 'balance' }}>Know what changed for graduates this week, and the 1 move to make.</h2>

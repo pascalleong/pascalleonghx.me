@@ -78,7 +78,8 @@ const RecordSection = () => {
       <Reveal>
         <Eyebrow>PROOF</Eyebrow>
         <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'clamp(28px, 3.6vw, 42px)', letterSpacing: '-0.035em', lineHeight: 1.06, margin: '20px 0 12px', color: 'var(--fg)' }}>My Track Record</h2>
-        <p style={{ fontSize: 15.5, lineHeight: 1.6, color: 'var(--fg-muted)', margin: '0 0 28px', maxWidth: '60ch' }}>{total} records in {RECORD.length} groups. Tap a group to open it.</p>      </Reveal>
+        <p style={{ fontSize: 15.5, lineHeight: 1.6, color: 'var(--fg-muted)', margin: '0 0 28px', maxWidth: '60ch' }}>{total} records across competitions, academics, leadership and work. Select a group to view the supporting details.</p>
+      </Reveal>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
         {RECORD.map(([g, icon, rows], gi) => {
           const isOpen = open.has(g);
@@ -120,14 +121,15 @@ const AboutPage = ({ onNav }) => {
       <section style={{ maxWidth: 1000, margin: '0 auto', padding: '90px 32px 0' }}>
         <Reveal>
           <Eyebrow>About</Eyebrow>
-          <h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 900, fontSize: 'clamp(30px, 4.2vw, 56px)', letterSpacing: '-0.045em', lineHeight: 1.0, margin: '24px 0 40px', color: 'var(--fg)', textWrap: 'balance', whiteSpace: wide ? 'nowrap' : 'normal' }}>Pascal Leong | Strategic Architect</h1>
+          <h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 900, fontSize: 'clamp(30px, 4.2vw, 56px)', letterSpacing: '-0.045em', lineHeight: 1.0, margin: '24px 0 18px', color: 'var(--fg)', textWrap: 'balance', whiteSpace: wide ? 'nowrap' : 'normal' }}>Pascal Leong | <span style={{ whiteSpace: 'nowrap' }}>Degree-to-Career</span> Architect</h1>
+          <p style={{ fontSize: 'clamp(18px, 2vw, 22px)', lineHeight: 1.5, color: 'var(--fg-muted)', margin: '0 0 40px', maxWidth: '46ch' }}>I help students intentionally architect their degrees into Career Moats.</p>
         </Reveal>
         <MissionBlock />
         <VisionBlock />
       </section>
       <About />
       <RecordSection />
-      <CTAPanel><PLButton onClick={() => onNav('table')}>Apply For 1-on-1 With Pascal</PLButton></CTAPanel>
+      <CTAPanel><div className="pl-subform" style={{ display: 'flex', flexWrap: 'wrap', gap: 12, justifyContent: 'center' }}><PLButton onClick={() => onNav('table')}>Apply For 1-on-1 With Pascal</PLButton><PLButton variant="secondary" onClick={() => { onNav('home'); setTimeout(() => { const el = document.getElementById('blueprint'); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' }); }, 450); }}>Explore The Free Degree Arbitrage Blueprint</PLButton></div></CTAPanel>
     </>
   );
 };

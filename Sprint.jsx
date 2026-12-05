@@ -29,9 +29,9 @@ const SprintPage = () => {
       <section className="dot-bg" style={{ padding: '72px 24px 0' }}>
         <div style={{ maxWidth: 760, margin: '0 auto', textAlign: 'center' }}>
           <Reveal delay={60}><div style={{ fontFamily: 'var(--font-mono)', fontSize: 12, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--accent)', marginBottom: 22 }}>The 28-Day Career Moat Sprint · Live cohort</div></Reveal>
-          <Reveal delay={120}><h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'clamp(34px, 5.4vw, 56px)', letterSpacing: '-0.04em', lineHeight: 1.05, margin: '0 0 22px', color: 'var(--fg)', textWrap: 'balance' }}>28 days. 5 pieces of work. <span style={{ color: 'var(--accent)' }}>Built on the degree you already paid for.</span></h1></Reveal>
-          <Reveal delay={180}><p style={{ fontSize: 19, lineHeight: 1.6, color: 'var(--fg-muted)', margin: '0 auto 16px', maxWidth: '52ch' }}>A live cohort: one 90-minute session a week, peer review, and one project shipped in public by Week 3.</p></Reveal>
-          <Reveal delay={210}><p style={{ fontSize: 15.5, fontWeight: 600, color: 'var(--fg)', margin: '0 0 30px' }}>The waitlist hears the price and the start date first. Free to join.</p></Reveal>
+          <Reveal delay={120}><h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'clamp(34px, 5.4vw, 56px)', letterSpacing: '-0.04em', lineHeight: 1.08, margin: '0 0 30px', color: 'var(--fg)', textWrap: 'balance' }}>28 days. 5 pieces of work. <span style={{ color: 'var(--accent)' }}>Built on the degree you already paid for.</span></h1></Reveal>
+          <Reveal delay={180}><p style={{ fontSize: 19, lineHeight: 1.7, color: 'var(--fg-muted)', margin: '0 auto 26px', maxWidth: '52ch' }}>A live cohort: one 90-minute session a week, peer review, and one project shipped in public by Week 3.</p></Reveal>
+          <Reveal delay={210}><p style={{ fontSize: 15.5, fontWeight: 600, color: 'var(--fg)', margin: '0 0 34px' }}>The waitlist hears the price and the start date first. Free to join.</p></Reveal>
           <Reveal delay={240}>
             <div id="sprint-form" style={{ maxWidth: 560, margin: '0 auto', textAlign: 'left' }}>
               {done ? (
@@ -44,22 +44,21 @@ const SprintPage = () => {
                 </div>
               ) : (
                 <form onSubmit={(e) => { e.preventDefault(); if (email) { window.plSubscribe(email); window.plTrack && window.plTrack('sprint_waitlist_submit', { location: window.plLoc ? window.plLoc(e.currentTarget) : '' }); setDone(true); } }}>
-                  <label htmlFor="sprint-email" style={{ display: 'block', fontFamily: 'var(--font-mono)', fontSize: 11, fontWeight: 500, textTransform: 'uppercase', letterSpacing: '0.14em', color: 'var(--fg-muted)', marginBottom: 10 }}>Your email</label>
-                  <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-                    <input id="sprint-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@gmail.com"
-                      style={{ flex: '1 1 220px', minWidth: 0, minHeight: 48, boxSizing: 'border-box', background: 'var(--bg-input)', color: 'var(--fg)', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)', padding: '14px 16px', fontSize: 15, fontFamily: 'var(--font-body)' }} />
+                  <div className="pl-subform" style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                    <input id="sprint-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Your best email" aria-label="Your best email"
+                      style={{ flex: '1 1 220px', minWidth: 0, minHeight: 48, boxSizing: 'border-box', background: 'var(--bg-input)', color: 'var(--fg)', border: '1px solid var(--fg-subtle)', borderRadius: 'var(--radius-md)', padding: '14px 16px', fontSize: 15, fontFamily: 'var(--font-body)' }} />
                     <PLButton type="submit">Join The Sprint Waitlist</PLButton>
                   </div>
                 </form>
               )}
             </div>
           </Reveal>
-          <Reveal delay={300}><div style={{ marginTop: 18, fontStyle: 'italic', fontSize: 14, color: 'var(--fg-muted)' }}>P.S. I have not set the start date yet. I confirm the date and the seats first, and the waitlist hears before anyone else.</div></Reveal>
+          <Reveal delay={300}><div style={{ marginTop: 26, fontStyle: 'italic', fontSize: 14.5, lineHeight: 1.7, color: 'var(--fg-muted)' }}>P.S. I have not set the start date yet. I confirm the date and the seats first, and the waitlist hears before anyone else.</div></Reveal>
         </div>
         <div style={{ maxWidth: 760, margin: '40px auto 0', textAlign: 'center' }}>
           <Reveal delay={200}>
             <p style={{ fontSize: 17, lineHeight: 1.65, color: 'var(--fg-muted)', margin: '0 auto', maxWidth: '52ch' }}>In 28 days you leave with the same 5 pieces as the 1-on-1, built with you in a group: your Capital Burn Rate and Hurdle Rate, a scored Degree Arbitrage audit, a scored Career Moat audit, at least 1 shipped proof-of-work project on a page you own, and your Semester Map and 90-Day Map.</p>
-            <p style={{ fontSize: 17, lineHeight: 1.65, color: 'var(--fg-muted)', margin: '16px auto 0', maxWidth: '52ch' }}>Built for Year 2 to 5 and final-semester students who want to build with others on the same path. If you want your own case worked 1-on-1, see The Architect's Table.</p>
+            <p style={{ fontSize: 17, lineHeight: 1.65, color: 'var(--fg-muted)', margin: '16px auto 0', maxWidth: '52ch' }}>Built for Year 2 to 5 and final-semester students who want to build with others on the same path. If you want your own case worked 1-on-1, see <a href="#/table" onClick={(e) => { e.preventDefault(); window.PL_NAV && window.PL_NAV('table'); }} style={{ color: 'var(--accent)', fontWeight: 600 }}>The Architect's Table</a>.</p>
           </Reveal>
         </div>
         <div className="pl-m2" data-mobile-layout="" style={{ maxWidth: 1200, margin: '56px auto 0', display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 16 }}>
@@ -85,7 +84,7 @@ const SprintPage = () => {
             </Reveal>
           ))}
         </div>
-        <p style={{ fontSize: 16, lineHeight: 1.6, color: 'var(--fg-muted)', margin: '20px 0 0', maxWidth: '62ch' }}>In the cohort you work on these 4 with other students, and I give live feedback in every session. The coaching runs on a studied method: Goodwill Career Coach and Navigator Professional Certificate (Coursera); Microsoft Leadership Coaching and Mentoring using AI Professional Certificate (Coursera).</p>
+        <p style={{ fontSize: 16, lineHeight: 1.6, color: 'var(--fg-muted)', margin: '20px 0 0', maxWidth: '62ch' }}>In the cohort you work on these 4 with other students, and I give live feedback in every session. I give that feedback as a certified coach. I trained for it and hold 2 professional certificates: Goodwill Career Coach and Navigator, and Microsoft Leadership Coaching and Mentoring using AI.</p>
       </section>
       <FAQBlock items={SPRINT_FAQ} />
       <CTAPanel><PLButton onClick={toForm}>Join The Sprint Waitlist</PLButton></CTAPanel>
