@@ -126,27 +126,44 @@ Output: a table for steps 1 to 3, then short bullets for steps 4 to 6.`,
   {
     id: 'semester-architect', cat: 'Plan the semester', icon: 'strategy', name: 'The Semester Architect', tag: 'Planning',
     purpose: 'Turn a list of available units into a full semester plan optimized for your moat, not your GPA.',
-    prompt: `Act as my semester strategist. Here is my situation:
+    prompt: `Act as my semester strategist. Use only what I paste. Never invent a deadline, a weighting, a unit rule or a fact about a company. Mark every guess with [check].
 
-Units available next semester: [PASTE LIST, with each unit's assessment types and weighting]
-My GPA floor (the lowest grade I'm willing to accept): [X]
-The role I'm aiming for, and the 3 hard skills it needs most: [ROLE + 3 SKILLS]
-My weekly hours for uni, work and life: [HOURS]
-My constraints (prerequisites, scholarship minimums, visa rules, part-time job): [LIST]
+MY SITUATION
+Units for next semester, each with: required or elective, assessments, weightings, due weeks: [PASTE]
+Other semesters I have left, and the units I know so far: [PASTE, or "none"]
+Units I think are heavy, and who told me: [LIST, or "not checked yet"]
+The AI rules of each unit: [PASTE, or "not checked yet"]
+My minimum grade, and any scholarship or visa rule: [X]
+The role I want, and the 3 skills it needs most: [ROLE + 3 SKILLS, or "no role yet"]
+Hours a week I can give to uni in total (class plus study), after work, meals and sleep: [HOURS]
+Class hours a week for each unit: [LIST, or "not checked yet"]
+Fixed blocks (job, commute, family): [LIST]
 
-Definitions:
+DEFINITIONS
+Credential-only unit: it builds none of my 3 skills, and no assessment can be reused as proof of work.
+Field: one subject, such as finance, law or marketing. A whole business school is many fields.
+Leverage unit: its content or an assessment overlaps with at least 1 of my 3 skills.
 
-Credential-only unit: a unit I must pass for the degree, where the content builds none of my 3 target skills and no assessment can be reused as proof of work.
-Leverage unit: a unit whose content or assessments overlap with at least one of my 3 target skills.
+BEFORE YOU PLAN
+If units, assessments or free hours are missing, ask me and stop. For anything else that is missing, plan with it marked [check] and list it at the end.
 
-Do this:
+DO THIS
+1. Choice check. If every unit is fixed, say so and go to step 2. If I can choose, flag any semester with more than 2 units of one field or more than 2 heavy units. Put my most important electives early. Tell me which electives I have not yet checked with a senior, the lecturer, job ads and the syllabus.
+2. Sort each unit into credential-only or leverage. Quote the assessment or skill that decides it. If nothing fits a skill, say so plainly.
+3. Deadline map. List every assessment by week, and treat the final exam period as one block on the map. Name the tightest 2 weeks before exams, then say how heavy the exam block is. Give the latest week I must start each big piece and each final exam. If a weighting or date covers several tests and I did not split it, mark your split [check].
+4. Hours. Give each unit a weekly range for class plus study, and label it "estimate". If I gave no class hours, assume 3 a unit and mark it [check]. The total should leave a quarter of my uni hours empty. Check this with the top of each range. One limit comes first: a unit with a final exam of 60% or more gets at least 2 study hours every week, even if the empty part shrinks. If it shrinks, say so. If it does not fit, tell me what to cut to my minimum grade first. If I need an average (a scholarship, for example), show the sum: which units must score above it when others sit at my minimum.
+5. One portfolio piece for the whole semester. Pick the single assessment with the most open choices and the best skill match. Say how to aim it at a real company or problem, the extra hours it costs, and the risk to my grade. If no assessment is open, suggest 1 small project outside class, only if my hours allow it.
+6. AI use. For each unit, say what I may use AI for under its own rules. If the rules are not checked, limit it to practice questions and feedback on my own work, and tell me to check.
+7. Later semesters, in outline only: 1 line each on its main job and what this semester's piece can feed into.
 
-Sort every unit into credential-only or leverage, with a one-line reason.
-For each credential-only unit: the minimum weekly hours that still clear my GPA floor, and how I can use AI to study faster (summaries, practice questions) without breaking my university's academic-integrity rules.
-For each leverage unit: turn one assessment into a portfolio asset. Either (a) aim it at a real company in my target industry, so the same work becomes a case study I can send them, or (b) apply the lecture concepts to a real small business or problem as a mini project.
-Chain the projects so each one feeds the next (project A's output becomes project B's input), ending in one portfolio piece by week 12.
-Output a table: unit | type | effort (floor / lean-in) | hours per week | portfolio asset | reason. Then a week-by-week plan and the total hours I reclaim per week.
-Ask me for anything missing before you start.`,
+OUTPUT, in this order, in plain words
+A. Table: unit | type | why | class hours | study hours (estimate) | floor or lean-in. Under it, 1 line with the total against my limit
+B. Deadline map, with the tight weeks marked
+C. The one portfolio piece
+D. What to do in weeks 1 to 3, then one line for each later week. Every start week here must match the deadline map in B. Check this before you answer
+E. Later semesters
+F. The [check] list: what I must confirm, and who to ask
+Do not promise me a grade, a job or a number of hours saved.`,
   },
 ];
 
