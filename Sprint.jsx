@@ -2,7 +2,7 @@
 
 const SPRINT_WEEKS = [
   'Your Capital Burn Rate and Hurdle Rate, built live. You leave with your own numbers.',
-  'The 4 pillars of Degree Arbitrage, run live on two volunteer degrees. You leave with your scored Degree Arbitrage and Career Moat audit, and the 1 or 2 career paths you can realistically win.',
+  'The 4 pillars of Degree Arbitrage, run live on two volunteer degrees. You leave with your scored Degree Arbitrage and Career Moat audit, and the 1 or 2 career paths best supported by your current evidence, constraints and opportunities.',
   'Scope a proof-of-work project with AI as the execution layer. You ship at least 1 in public, on a page you own. Stack 2 or 3 if you have the time, and I give feedback on each one.',
   'Your Semester Map for next semester and your 90-Day Map, with your Career Moat one-pager on the front. You leave knowing your next moves.',
 ];
@@ -15,7 +15,7 @@ const SPRINT_PROMISES = [
 
 const SPRINT_FAQ = [
   { q: 'When does it start?', a: 'I have not set the start date yet. I confirm the date and the seats first, and I email the waitlist before anyone else.' },
-  { q: 'How much does it cost?', a: 'The waitlist hears the price first.' },
+  { q: 'How much does it cost?', a: 'Each country has its own price, set for that market. The waitlist hears the price for your country first, before deciding whether to join.' },
   { q: 'Do I need to be good with AI?', a: 'No. Week 3 shows you how to use AI as the execution layer for your own project.' },
 ];
 
@@ -29,8 +29,9 @@ const SprintPage = () => {
       <section className="dot-bg" style={{ padding: '72px 24px 0' }}>
         <div style={{ maxWidth: 760, margin: '0 auto', textAlign: 'center' }}>
           <Reveal delay={60}><div style={{ fontFamily: 'var(--font-mono)', fontSize: 12, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--accent)', marginBottom: 22 }}>The 28-Day Career Moat Sprint · Live cohort</div></Reveal>
-          <Reveal delay={120}><h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'clamp(34px, 5.4vw, 56px)', letterSpacing: '-0.04em', lineHeight: 1.08, margin: '0 0 30px', color: 'var(--fg)', textWrap: 'balance' }}>28 days. 5 pieces of work. <span style={{ color: 'var(--accent)' }}>Built on the degree you already paid for.</span></h1></Reveal>
-          <Reveal delay={180}><p style={{ fontSize: 19, lineHeight: 1.7, color: 'var(--fg-muted)', margin: '0 auto 26px', maxWidth: '52ch' }}>A live cohort: one 90-minute session a week, peer review, and one project shipped in public by Week 3.</p></Reveal>
+          <Reveal delay={120}><h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'clamp(34px, 5.4vw, 56px)', letterSpacing: '-0.04em', lineHeight: 1.08, margin: '0 0 30px', color: 'var(--fg)', textWrap: 'balance' }}>The 28 days every student should spend before paying for another semester.</h1></Reveal>
+          <Reveal delay={180}><p style={{ fontSize: 19, lineHeight: 1.7, color: 'var(--fg-muted)', margin: '0 auto 26px', maxWidth: '52ch' }}>A live cohort to decide what your next semester must build, then leave with 5 pieces of work.</p></Reveal>
+          <Reveal delay={195}><p style={{ fontSize: 19, lineHeight: 1.7, fontWeight: 600, color: 'var(--fg)', margin: '0 auto 26px', maxWidth: '52ch' }}>28 days. 5 pieces of work.</p></Reveal>
           <Reveal delay={210}><p style={{ fontSize: 15.5, fontWeight: 600, color: 'var(--fg)', margin: '0 0 34px' }}>The waitlist hears the price and the start date first. Free to join.</p></Reveal>
           <Reveal delay={240}>
             <div id="sprint-form" style={{ maxWidth: 560, margin: '0 auto', textAlign: 'left' }}>
@@ -57,8 +58,8 @@ const SprintPage = () => {
         </div>
         <div style={{ maxWidth: 760, margin: '40px auto 0', textAlign: 'center' }}>
           <Reveal delay={200}>
-            <p style={{ fontSize: 17, lineHeight: 1.65, color: 'var(--fg-muted)', margin: '0 auto', maxWidth: '52ch' }}>In 28 days you leave with the same 5 pieces as the 1-on-1, built with you in a group: your Capital Burn Rate and Hurdle Rate, a scored Degree Arbitrage audit, a scored Career Moat audit, at least 1 shipped proof-of-work project on a page you own, and your Semester Map and 90-Day Map.</p>
-            <p style={{ fontSize: 17, lineHeight: 1.65, color: 'var(--fg-muted)', margin: '16px auto 0', maxWidth: '52ch' }}>Built for Year 2 to 5 and final-semester students who want to build with others on the same path. If you want your own case worked 1-on-1, see <a href="#/table" onClick={(e) => { e.preventDefault(); window.PL_NAV && window.PL_NAV('table'); }} style={{ color: 'var(--accent)', fontWeight: 600 }}>The Architect's Table</a>.</p>
+            <p style={{ fontSize: 17, lineHeight: 1.65, color: 'var(--fg-muted)', margin: '0 auto', maxWidth: '52ch' }}>In 28 days you leave with 5 pieces of work. You build the same 5 types of work as the 1-on-1, at group depth with live feedback: your Capital Burn Rate and Hurdle Rate, a scored Degree Arbitrage audit, a scored Career Moat audit, at least 1 shipped proof-of-work project on a page you own, and your Semester Map and 90-Day Map.</p>
+            <p style={{ fontSize: 17, lineHeight: 1.65, color: 'var(--fg-muted)', margin: '16px auto 0', maxWidth: '52ch' }}>Built for Year 2 to 5 and final-semester students who want to build with others on the same path. Final-semester students can still build the audit, direction and proof, but have less time to use university-only assets before access ends. If you want your own case worked 1-on-1, see <a href={window.plPage('table')} onClick={(e) => { e.preventDefault(); window.PL_NAV && window.PL_NAV('table'); }} style={{ color: 'var(--accent)', fontWeight: 600 }}>The Architect's Table</a>.</p>
           </Reveal>
         </div>
         <div className="pl-m2" data-mobile-layout="" style={{ maxWidth: 1200, margin: '56px auto 0', display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 16 }}>

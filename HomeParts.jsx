@@ -84,7 +84,7 @@ const WWM_CSS = '.pl-wwm{display:grid;grid-template-columns:minmax(0,1.1fr) minm
 const WorkWithMe = ({ onNav }) => (
   <section style={{ padding: '120px 32px 0', maxWidth: 1100, margin: '0 auto' }}>
     <style>{WWM_CSS}</style>
-    <SectionHead eyebrow="1-on-1 with Pascal" title="Want your Career Moat built with you, 1-on-1?" />
+    <SectionHead eyebrow="1-on-1 with Pascal" title="Want to build your Career Moat around your own degree, 1-on-1?" />
     <Reveal delay={100}>
       <div className="chosen-glow" style={{ marginTop: 36, position: 'relative', overflow: 'hidden', background: 'var(--bg-card)', border: '1px solid var(--accent)', borderRadius: 'var(--radius-xl)', padding: 'clamp(20px, 4vw, 44px)' }}>
         <div aria-hidden className="dot-bg" style={{ position: 'absolute', inset: 0, pointerEvents: 'none', opacity: 0.6 }}></div>
@@ -102,18 +102,16 @@ const WorkWithMe = ({ onNav }) => (
           <div style={{ background: 'var(--bg-elevated)', border: '1px solid var(--accent)', borderRadius: 'var(--radius-lg)', padding: 'clamp(20px, 3vw, 32px)', display: 'flex', flexDirection: 'column', gap: 14, justifyContent: 'center' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
               <span aria-hidden className="pl-live-dot" style={{ width: 9, height: 9, borderRadius: 999, background: 'var(--accent)', boxShadow: '0 0 10px var(--accent)', flexShrink: 0 }}></span>
-              <span style={{ ...homeMono, color: 'var(--accent)' }}>Founding round · open now</span>
+              <span style={{ ...homeMono, color: 'var(--accent)' }}>1-on-1 · by application</span>
             </div>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, flexWrap: 'nowrap' }}>
-              <span className="pl-live-glow pl-wwm-80" style={{ fontFamily: 'var(--font-display)', fontWeight: 900, fontSize: 'clamp(80px, 8.4vw, 120px)', letterSpacing: '-0.06em', lineHeight: 0.9, color: 'var(--accent)' }}>80%</span>
-              <span style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'clamp(28px, 3.4vw, 40px)', letterSpacing: '-0.03em', lineHeight: 1, color: 'var(--fg)' }}>off</span>
+              <span className="pl-live-glow pl-wwm-80" style={{ fontFamily: 'var(--font-display)', fontWeight: 900, fontSize: 'clamp(40px, 4.4vw, 60px)', letterSpacing: '-0.04em', lineHeight: 1, color: 'var(--accent)' }}>One student at a time.</span>
             </div>
-            <div style={{ fontSize: 15.5, lineHeight: 1.5, color: 'var(--fg-muted)' }}>the full rate, in the founding round</div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '12px 0', borderTop: '1px solid var(--border)', borderBottom: '1px solid var(--border)' }}>
-              <iconify-icon icon="ph:armchair-bold" width="20" style={{ color: 'var(--accent)', flexShrink: 0 }}></iconify-icon>
-              <span style={{ fontSize: 15.5, fontWeight: 700, color: 'var(--fg)' }}>Only 3 seats per round</span>
+              <iconify-icon icon="ph:users-three-bold" width="20" style={{ color: 'var(--accent)', flexShrink: 0 }}></iconify-icon>
+              <span style={{ fontSize: 15.5, fontWeight: 700, color: 'var(--fg)' }}>Your plan, your audits and your project get my full attention, because nobody else is in the room.</span>
             </div>
-            <div style={{ fontSize: 14.5, lineHeight: 1.55, color: 'var(--fg-muted)' }}>When these 3 seats fill, the next round opens at 60% off, and this rate does not come back.</div>
+            <div style={{ fontSize: 14.5, lineHeight: 1.55, color: 'var(--fg-muted)' }}>The first call is free. If it doesn't fit you, I tell you, and you pay nothing.</div>
             <PLButton onClick={(e) => { window.plTrack && window.plTrack('cta_click', { location: window.plLoc ? window.plLoc(e.currentTarget) : '', label: 'home-wwm-see-plan' }); onNav('table'); }} style={{ width: '100%', marginTop: 4 }}>See Your Full 8-Week Plan</PLButton>
           </div>
         </div>

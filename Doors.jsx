@@ -21,7 +21,7 @@ const ThreeDoors = ({ onNav }) => {
       <SectionHead eyebrow="Where to start" title="3 ways in. Start free, or start with me." />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 16, marginTop: 44 }}>
         <Card i={0} label="Free" title="The Unit Navigator" body="Audit your degree in one Notion system. Free." btn="Get The Unit Navigator Free" to="navigator" link="Or try the free tools" linkTo="tools" />
-        <Card i={1} label="Every Tuesday" title="The Project 12 newsletter" body="3 Education × AI Updates, 2 Mental Models, 1 Execution. Free." btn="Get The Tuesday Issue Free" to="kit" />
+        <Card i={1} label="Every Tuesday" title="The Degree Report" body="Every Tuesday: what AI is changing in universities and graduate jobs, and what to do about it. Free." btn="Get The Tuesday Issue Free" to="kit" />
         <Card i={2} glow label="1-on-1" title="The Architect's Table" body="8 weeks, 1-on-1. 5 pieces of work built on your own degree." btn="Apply For 1-on-1 With Pascal" to="table" link="Prefer a live group? Join The Sprint Waitlist" linkTo="sprint" />
       </div>
     </section>

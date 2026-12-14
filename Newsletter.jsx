@@ -14,7 +14,7 @@ const Newsletter = () => {
         }}>
           <div>
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 12, fontWeight: 500, textTransform: 'uppercase', letterSpacing: '0.2em', color: '#0F766E', display: 'inline-flex', alignItems: 'center', gap: 10, marginBottom: 18 }}>
-              <span style={{ width: 22, height: 1, background: 'currentColor' }}></span>Project 12 · The weekly newsletter
+              <span style={{ width: 22, height: 1, background: 'currentColor' }}></span>The Degree Report · The weekly newsletter
             </div>
             <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'clamp(28px, 3.6vw, 40px)', letterSpacing: '-0.035em', lineHeight: 1.08, margin: '0 0 16px', color: '#111111' }}>
               Frameworks, not motivation.

@@ -32,11 +32,10 @@ const ChosenCrowd = () => {
 
       {/* the verdict labels */}
       <div className="pl-crowd-l" style={{ position: 'absolute', top: 22, left: 22, fontFamily: 'var(--font-mono)', fontSize: 10.5, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--fg-muted)', lineHeight: 1.7 }}>
-        10,000 identical<br />applicants
+        A degree makes<br />you eligible
       </div>
       <div className="pl-crowd-r" style={{ position: 'absolute', top: 22, right: 22, textAlign: 'right' }}>
-        <div style={{ fontFamily: 'var(--font-display)', fontWeight: 900, fontSize: 30, letterSpacing: '-0.04em', color: 'var(--accent)', lineHeight: 1 }} className="text-glow">1%</div>
-        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--accent)', marginTop: 5, textShadow: '0 1px 8px var(--slate-950-a95)' }}>build the moat</div>
+        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--accent)', marginTop: 5, textShadow: '0 1px 8px var(--slate-950-a95)' }}>Visible work gives people a reason to remember you</div>
       </div>
       <div className="pl-crowd-b" style={{ position: 'absolute', left: '50%', bottom: 18, transform: 'translateX(-50%)', fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--accent)', textAlign: 'center' }}>
         ↑ The one who escaped the default

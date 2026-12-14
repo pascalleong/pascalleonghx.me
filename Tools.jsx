@@ -63,7 +63,7 @@ const DegreeComingSoon = () => (
     </div>
 
     <div style={{ textAlign: 'center', marginTop: 24, fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--fg-muted)', letterSpacing: '0.06em', lineHeight: 1.6 }}>
-      Meanwhile, the AI Displacement Clock and Career Moat Scorecard are live now.
+      Meanwhile, the Busywork Calculator is live now.
     </div>
   </div>
 );
@@ -170,7 +170,7 @@ const ToolsPage = ({ tool = null, onOpen, onBack, onNav }) => {
       <Reveal delay={200}>
         <div style={{ marginTop: 40, padding: '20px 24px', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap', justifyContent: 'space-between' }}>
           <span style={{ fontSize: 14.5, color: 'var(--fg-muted)' }}>
-            The full framework (The 3-Phase Syllabus Audit, Ikigai Engine, OST toolkit) lives inside The Unit Navigator.
+            The full 3-Phase Syllabus Audit and its prompts live inside The Unit Navigator.
           </span>
           <PLButton onClick={() => onNav && onNav('navigator')} style={{ padding: '12px 20px', fontSize: 13.5 }}>Get The Unit Navigator Free</PLButton>
         </div>

@@ -3,7 +3,7 @@
 // Rationale: keeps the top nav lean (conversion stays pointed at the Navigator) while
 // giving every body of work a branded, owned home instead of a generic Notion page.
 
-const BYLINE = { name: 'Pascal Leong, with Vega', meta: 'Project 12 · weekly Tuesday', avatar: 'assets/pascal-square.jpg' };
+const BYLINE = { name: 'Pascal Leong, with Vega', meta: 'The Degree Report · every Tuesday', avatar: 'assets/pascal-square.jpg' };
 
 /* ===================== ESSAY READER ===================== */
 const EssayReader = ({ essay, all, onOpen, onBack, onNewsletter }) => {

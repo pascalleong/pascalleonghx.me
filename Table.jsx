@@ -1,7 +1,5 @@
 // TablePage: The Architect's Table, 1-on-1 application page.
-// Update by hand when a round's 3 seats fill. Never show a round as open that is not.
 // No exact price anywhere on the site (Pascal, 2026-11-08). The exact rate shows only on the Tally form after applying.
-const CURRENT_ROUND = 1;
 
 const TABLE_OBJECTIONS = [
   { icon: 'fingerprint', q: 'Is this personalized, or a template?', a: 'Personalized. Every audit, plan and project is built on your own units, fees, goals and target market (the employers, clients, or your own customers you want to reach). No two students get the same plan, because no two degrees, goals or markets are the same.' },
@@ -9,10 +7,10 @@ const TABLE_OBJECTIONS = [
   { icon: 'user-circle', q: 'Do I work with Pascal himself?', a: 'Yes. Every call, reply and review is 1-on-1 with me, never an assistant.' },
 ];
 const TABLE_PIECES = [
-  ['Your Capital Burn Rate and Hurdle Rate', "See what each class hour costs you, and drop the hours that don't pay it back."],
+  ['Your Capital Burn Rate and Hurdle Rate', "See what each class hour costs you, then decide which hours deserve deeper investment, which need an efficient pass and which optional work can be removed."],
   ['A scored Degree Arbitrage audit', 'Know which of The 4 Hidden Assets you are leaving unused.'],
-  ['A scored Career Moat audit', 'See your weakest layers, and fix all of them, in priority order.'],
-  ['One shipped proof-of-work project on a page you own', 'Send the employers, clients, or your own customers you want a real link to your own work, the work that shows who you are, so you hold a clear spot in their mind that no other applicant holds. 1 project is the minimum. If you have the time, stack 2 or 3, and I guide each one.'],
+  ['A scored Career Moat audit', 'See your weakest layers and decide what to strengthen first.'],
+  ['One shipped proof-of-work project on a page you own', 'Send the employers, clients, or your own customers you want a real link to your own work, the work that shows who you are, so they can inspect your work and remember what you are capable of. 1 project is the minimum. If you have the time, stack 2 or 3, and I guide each one.'],
   ['Your Semester Map and 90-Day Map', 'Know what to do in every semester you have left and in your next 90 days, and keep the momentum going. You keep my full student toolkit (first-principles methods, Mental Models, scorecards, templates, prompts, calculators and AI workflows), plus every new tool I build during your 90 days, so you can run it all without me. During the 8 weeks I reply to any message within 24 hours, and I review your progress at day 30, 60 and 90.'],
 ];
 
@@ -47,20 +45,20 @@ const TABLE_PERKS = [
 ];
 
 const TABLE_FAQ = [
-  { q: 'How much does it cost?', a: "Round 1 is the founding round: 80% off the full rate. Each round has only 3 seats. When a round fills, the next one opens at 60% off, then 40%, then 20%, then the full rate. You see your exact rate right after you apply. The application form is free, and sending it does not mean you are accepted: we first talk it through on a free 20-minute call or on WhatsApp, and you pay only after we both agree it fits. Whatever round you join in, your rate stays locked for any renewal." },
+  { q: 'How much does it cost?', a: "Each country has its own price, and you see yours right after you apply. The application form is free. We first talk it through on a free 20-minute call or on WhatsApp, and you pay only after we both agree it fits." },
   { q: 'What happens before I pay?', a: [
     'We talk first, in a free 20-minute call or on WhatsApp. I look at your situation, your goals, your course and unit selection, and your timing.',
-    'If the 1-on-1 suits you, you have my full commitment for the 8 weeks and the 90 days after. If it will not give you full value, I will tell you straight, and I will not take your money. Nothing is charged, and there is no pressure to join. I value your time, my time and your money.',
+    'If the 1-on-1 suits you, you have my full commitment for the 8 weeks and the 90 days after. If I do not believe the 1-on-1 fits your goals, timing and remaining university access, I will tell you straight, and I will not take your money. Nothing is charged, and there is no pressure to join. I value your time, my time and your money.',
   ] },
   { q: 'What if I change my mind?', a: "Cancel any time before Session 1 and you get a full refund. You do not need to give a reason. Once Session 1 starts, the fee is non-refundable, because Session 1 is where we design your academic and projected career blueprint, and the rest of the 8 weeks is built on it. The full rules are on the Refund Policy page." },
   { q: 'How long does it take?', a: '8 weeks of 1-on-1 work, plus 90 days of follow-up support, with progress reviews at day 30, 60 and 90.' },
 ];
 // Authority section. Facts from pascal-story (04-proof, 01-facts, ST08, ST31, ST33); the About page holds the full record.
 const TABLE_WHY = [
-  ['A system built and tested on my own degree.', 'Degree Arbitrage and the Career Moat are one system I built: Degree Arbitrage is the method, and the Career Moat is the result. I tested its numbers on my own degree for a few years, starting with one: RM208, what 1 class hour cost me before my scholarship. You will not find this system anywhere else, and you run the same numbers in your own currency (₹, RM, US$ or any other).'],
+  ['A system developed from my own degree and now being tested with students.', 'Degree Arbitrage and the Career Moat are one system I built: Degree Arbitrage is the method, and the Career Moat is the result. I tested its numbers on my own degree for a few years, starting with one: RM208, what 1 class hour cost me before my scholarship. It connects degree cost, the 4 Hidden Assets, semester planning and visible proof in one process, and you run the same numbers in your own currency (₹, RM, US$ or any other).'],
   ['Ranked 1st in the business stream at Monash University Foundation Year, and 1st in the Pure Science stream in my final year of high school.', 'Two different streams, two different schools, the same result: when I commit to a game, I learn it to the top. So I know the grade game from the top, and what it costs: 12+ hours a day, Sundays included, for a rank that moved my career almost nowhere. In my final year of high school I was also Co-Curricular Student of the Year. Remember, grades count only as 1 asset out of 4.'],
-  ['Secured 10+ Web3 sponsors and strategic partners as the founding Head of Public Relations at the Monash Blockchain Club.', 'I proposed the role to the club president, then led the team that reached founders and C-suite executives. That taught me what decision-makers look for, and how a student title opens their door. You learn to use yours while it lasts.'],
-  ['Ranked 3rd at my real estate agency as a part-timer, against full-time agents: RM1.5M in property deals closed while I studied full-time.', 'I did it in my foundation year, next to a full-time timetable, by planning every hour of a 12-hour day. Closing a deal taught me how a person decides to say yes. Later I interned at an AI agent startup (October to December 2025) in marketing and business development. I use both to aim your work at the employers, clients, or your own customers you want, so they say yes to you.'],
+  ['Secured 10+ Web3 sponsors and strategic partners as the founding Head of Public Relations at the Monash Blockchain Club.', 'I proposed the role to the club president, then led the team that reached founders and C-suite executives. That taught me how I prepared, reached and persuaded external decision-makers in those settings, and how a student title opens their door. You learn to use yours while it lasts.'],
+  ['Ranked 3rd at my real estate agency as a part-timer, against full-time agents: RM1.5M in property deals closed while I studied full-time.', 'I did it in my foundation year, next to a full-time timetable, by planning every hour of a 12-hour day. Closing a deal taught me how a person decides to say yes. Later I interned at an AI agent startup (October to December 2025) in marketing and business development. I use both to aim your work at the employers, clients, or your own customers you want, so your work gives them something concrete to evaluate.'],
   ['Ran a freelance digital marketing project while studying Digital Marketing and Finance at Monash.', 'My focus is strategy: how anyone, in any field, gets their work seen by the right people. Your proof-of-work project needs the same, so it lands in front of the people who can say yes.'],
   ['Certified in coaching, on purpose.', <>I did not want "coach" to be a word I just gave myself, so I trained and got certified:<ul style={{ margin: '10px 0 10px', paddingLeft: 20, color: 'var(--fg)' }}><li>Goodwill Career Coach and Navigator Professional Certificate</li><li>Microsoft Leadership Coaching and Mentoring using AI Professional Certificate</li></ul>So you can start with peace of mind. Every session works toward one outcome, the 5 pieces of work you leave with. If a piece is missing after week 8 and you did your part, we keep working 1-on-1 until it exists, for up to 4 more weeks.</>],
 ];
@@ -81,8 +79,8 @@ const TableWhy = () => (
       ))}
     </div>
     <Reveal delay={320}>
-      <p style={{ fontSize: 16, lineHeight: 1.6, color: 'var(--fg-muted)', margin: '20px 0 0', maxWidth: '62ch' }}>I graduated in July 2026, so you learn from someone who sat where you sit a few months ago. That is not a small thing: I know your current situation, the current education landscape, and the current job market being disrupted by AI, first-hand, from the student side and now from the fresh-grad side. My track record is above; the rest of the proof is the students I help, and that number starts with you.</p>
-      <a href="#/about" onClick={(e) => { e.preventDefault(); window.PL_NAV && window.PL_NAV('about'); }} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, minHeight: 44, marginTop: 8, color: 'var(--accent)', fontWeight: 700, fontSize: 15.5, textDecoration: 'none' }}>More About Me<iconify-icon icon="ph:arrow-right-bold" width="16"></iconify-icon></a>
+      <p style={{ fontSize: 16, lineHeight: 1.6, color: 'var(--fg-muted)', margin: '20px 0 0', maxWidth: '62ch' }}>I graduated in July 2026, so you learn from someone who sat where you sit a few months ago. That is not a small thing: I know your current situation, the current education landscape, and the current job market being disrupted by AI, first-hand, from the student side and now from the fresh-grad side. My track record is above; the next proof comes from student work and outcomes, documented with consent.</p>
+      <a href={window.plPage('about')} onClick={(e) => { e.preventDefault(); window.PL_NAV && window.PL_NAV('about'); }} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, minHeight: 44, marginTop: 8, color: 'var(--accent)', fontWeight: 700, fontSize: 15.5, textDecoration: 'none' }}>More About Me<iconify-icon icon="ph:arrow-right-bold" width="16"></iconify-icon></a>
     </Reveal>
   </section>
 );
@@ -180,26 +178,12 @@ const TableFounding = () => (
   <section id="founding-rate" style={{ padding: '120px 32px 0', maxWidth: 1000, margin: '0 auto' }}>
     <Reveal>
       <div className="chosen-glow" style={{ background: 'var(--bg-card)', border: '1px solid var(--accent)', borderRadius: 'var(--radius-xl)', padding: 'clamp(26px, 4vw, 44px)' }}>
-        <style>{'.pl-ladder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}@media (max-width: 767px){.pl-ladder{grid-template-columns:repeat(2,minmax(0,1fr))}}'}</style>
-        <div style={{ ...tableMono, color: 'var(--accent)', marginBottom: 14 }}>How the founding rate works</div>
+        <div style={{ ...tableMono, color: 'var(--accent)', marginBottom: 14 }}>How a seat works</div>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 16, flexWrap: 'wrap', marginBottom: 18 }}>
-          <span className="text-glow" style={{ fontFamily: 'var(--font-display)', fontWeight: 900, fontSize: 'clamp(56px, 9vw, 104px)', letterSpacing: '-0.05em', lineHeight: 0.95, color: 'var(--accent)' }}>80% off</span>
-          <span style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 'clamp(18px, 2.2vw, 24px)', color: 'var(--fg)', lineHeight: 1.2 }}>the full rate, in the founding round</span>
+          <span className="text-glow" style={{ fontFamily: 'var(--font-display)', fontWeight: 900, fontSize: 'clamp(40px, 7vw, 76px)', letterSpacing: '-0.05em', lineHeight: 0.95, color: 'var(--accent)' }}>One student at a time.</span>
         </div>
-        <p style={{ fontSize: 16.5, lineHeight: 1.65, color: 'var(--fg)', margin: '0 0 14px', maxWidth: '62ch' }}>The Architect's Table is new, and I want to build it with my first students. You get the full 8 weeks and every piece of work at the lowest rate it will ever have. In return, I ask for honest feedback and, if it helped you, your story. Your feedback tells me what to keep and what to fix, so the next student gets a better version because of you.</p>
-        <p style={{ fontSize: 16.5, lineHeight: 1.65, color: 'var(--fg)', fontWeight: 700, margin: 0 }}>Each round has only 3 seats.</p>
-        <div className="pl-ladder" style={{ margin: '24px 0 24px' }}>
-          {['Round 1 · 80% off', 'Round 2 · 60% off', 'Round 3 · 40% off', 'Round 4 · 20% off', 'Then · Full rate'].map((l, i) => {
-            const n = i + 1, open = n === CURRENT_ROUND, filled = n < CURRENT_ROUND;
-            return (
-              <div key={l} style={{ border: '1px solid ' + (open ? 'var(--accent)' : 'var(--border)'), background: open ? 'var(--accent-soft)' : 'transparent', borderRadius: 'var(--radius-md)', padding: '14px 14px', opacity: open || filled ? 1 : 0.55 }}>
-                <div style={{ fontWeight: 700, fontSize: 14.5, color: open ? 'var(--fg)' : 'var(--fg-muted)', lineHeight: 1.35 }}>{l}</div>
-                <div style={{ ...tableMono, fontSize: 10, marginTop: 8, minHeight: 14, color: open ? 'var(--accent)' : 'var(--fg-muted)' }}>{open ? 'Open now' : filled ? 'Filled' : ''}</div>
-              </div>
-            );
-          })}
-        </div>
-        <div style={{ ...tableMono, color: 'var(--fg)', marginBottom: 12 }}>On top of the founding rate, you also get</div>
+        <p style={{ fontSize: 16.5, lineHeight: 1.65, color: 'var(--fg)', margin: '0 0 24px', maxWidth: '62ch' }}>For 8 weeks, I work on one degree: yours. Your fees, your units, your goals, the companies you want. Your plan, your audits and your project get my full attention, because nobody else is in the room.</p>
+        <div style={{ ...tableMono, color: 'var(--fg)', marginBottom: 12 }}>You also get</div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 22 }}>
           {TABLE_PERKS.map((p) => (
             <div key={p} style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
@@ -208,7 +192,7 @@ const TableFounding = () => (
             </div>
           ))}
         </div>
-        <p style={{ fontSize: 15, lineHeight: 1.65, color: 'var(--fg-muted)', margin: '0 0 26px', maxWidth: '62ch' }}>A round opens only when the one before it fills, and the rate you join at stays locked for any renewal. The application form is free, and you see your exact rate right after you apply. Sending it does not mean you are accepted: we first talk it through on a free 20-minute call or on WhatsApp, and you pay only after we both agree it fits. If it will not give you full value, I tell you, and you pay nothing.</p>
+        <p style={{ fontSize: 15, lineHeight: 1.65, color: 'var(--fg-muted)', margin: '0 0 26px', maxWidth: '62ch' }}>The application form is free, and you see the price for your country right after you apply. Sending it does not mean you are accepted: we first talk it through on a free 20-minute call or on WhatsApp, and you pay only after we both agree it fits. If I do not believe it fits your goals, timing and remaining university access, I tell you, and you pay nothing.</p>
         <PLButton href={PL_LINKS.apply}>Apply For 1-on-1 With Pascal</PLButton>
       </div>
     </Reveal>
@@ -219,10 +203,10 @@ const TableFor = () => {
   const card = { height: '100%', boxSizing: 'border-box', background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', padding: '28px 26px' };
   const li = { display: 'flex', gap: 12, alignItems: 'flex-start', fontSize: 16.5, lineHeight: 1.6, color: 'var(--fg)' };
   const FOR = [
-    "You're doing everything right on paper (good grades, full timetable), and you still can't answer one question: why would an employer pick you over the next 10,000 applicants?",
+    "You're doing everything right on paper (good grades, full timetable), and you still can't answer one question: why would an employer remember you over another qualified applicant?",
     "Your grades are average, or slipping, and you're not sure where your degree is taking you.",
     'Internship or job applications start within 6 months, and you have no proof of work to show yet.',
-    "You're already doing well, and you know it. You still want more: you suspect you're extracting maybe half the value your degree could give, and you want the other half before the semesters run out. If that is you, you are exactly the student I built this for.",
+    "You're already doing well, and you know it. You still want more: you know your degree could be giving you more than grades alone, and you want that before the semesters run out. If that is you, you are exactly the student I built this for.",
   ];
   const NOT = [
     'Anyone who wants a job guaranteed (nobody can honestly promise one).',
@@ -239,8 +223,8 @@ const TableFor = () => {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
               {FOR.map((t) => <div key={t} style={li}><span aria-hidden style={{ color: 'var(--accent)', flexShrink: 0 }}>•</span><span>{t}</span></div>)}
             </div>
-            <p style={{ fontSize: 16, lineHeight: 1.6, color: 'var(--fg)', fontWeight: 600, margin: '20px 0 10px' }}>Every semester without an answer costs you not only a full semester of fees, but also your time, effort, opportunity cost and everything else that semester could have built.</p>
-            <p style={{ fontSize: 16, lineHeight: 1.6, color: 'var(--fg-muted)', margin: 0 }}>In 8 weeks you leave with 5 pieces of work that answer it, built on your own degree.</p>
+            <p style={{ fontSize: 16, lineHeight: 1.6, color: 'var(--fg)', fontWeight: 600, margin: '20px 0 10px' }}>Every semester used without a plan costs fees and time you cannot use twice.</p>
+            <p style={{ fontSize: 16, lineHeight: 1.6, color: 'var(--fg-muted)', margin: 0 }}>In 8 weeks you leave with a plan and 5 pieces of work, built on your own degree.</p>
           </div>
         </Reveal>
         <Reveal delay={80}>
@@ -290,11 +274,11 @@ const TablePage = () => (
     <section className="dot-bg" style={{ padding: '72px 24px 0' }}>
       <div style={{ maxWidth: 760, margin: '0 auto', textAlign: 'center' }}>
         <Reveal delay={60}><div style={{ ...tableMono, fontSize: 12, color: 'var(--accent)', marginBottom: 22, letterSpacing: '0.16em' }}>The Architect's Table · 1-on-1 With Pascal</div></Reveal>
-        <Reveal delay={120}><h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'clamp(34px, 5.4vw, 56px)', letterSpacing: '-0.04em', lineHeight: 1.08, margin: '0 0 30px', color: 'var(--fg)', textWrap: 'balance' }}>Get maximum ROI from your degree. <span style={{ color: 'var(--accent)' }}>Most graduates never will.</span></h1></Reveal>
-        <Reveal delay={180}><p style={{ fontSize: 19, lineHeight: 1.7, color: 'var(--fg-muted)', margin: '0 auto 34px', maxWidth: '52ch' }}>In 8 weeks, 1-on-1, we build your Career Moat before you graduate: the unfair advantage only you hold, built on your own units, goals and target market (the employers, clients, or your own customers you want to reach).</p></Reveal>
+        <Reveal delay={120}><h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'clamp(34px, 5.4vw, 56px)', letterSpacing: '-0.04em', lineHeight: 1.08, margin: '0 0 30px', color: 'var(--fg)', textWrap: 'balance' }}>8 weeks, 1-on-1. <span style={{ color: 'var(--accent)' }}>5 pieces of work built on your own degree.</span></h1></Reveal>
+        <Reveal delay={180}><p style={{ fontSize: 19, lineHeight: 1.7, color: 'var(--fg-muted)', margin: '0 auto 34px', maxWidth: '52ch' }}>I ranked 1st in my cohort on 12-hour days. It gave me grades, not direction. In 8 weeks, 1-on-1, we turn your own degree into a plan, 5 pieces of work and visible proof.</p></Reveal>
         <Reveal delay={240}><div style={{ display: 'flex', justifyContent: 'center' }}><PLButton href={PL_LINKS.apply}>Apply For 1-on-1 With Pascal</PLButton></div></Reveal>
-        <Reveal delay={270}><div style={{ ...tableMono, fontSize: 10.5, color: 'var(--fg-muted)', marginTop: 20, lineHeight: 1.7 }}>By application only · Free fit call before you pay · Each round has only 3 seats</div></Reveal>
-        <Reveal delay={300}><div style={{ marginTop: 26, fontStyle: 'italic', fontSize: 14.5, lineHeight: 1.7, color: 'var(--fg-muted)' }}>P.S. Founding round is open: <span style={{ color: 'var(--accent)', fontWeight: 600 }}>80% off</span> the full rate. When these 3 seats fill, the next round opens at 60% off, and this rate does not come back.</div></Reveal>
+        <Reveal delay={270}><div style={{ ...tableMono, fontSize: 10.5, color: 'var(--fg-muted)', marginTop: 20, lineHeight: 1.7 }}>By application only · Free fit call before you pay · One student at a time, so every plan, audit and project gets my direct review</div></Reveal>
+        <Reveal delay={300}><div style={{ marginTop: 26, fontStyle: 'italic', fontSize: 14.5, lineHeight: 1.7, color: 'var(--fg-muted)' }}>P.S. I take one student at a time. If the seat is taken when you apply, I tell you when it opens next.</div></Reveal>
       </div>
       <div style={{ maxWidth: 1100, margin: '56px auto 0' }}>
         <Reveal delay={200}>
@@ -348,7 +332,7 @@ const TablePage = () => (
       <Reveal>
         <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', padding: '28px 26px' }}>
           <div style={{ ...tableMono, color: 'var(--accent)', marginBottom: 14 }}>MY PROMISES TO YOU</div>
-          <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--fg)', margin: '0 0 12px' }}><span style={{ ...tableMono, fontSize: 10.5, color: 'var(--fg-muted)', display: 'block', marginBottom: 4 }}>Before you pay</span>If the 1-on-1 will not give you full value, I tell you on the fit call, and I do not take your money.</p>
+          <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--fg)', margin: '0 0 12px' }}><span style={{ ...tableMono, fontSize: 10.5, color: 'var(--fg-muted)', display: 'block', marginBottom: 4 }}>Before you pay</span>If I do not believe the 1-on-1 fits your goals, timing and remaining university access, I tell you on the fit call, and I do not take your money.</p>
           <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--fg)', margin: '0 0 12px' }}><span style={{ ...tableMono, fontSize: 10.5, color: 'var(--fg-muted)', display: 'block', marginBottom: 4 }}>Before Session 1</span>Cancel for any reason and you get a full refund.</p>
           <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--fg)', margin: '0 0 12px' }}><span style={{ ...tableMono, fontSize: 10.5, color: 'var(--fg-muted)', display: 'block', marginBottom: 4 }}>How I reply</span>During the 8 weeks I reply to any message within 24 hours, and to every weekly update with a written or recorded review.</p>
           <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--fg)', margin: 0 }}><span style={{ ...tableMono, fontSize: 10.5, color: 'var(--fg-muted)', display: 'block', marginBottom: 4 }}>The guarantee</span>If a piece is missing after week 8 and you did your part, we keep working 1-on-1 until it exists, for up to 4 more weeks. Your part: attend Session 1, the progress call and Session 2, and send your weekly update in 6 of the 8 weeks.</p>

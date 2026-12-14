@@ -29,7 +29,7 @@ const ProblemSection = ({ variant }) => {
   return (
     <section style={{ padding: '120px 32px 0', maxWidth: 1000, margin: '0 auto' }}>
       <style>{'@media (max-width: 339px){.pl-stat-grid{grid-template-columns:1fr !important}}'}</style>
-      <SectionHead eyebrow="Ground Truth · 1-min read" title="Most students see the problem when no semesters are left to fix it." />
+      <SectionHead eyebrow="Ground Truth · 1-min read" title="Many students confront the career question only when their remaining semesters can no longer be changed." />
       <Reveal delay={100}>
         <div style={{ marginTop: 36, display: 'flex', flexDirection: 'column', gap: 20 }}>
           {!short && <p style={{ ...p, maxWidth: '62ch' }}>You go to university because it is what comes next (the "default path"). Three or four years of clubs, friends, food, travel and industry talks between assignments. Then you graduate, and the bill arrives in three places at once.</p>}
@@ -41,7 +41,7 @@ const ProblemSection = ({ variant }) => {
             <PStat tone="serious" n="12.4%" label="WORLDWIDE" text="of young people have no job" src="ILO, 2025" />
           </div>
           {!short && <p style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 'clamp(22px, 3vw, 28px)', lineHeight: 1.3, letterSpacing: '-0.02em', color: 'var(--fg)', margin: '12px 0 0', maxWidth: '40ch', textWrap: 'balance' }}>Then you notice you never chose a direction. The degree chose it for you.</p>}
-          <p style={{ ...lead, maxWidth: '62ch' }}>And the job you do land is often the entry-level task work AI absorbs first.</p>
+          <p style={{ ...lead, maxWidth: '62ch' }}>Many entry-level roles contain the routine cognitive tasks AI is increasingly able to perform.</p>
           <PStat wide tone="serious" n="16%" text="relative drop in employment for US workers aged 22 to 25 in the most AI-exposed jobs" src="Stanford Digital Economy Lab, Nov 2025" />
           {!short && <>
             <p style={{ ...lead, maxWidth: '62ch' }}>The gap was visible long before graduation.</p>

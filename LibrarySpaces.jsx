@@ -267,7 +267,7 @@ const PromptHouse = () => {
 
 const ModelLibrary = ({ onTerm }) => (
   <div>
-    <p style={{ fontSize: 16.5, lineHeight: 1.6, color: 'var(--fg-muted)', margin: '0 0 28px', maxWidth: '60ch' }}>Borrowed thinking tools from the newsletter, each tied to the Project 12 term it powers.</p>
+    <p style={{ fontSize: 16.5, lineHeight: 1.6, color: 'var(--fg-muted)', margin: '0 0 28px', maxWidth: '60ch' }}>Borrowed thinking tools from the newsletter, each tied to the term it powers.</p>
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 290px), 1fr))', gap: 18 }}>
       {MENTAL_MODELS.map((m, i) => <Reveal key={m.name} delay={i * 50}><ModelCard m={m} onTerm={onTerm} /></Reveal>)}
     </div>
@@ -340,7 +340,7 @@ const Library = ({ initialSpace = 'glossary', onNewsletter, onNav }) => {
             Know what each hour of your degree costs, and turn it into proof an employer can see.
           </h1>
           <p style={{ fontSize: 19, lineHeight: 1.58, color: 'var(--fg-muted)', margin: '0 0 40px', maxWidth: '56ch' }}>
-            Your fees buy 4 Hidden Assets: Credential, Knowledge, Status and Infrastructure. Most students cash in only the grade and pay full price for the other 3. Every term, prompt and Tuesday issue I use to collect all 4 is here, in one place. Free, for students who want Asymmetric ROI from every remaining semester they have.
+            Your fees buy 4 Hidden Assets: Credential, Knowledge, Status and Infrastructure. Many students focus mainly on the grade and never deliberately audit how they use the other 3. Every term, prompt and Tuesday issue I use to collect all 4 is here, in one place. Free, for students who want Asymmetric ROI from every remaining semester they have.
           </p>
         </Reveal>
         <Reveal delay={80}>

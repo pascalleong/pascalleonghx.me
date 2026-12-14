@@ -1,7 +1,7 @@
 // EssayNew.jsx: the single listed essay. All earlier essays stay in EssayContent.jsx, hidden.
 (() => {
 const norm = (s) => s.replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"');
-const body = norm(`**A Project 12 Deep-Dive by Pascal Leong, engineered with Vega, the Project 12 AI engine. Cross-referenced against The Unit Navigator framework.**
+const body = norm(`**A Deep-Dive by Pascal Leong, engineered with Vega, my AI engine. Cross-referenced against The Unit Navigator framework.**
 
 > **Short answer:** A Malaysian degree costs RM50,000 to RM500,000 over 3 to 5 years, but most students never define what they are purchasing with that money. For example, divide RM25,000 a semester by roughly 280 contact hours and each hour of class costs RM89. That is your Capital Burn Rate. Until you name The 4 Hidden Assets bundled inside the degree (Credential, Knowledge, Status, Infrastructure), you cannot evaluate the return, and you cannot extract value you never identified. Degree Arbitrage is the system that extracts all 4.
 
@@ -71,9 +71,9 @@ The numbers in this insight are Malaysian (RM, DOSM, PTPTN). The logic is not. I
 
 I break down The 4 Hidden Assets inside your degree, and how to extract each one, every Tuesday. Free. For now.
 
-*This insight is part of The 2026 Degree Arbitrage Masterplan by Project 12, the weekly Tuesday newsletter. Cross-referenced against The Unit Navigator. Engineered with Vega, the Project 12 AI engine.*
+*This insight is part of The 2026 Degree Arbitrage Masterplan by The Degree Report, the weekly Tuesday newsletter. Cross-referenced against The Unit Navigator. Engineered with Vega, my AI engine.*
 
-*Follow @pascalleonghx. Building the top 1% of undergrads.*
+*Follow @pascalleonghx. Helping university students get more career value from their degree.*
 
 ## Frequently asked questions
 
@@ -105,7 +105,7 @@ window.ESSAYS.unshift({
   id: 'degree-worth',
   title: 'Is Your Degree Worth RM50,000 to RM500,000? The Purchase You Never Audited',
   dek: '',
-  kicker: 'Project 12 Deep-Dive',
+  kicker: 'Deep-Dive',
   series: null,
   readMin: Math.max(1, Math.round(body.split(/\s+/).length / 220)),
   date: '14 Aug 2026',

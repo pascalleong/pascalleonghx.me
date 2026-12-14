@@ -16,7 +16,7 @@ const ABOUT_STORY = [
   ['p', "That raised the question I had overlooked:"],
   ['q', "What am I trying to build with my degree?"],
   ['p', "If you already know the career or field you want to enter, that future becomes your destination. You can then reverse engineer the capabilities, judgment, relationships and systems required to reach it, and build a Career Moat that protects your position once you get there."],
-  ['p', "If you do not yet have one precise destination, you still need a clear direction. Your Career Moat becomes the unifying objective: building a combination of advantages that neither AI nor another graduate can easily replicate, even while the exact role, industry or opportunity keeps changing."],
+  ['p', "If you do not yet have one precise destination, you still need a clear direction. Your Career Moat becomes the unifying objective: building a combination of advantages that is difficult for AI or another graduate to reproduce as a whole, even while the exact role, industry or opportunity keeps changing."],
   ['p', "For me, one major direction was getting close to the people building Web3 and blockchain. Once that endpoint became clear, every decision became easier. Instead of asking which module, club or title looked most impressive, I started asking:"],
   ['q', "Which choice moves me closer to that destination while strengthening my Career Moat?"],
   ['p', "With the goal defined, I reverse engineered the path back from it. The fastest route to the people building the industry was through a role that dealt directly with outside organisations. The Monash Blockchain Club did not have one, so I proposed the role and became its founding Head of Public Relations."],
@@ -26,15 +26,16 @@ const ABOUT_STORY = [
   ['p', "The PR team I led went on to secure more than 10 Web3 sponsors and strategic partners, including World, IOTA, Pudgy Penguins, KDX and the Blockchain for Good Alliance."],
   ['p', "The result I am proudest of came after the title and the partnerships: helping our members gain real industry exposure and pathways to internships."],
   ['p', "That experience became one application of the system I now call Degree Arbitrage: intentionally extracting and deploying all 4 Hidden Assets in your degree toward the future you want to build."],
-  ['p', "Your destination determines what you need to build. Degree Arbitrage deploys the 4 Hidden Assets in your degree toward it. The result is a Career Moat that neither AI nor another graduate can easily replicate."],
+  ['p', "Your destination determines what you need to build. Degree Arbitrage deploys the 4 Hidden Assets in your degree toward it. The result is a Career Moat that is difficult for AI or another graduate to reproduce as a whole."],
   ['p', "Your Career Moat is the distinctive combination of what you can do, how you think and judge, who knows and trusts you, and what you have built. One achievement, qualification or technical skill is too small to carry it alone."],
   ['p', "My Web3 pathway strengthened one part of that larger moat. Direct relationships with founders and C-suite executives built Relational Equity. A complete Career Moat also needs Asymmetric Capability, Calibrated Judgment and Scalable Architecture."],
   ['p', "That changed how I understood university. A degree is one of the largest investments many students will make, in money, time and opportunity. Most students still treat it as a qualification to complete, or a default path to follow because it comes next."],
   ['p', "So it should be intentionally architected around the life and career each student is trying to build."],
   ['p', "When your destination is clear, reverse engineer the path from it. When it is still unclear, choose a direction, run deliberate experiments and build a Career Moat that keeps your options open while making you harder to replace or replicate."],
-  ['p', "My path is evidence of what this method can produce. Another student does not need to copy it. Every student begins with different goals, strengths, constraints and opportunities, and the purpose of Degree Arbitrage is to architect those ingredients into a path of their own."],
+  ['p', "My path is the case I built and tested the first version of this method on. Another student does not need to copy it. Every student begins with different goals, strengths, constraints and opportunities, and the purpose of Degree Arbitrage is to architect those ingredients into a path of their own."],
   ['end', "Today, I help students do exactly that: extract all 4 Hidden Assets from their degrees, deploy them toward an intentional destination and build a Career Moat around what makes them uniquely valuable."],
 ];
+const ABOUT_STORY_HOME = [0, 3, 4, 5, 6, 7, 13, 14, 17, 19, 21, 29].map((i) => ABOUT_STORY[i]);
 const ProofGrid = ({ onMore }) => {
   const [narrow, setNarrow] = React.useState(() => window.matchMedia('(max-width: 639px)').matches);
   React.useEffect(() => { const m = window.matchMedia('(max-width: 639px)'), f = () => setNarrow(m.matches); m.addEventListener('change', f); return () => m.removeEventListener('change', f); }, []);
@@ -50,7 +51,7 @@ const ProofGrid = ({ onMore }) => {
         ))}
       </div>
       {onMore && <p style={{ fontSize: 14.5, lineHeight: 1.6, color: 'var(--fg-muted)', margin: '22px 0 0', maxWidth: '60ch' }}>I am also a certified coach, with the Goodwill Career Coach and Navigator Professional Certificate and the Microsoft Leadership Coaching and Mentoring using AI Professional Certificate. My full record is on the About page.</p>}
-      {onMore && <a href="#/about" onClick={(e) => { e.preventDefault(); onMore(); setTimeout(() => { const el = document.getElementById('record'); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' }); }, 400); }} style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, marginTop: 14, color: 'var(--accent)', fontWeight: 600, fontSize: 14, cursor: 'pointer' }}>See my track record</a>}
+      {onMore && <a href={window.plPage('about')} onClick={(e) => { e.preventDefault(); onMore(); setTimeout(() => { const el = document.getElementById('record'); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' }); }, 400); }} style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, marginTop: 14, color: 'var(--accent)', fontWeight: 600, fontSize: 14, cursor: 'pointer' }}>See my track record</a>}
     </>
   );
 };
@@ -68,10 +69,10 @@ const About = ({ onMore, hideEyebrow }) => (
         <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'clamp(28px, 3.6vw, 42px)', letterSpacing: '-0.035em', lineHeight: 1.06, margin: hideEyebrow ? '0 0 22px' : '20px 0 22px', color: 'var(--fg)' }}>
           I ranked 1st in my stream, and it bought me almost nothing.
         </h2>
-        {ABOUT_STORY.map(([k, t], i) => k === 'list'
+        {(onMore ? ABOUT_STORY_HOME : ABOUT_STORY).map(([k, t], i) => k === 'list'
           ? <ul key={i} style={{ margin: '0 0 18px', paddingLeft: 22, color: 'var(--fg)', fontSize: 16.5, lineHeight: 1.7 }}>{t.map((x) => <li key={x}>{x}</li>)}</ul>
           : <p key={i} style={{ fontSize: 16.5, lineHeight: 1.65, color: k === 'q' || k === 'end' ? 'var(--fg)' : 'var(--fg-muted)', fontWeight: k === 'q' || k === 'end' ? 600 : 400, margin: k === 'end' ? '0 0 30px' : '0 0 18px', maxWidth: '52ch' }}>{t}</p>)}
-        {onMore && <a href="#/about" onClick={(e) => { e.preventDefault(); onMore(); }} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, minHeight: 44, marginBottom: 22, color: 'var(--accent)', fontWeight: 600, fontSize: 15, cursor: 'pointer' }}>More about me <iconify-icon icon="ph:arrow-right-bold" width="14"></iconify-icon></a>}
+        {onMore && <a href={window.plPage('about')} onClick={(e) => { e.preventDefault(); onMore(); }} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, minHeight: 44, marginBottom: 22, color: 'var(--accent)', fontWeight: 600, fontSize: 15, cursor: 'pointer' }}>More about me <iconify-icon icon="ph:arrow-right-bold" width="14"></iconify-icon></a>}
         <ProofGrid onMore={onMore} />
       </Reveal>
     </div>
@@ -184,7 +185,7 @@ const FaqLink = ({ to, children }) => {
   const st = { color: 'var(--accent)', cursor: 'pointer', textDecoration: 'none', display: 'inline-block', padding: '12px 0', margin: '-12px 0', minHeight: 44, boxSizing: 'border-box', verticalAlign: 'baseline' };
   const hv = (e, v) => { e.currentTarget.style.textDecoration = v; };
   const label = typeof children === 'string' ? children : '';
-  return <a href={ext ? to : '#/' + to} {...(ext ? { target: '_blank', rel: 'noopener' } : {})} className="faq-link" style={st} onMouseEnter={(e) => hv(e, 'underline')} onMouseLeave={(e) => hv(e, 'none')}
+  return <a href={ext ? to : window.plPage(to)} {...(ext ? { target: '_blank', rel: 'noopener' } : {})} className="faq-link" style={st} onMouseEnter={(e) => hv(e, 'underline')} onMouseLeave={(e) => hv(e, 'none')}
     onClick={(e) => { window.plTrack('cta_click', { location: 'home-faq', label }); if (!ext) { e.preventDefault(); window.PL_NAV && window.PL_NAV(to); } }}>{children}</a>;
 };
 const FAQItem = ({ q, a, open, onToggle }) => (
@@ -208,19 +209,19 @@ const FAQ = () => {
       <>When you want more than the free system, there are 2 ways to work with me. <FaqLink to="sprint">The 28-Day Career Moat Sprint</FaqLink> is the live cohort: 4 weeks building your Career Moat with me and other students on the same path. <FaqLink to="table">The Architect's Table</FaqLink> is the 1-on-1 built together: I run the audits, build the plan and set up the systems with you, personalized to your degree, and you carry them out.</>,
     ] },
     { q: "Will your system, free or 1-on-1, work at my university, in my country?", a: [
-      "Yes. Every university sells you the same bundle at one price: The 4 Hidden Assets. The 4 Hidden Assets are the 4 separable assets bundled into every degree at a single price: Credential, Knowledge, Status, and Infrastructure. Only the fees, the units and the job market change by country.",
+      "Yes. Most universities give students access to some version of the same 4 assets, The 4 Hidden Assets: Credential, Knowledge, Status and Infrastructure. Their strength and duration vary by institution, and the fees, the units and the job market change by country.",
       "That is why the method travels. The Unit Navigator walks you through pricing your own syllabus in your own currency (₹, RM, US$ or any other), and checking it against live job ads in your own city. The inputs are yours, so the decision fits your university.",
-      "I built it at Monash in Malaysia, and the same logic holds in Mumbai, Bengaluru, New York, California, London, Melbourne or Toronto. Wherever you study, the real question is whether you're running Degree Arbitrage: extracting all 4 Hidden Assets for Asymmetric ROI, and building them into a Career Moat the market will pay for. That market is employers, clients, or your own customers.",
+      "I built it at Monash in Malaysia. The method uses your own fees, units and local job market, so it is designed to travel. Cross-market student results will show where it needs to adapt. Wherever you study, the real question is whether you're running Degree Arbitrage: extracting all 4 Hidden Assets from your degree and building them into a Career Moat the market will pay for. That market is employers, clients, or your own customers.",
     ] },
     { q: "Do I need to be technical or good with AI?", a: [
-      "No. If you've used ChatGPT or any AI chatbot at a basic level, you're ready. Every free resource comes with the exact prompts and step-by-step templates.",
-      <>In <FaqLink to="table">The Architect's Table</FaqLink>, my 8-week 1-on-1, we meet on Zoom for Session 1, a progress call in week 4 and Session 2. Every week you send me a short update (about 5 minutes) or book a 20-minute call, and I reply to any message within 24 hours. Short recorded lessons teach each step, so our calls go to your own case. I set up my full toolkit around your degree, and you keep it: the Degree Arbitrage and Career Moat audits with scorecards, The 3/10/50 Filter, my AI workflows, a second brain, and the Mental Models I use to make decisions. You learn each one by using it on your own units, with me checking your work.</>,
+      "No. If you've used ChatGPT or any AI chatbot at a basic level, you're ready. The Unit Navigator includes prompts and step-by-step templates.",
+      <>In <FaqLink to="table">The Architect's Table</FaqLink>, my 8-week 1-on-1, we meet on Zoom for Session 1, a progress call in week 4 and Session 2. Every week you send me a short update (about 5 minutes) or book a 20-minute call, and I reply to any message within 24 hours. Short recorded lessons teach each step, so our calls go to your own case. I set up my full toolkit around your degree, and you keep it: the Degree Arbitrage and Career Moat audits with scorecards, my AI workflows, a second brain, and the Mental Models I use to make decisions. You learn each one by using it on your own units, with me checking your work.</>,
     ] },
     { q: "I already have high grades (GPA, CGPA or %). Why would I need this?", a: [
       "Keep the grades. Then ask yourself 3 questions. Is there a straight line from your grades to the job you want: the pay, the work you'd actually do, the company and the city? If there is, how much of the hiring decision do grades decide, in this era and in your country? In the US, only 42% of employers plan to screen graduates by GPA in 2026, down from 73% in 2019 (NACE Job Outlook 2026). And what decides the rest?",
-      "For most roles, the rest is your major, your internships and proof of what you can do. That rest is what I call your Career Moat.",
-      "A Career Moat is your un-replicable advantage: The intersection of 3 variables neither AI nor another graduate can copy, Asymmetric Capability, Calibrated Judgment, and Relational Equity. A 4th element, Scalable Architecture, multiplies a moat that already exists but does not create one.",
-      "In plain words: can you do the rare thing, do you point it at the right thing, do people trust you to do it, and does it work when you're not in the room? A transcript shows none of these 4.",
+      "Beyond grades, employers may consider your major, experience, demonstrated skills and the evidence you can show. The weight differs by role and market. What you build there is what I call your Career Moat.",
+      "A Career Moat is the combination of capabilities, judgment and trust that makes you harder to replace or copy.",
+      "In plain words: can you do the rare thing, do you point it at the right thing, do people trust you to do it, and does it work when you're not in the room? A transcript alone does not demonstrate all four.",
     ] },
   ];
   return (

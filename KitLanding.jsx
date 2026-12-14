@@ -24,12 +24,12 @@ const KitLanding = ({ onNav }) => {
           </Reveal>
         ) : (
           <>
-            <Reveal delay={60}><div style={{ ...mono, fontSize: 12, color: 'var(--accent)', marginBottom: 22 }}>Project 12 · Every Tuesday</div></Reveal>
+            <Reveal delay={60}><div style={{ ...mono, fontSize: 12, color: 'var(--accent)', marginBottom: 22 }}>The Degree Report · Every Tuesday</div></Reveal>
             <Reveal delay={120}><h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'clamp(34px, 5.4vw, 56px)', letterSpacing: '-0.04em', lineHeight: 1.08, margin: '0 0 30px', color: 'var(--fg)', textWrap: 'balance' }}>Know what changed for graduates this week, and the 1 move to make.</h1></Reveal>
-            <Reveal delay={180}><p style={{ fontSize: 19, lineHeight: 1.7, color: 'var(--fg-muted)', margin: '0 auto 26px', maxWidth: '52ch' }}>3 Education × AI Updates, 2 Mental Models, 1 Execution on the AI-era job market for graduates. Under 10 minutes. Free.</p></Reveal>
+            <Reveal delay={180}><p style={{ fontSize: 19, lineHeight: 1.7, color: 'var(--fg-muted)', margin: '0 auto 26px', maxWidth: '52ch' }}>3 Education × AI Updates, 2 Mental Models, 1 Move to Make on the AI-era job market for graduates. Designed to read in under 10 minutes. Free.</p></Reveal>
             <Reveal delay={210}><p style={{ fontSize: 15.5, fontWeight: 600, color: 'var(--fg)', margin: '0 0 34px' }}>Bonus: Every subscriber gets The Unit Navigator. Free.</p></Reveal>
             <Reveal delay={240}><div style={{ display: 'flex', justifyContent: 'center' }}><SubscribeForm onDone={() => setDone(true)} /></div></Reveal>
-            <Reveal delay={300}><div style={{ marginTop: 26, fontStyle: 'italic', fontSize: 14.5, lineHeight: 1.7, color: 'var(--fg-muted)' }}>P.S. It takes under 10 minutes a week, it's free, and every issue hands you 1 move to make that same day. Unsubscribe in one click.</div></Reveal>
+            <Reveal delay={300}><div style={{ marginTop: 26, fontStyle: 'italic', fontSize: 14.5, lineHeight: 1.7, color: 'var(--fg-muted)' }}>P.S. It is designed to read in under 10 minutes a week, it's free, and every issue hands you 1 move to make that same day. Unsubscribe in one click.</div></Reveal>
           </>
         )}
       </section>
@@ -38,7 +38,7 @@ const KitLanding = ({ onNav }) => {
           {[
             { icon: 'chart-line-up', t: '3 Education × AI Updates', d: 'What changed this week where education meets AI, with the source.' },
             { icon: 'brain', t: '2 Mental Models', d: 'Thinking tools you can apply the same day, in plain words.' },
-            { icon: 'wrench', t: '1 Execution', d: 'One action you can take today to build your Career Moat.' },
+            { icon: 'wrench', t: '1 Move to Make', d: 'One action you can take today to build your Career Moat.' },
           ].map((c, i) => (
             <Reveal key={c.t} delay={i * 80}>
               <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', padding: '28px 26px', height: '100%', boxSizing: 'border-box', boxShadow: 'var(--shadow-sm)' }}>

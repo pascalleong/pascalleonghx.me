@@ -8,14 +8,14 @@ const ValueLadder = ({ onCTA, onNewsletter }) => {
   const rungs = [
     {
       n: '01', tag: 'Free · every Tuesday', icon: 'envelope-simple',
-      title: 'Project 12',
+      title: 'The Degree Report',
       body: 'The weekly Tuesday newsletter. One Mental Model, one Ground Truth read on the AI market, one move to make this week.',
       cta: 'Read The Newsletter', onClick: onNewsletter, lift: 0,
     },
     {
       n: '02', tag: 'Free for students', icon: 'compass',
       title: 'The Unit Navigator',
-      body: 'The duplicable Notion system. Audit your degree, calculate your Capital Burn Rate, and gain back about 20 hours a week.',
+      body: 'The duplicable Notion system. Audit your degree, calculate your Capital Burn Rate, and see how many hours a week you could take back, with the Busywork Calculator.',
       cta: 'Get The Unit Navigator Free', onClick: onCTA, lift: 0,
     },
     {
