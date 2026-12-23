@@ -1,6 +1,16 @@
 // Glossary: The Strategic Architect's Dictionary. Terms parsed from GLOSSARY_SRC, sorted A to Z.
 const GLOSSARY_SRC = `### The 3/10/50 Filter
-“3 years, 10 years, or 50 years from now, will the outcome of this decision really matter? Will I deeply regret this action (or inaction)?”
+“3 years, 10 years, or 50 years from now, will the outcome of this decision really matter? Will I deeply regret this action (or inaction)?” A 10-second check for any stressor or big decision, with 3 checkpoints.
+
+3 years: long enough to split real problems from noise (a 95 versus a 100 on a quiz is gone; a missed meeting with someone building in your field is remembered).
+
+10 years: where small choices compound; ask which option you would regret not taking.
+
+50 years: almost everything academic disappears; relationships, health and whether you lived on purpose survive.
+
+If a thing fails all 3, cut the time and energy you give it today and move it to what passes. It is first-principles thinking applied to time: change one variable, the timeframe, and watch how the weight of everything shifts.
+
+You value something by how much it matters in the future, not by how much it stresses you today.
 
 ### Degree Arbitrage
 Strategically exploiting the university infrastructure to extract massive, asymmetric market value to build your own career using minimum time, money, and cognitive load. Consists of 4 pillars.
@@ -14,22 +24,14 @@ Optimizing 5 academic choices so your studies give you the hard skills and proof
 4. When and where you put in those hours.
 5. Who you work with.
 
-Window: Ends on graduation day, when lectures, tutors and marking stop. What you learned stays with you.
-
 ### Identity Arbitrage
 Using who you are at university (a student, or a leadership role) as a legitimate reason to reach decision-makers and experts who would ignore you otherwise.
-
-Window: Drops on graduation day, when you stop being a student. It ends when you stop counting as a fresh grad, about 1 to 3 years later.
 
 ### Resource Arbitrage
 Using the 5 kinds of resources your university gives you access to (Places, Tools & info, Money, People, Programmes) for your own goals, at little or no extra cost.
 
-Window: Ends when your student account closes, often weeks after graduation. Then only a few alumni perks stay. Check your own university's date.
-
 ### Brand Arbitrage
 Borrowing the trust of your university’s name, or anything that carries it (a club, a title, an event), so people take you seriously before you have your own proof.
-
-Window: Stays after graduation, and fades slowly as the names on your CV get older.
 
 ### Pascal’s Degree-Unit Selection Inversion
 The mechanic under Academic Arbitrage where your degree selection (macro) runs Passion & Mission > Vocation > Profession, but your unit selection (micro) inverts to Profession → Vocation → Passion & Mission.
@@ -46,6 +48,8 @@ An action where the potential upside massively outweighs the input cost (time, c
 Your un-replicable advantage: The intersection of 3 variables neither AI nor another graduate can copy, Asymmetric Capability, Calibrated Judgment, and Relational Equity. A 4th element, Scalable Architecture, multiplies a moat that already exists but does not create one.
 
 1. Asymmetric Capability: the ability to produce a valuable outcome that few others can match, built through exceptional depth, an unusual combination of skills, or both.
+  • Few people can produce the outcome, and the outcome matters to a market.
+  • Rarity × Value
 
 2. Calibrated Judgment: the ability to choose the right problem and the right move under uncertainty, before the market confirms the answer.
 
@@ -66,13 +70,7 @@ The cost of one hour of your degree, calculated as total tuition divided by tota
 The cost of simply being enrolled, calculated as total tuition divided by a 40-hour week across the full semester. It does not include rent, food, or transport. The real number is worse.
 
 ### Hurdle Rate
-The minimum return your degree must earn on any hour you put in. 
-
-(1) Your Active Semester Burn Rate sets the floor for every hour of your 40-hour week
-
-(2) Capital Burn Rate sets the floor for every lecture or tutorial hour
-
-Any hour whose long-term benefit falls below its rate is a losing trade: drop it, delegate it, or automate it.
+The bar an hour has to clear, in which the bar = the next best alternative you would actually do with that hour.
 
 ### Meta-Liquidity
 The trust capital of a high-signal proof of work: a reputation that makes the market come to you instead of you chasing it. Built through newsletters, LinkedIn presence, domain-specific content, and any public track record that compounds credibility. 
@@ -119,6 +117,12 @@ Not memorization → judgment, weighting, and decision‑making
 
 ### The 4 Hidden Assets
 The 4 separable assets bundled into every degree at a single price: Credential, Knowledge, Status, and Infrastructure. Each is extracted by exactly one pillar of Degree Arbitrage.
+
+Value Window (how long each asset remains available to extract or continues creating an advantage):
+• Credential: Stays after graduation, and fades slowly as the names on your CV get older.
+• Knowledge: Ends on graduation day, when lectures, tutors and marking stop. What you learned stays with you.
+• Status: Drops on graduation day, when you stop being a student. It ends when you stop counting as a fresh grad, about 1 to 3 years later.
+• Infrastructure: Ends when your student account closes, often weeks after graduation. Then only a few alumni perks stay. Check your own university's date.
 
 ### Cognitive Debt Trap
 3-stage cycle: Acceleration (AI speeds up output) then Substitution (AI replaces the thinking) then Debt Collection (the skill atrophies and you can no longer do it without AI).
